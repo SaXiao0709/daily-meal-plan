@@ -1,6 +1,78 @@
 {
-  "version": "2.0",
+  "version": "3.0",
   "lastUpdated": "2026-12-10",
+  "menuSourceNote": "当前为默认参考菜谱 · 去「🥬 买菜生谱」勾选你买到的食材，即可实时替换成你的专属本周菜谱！",
+  "pantryOptions": [
+    {
+      "cat": "meat",
+      "title": "🥩 畜禽肉蛋（夫妻中午共食主力 · 0 FODMAP）",
+      "items": [
+        { "name": "牛腩", "light": "green", "note": "适合一锅炖两顿" },
+        { "name": "嫩牛肉片", "light": "green", "note": "玉米淀粉上浆快炒" },
+        { "name": "去皮鸡腿", "light": "green", "note": "照烧/白切/盐焗都行" },
+        { "name": "鸡胸肉", "light": "green", "note": "切丁滑炒或鸡丝" },
+        { "name": "猪里脊", "light": "green", "note": "滑肉汤/小炒" },
+        { "name": "排骨", "light": "green", "note": "炖土豆胡萝卜" },
+        { "name": "鸡蛋", "light": "green", "note": "早饭水煮/蒸蛋" },
+        { "name": "鹌鹑蛋", "light": "green", "note": "免煮快手蛋白" }
+      ]
+    },
+    {
+      "cat": "seafood",
+      "title": "🦐 鱼虾海鲜（老婆零油烟快手 · 0 FODMAP）",
+      "items": [
+        { "name": "速冻去壳大虾仁", "light": "green", "note": "开水2分钟烫熟" },
+        { "name": "免浆黑鱼片", "light": "green", "note": "开水烫2分钟零油烟" },
+        { "name": "基围虾", "light": "green", "note": "白灼鲜甜" },
+        { "name": "三文鱼", "light": "green", "note": "高蛋白+优质油脂" },
+        { "name": "鲈鱼", "light": "green", "note": "姜葱绿清蒸" },
+        { "name": "龙利鱼/鳕鱼", "light": "green", "note": "无刺好消化" }
+      ]
+    },
+    {
+      "cat": "veg",
+      "title": "🥬 低 FODMAP 蔬菜 & 豆制品（防胀气）",
+      "items": [
+        { "name": "土豆", "light": "green", "note": "0 FODMAP 绝佳碳水" },
+        { "name": "胡萝卜", "light": "green", "note": "0 FODMAP 炖煮香甜" },
+        { "name": "压榨老豆腐(北豆腐)", "light": "green", "note": "≤170g安全，补钙" },
+        { "name": "番茄", "light": "green", "note": "适量约65g/顿" },
+        { "name": "菜心", "light": "green", "note": "0 FODMAP" },
+        { "name": "油麦菜 / 生菜", "light": "green", "note": "烫菜/蒜香油快炒" },
+        { "name": "黄瓜 / 冬瓜", "light": "green", "note": "清爽不胀气" },
+        { "name": "彩椒 / 青椒", "light": "green", "note": "炒牛肉提香" },
+        { "name": "西兰花(仅花蕾)", "light": "amber", "note": "≤75g安全" }
+      ]
+    },
+    {
+      "cat": "carb",
+      "title": "🍚 无麸质主食 & 饮品（低 FODMAP）",
+      "items": [
+        { "name": "白米饭", "light": "green", "note": "0 FODMAP 主力" },
+        { "name": "纯大米粉 / 纯河粉", "light": "green", "note": "5分钟快手晚餐" },
+        { "name": "纯大米粉丝", "light": "green", "note": "非绿豆粉丝" },
+        { "name": "有机板栗仁", "light": "amber", "note": "≤100g/次安全" },
+        { "name": "红薯", "light": "amber", "note": "≤75g/次安全" },
+        { "name": "青偏黄香蕉", "light": "amber", "note": "未长黑斑安全" },
+        { "name": "杏仁奶(无菊粉)", "light": "green", "note": "替代牛奶/整豆豆浆" }
+      ]
+    },
+    {
+      "cat": "snack",
+      "title": "🛒 山姆低 FODMAP 安全零食（随手补 500 卡）",
+      "items": [
+        { "name": "碳烤鳕鱼片/鱼干", "light": "green", "note": "高蛋白0 FODMAP" },
+        { "name": "鲜烤虾干/鱿鱼丝", "light": "green", "note": "高蛋白+补钙" },
+        { "name": "原味夏威夷果", "light": "green", "note": "≤40g安全" },
+        { "name": "原味核桃仁", "light": "green", "note": "≤30g安全" },
+        { "name": "原味花生/花生酱", "light": "green", "note": "极低 FODMAP" },
+        { "name": "原味海盐纯土豆薯片", "light": "green", "note": "土豆+油+盐 0 FODMAP" },
+        { "name": "纯大米饼/纯玉米片", "light": "green", "note": "查无小麦/蒜粉" },
+        { "name": "冻干草莓", "light": "green", "note": "极低 FODMAP" },
+        { "name": "果味分离乳清", "light": "green", "note": "0乳糖练后锁肌" }
+      ]
+    }
+  ],
   "targets": {
     "restKcal": 2050,
     "workoutKcal": 2320,

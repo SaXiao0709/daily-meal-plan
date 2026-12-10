@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#F5EFE4" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="apple-touch-icon" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./assets/icon-lulu.png" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <title>小食光 · AI 饮食助手</title>
 <style>
@@ -90,7 +90,7 @@
   .hero { padding: calc(14px + var(--safe-t)) 18px 4px; }
   .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 4px 10px -4px rgba(62, 90, 69, 0.5); }
+  .brand-mark { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; object-fit: cover; display: block; background: #F6E6D2; border: 1.5px solid rgba(255, 244, 228, 0.95); box-shadow: 0 0 0 1px rgba(214, 160, 110, 0.3), 0 4px 10px -4px rgba(120, 80, 40, 0.45); }
   .brand-name { font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
   .brand-ver { font-size: 10px; color: var(--ink-3); font-weight: 600; margin-left: 4px; letter-spacing: 0.04em; }
   .sync-pill {
@@ -549,21 +549,16 @@
   .weather-card.sun { background: linear-gradient(140deg, #FFF8E8 0%, #FCEBC9 100%); border-color: rgba(240, 190, 110, 0.35); }
   .weather-card.cozy { background: linear-gradient(140deg, #FCF1E8 0%, #F6E0CF 100%); border-color: rgba(214, 140, 96, 0.25); }
   .lulu {
-    width: 84px; height: 84px; flex-shrink: 0; position: relative; display: block;
-    transform-origin: 50% 92%; cursor: pointer;
+    width: 88px; height: 88px; flex-shrink: 0; position: relative; display: block; padding: 0;
+    transform-origin: 50% 92%; cursor: pointer; border-radius: 20px; overflow: hidden;
+    background: #F6E6D2; border: 2px solid rgba(255, 244, 228, 0.95);
+    box-shadow: 0 0 0 1px rgba(214, 160, 110, 0.28), 0 8px 18px -8px rgba(120, 80, 40, 0.38);
   }
-  .lulu svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .lulu img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 18px; transition: opacity .5s var(--ease-out); -webkit-user-drag: none; user-select: none; }
+  .lulu .lu-img-rain { position: absolute; inset: 0; }
+  .lulu[data-mode="sun"] .lu-img-rain { opacity: 0; }
+  .lulu:not([data-mode="sun"]) .lu-img-sun { opacity: 0; }
   .lulu.wiggle { animation: wiggle .9s var(--ease-pro); }
-  .lulu .lu-sun, .lulu .lu-umb, .lulu .lu-rain, .lulu .lu-snow, .lulu .lu-scarf, .lulu .eye-open { display: none; }
-  .lulu[data-mode="sun"] .lu-sun { display: inline; }
-  .lulu[data-mode="rain"] .lu-umb, .lulu[data-mode="rain"] .lu-rain { display: inline; }
-  .lulu[data-mode="snow"] .lu-snow { display: inline; }
-  .lulu[data-mode="rain"] .lu-scarf, .lulu[data-mode="snow"] .lu-scarf, .lulu[data-mode="cozy"] .lu-scarf { display: inline; }
-  .lulu:not([data-mode="sun"]) .eye-shut { display: none; }
-  .lulu:not([data-mode="sun"]) .eye-open { display: inline; }
-  .lulu .lu-sun-core { transform-origin: 100px 18px; animation: sunTurn 18s linear infinite; }
-  .lulu .lu-rain line { animation: drop 1.4s linear infinite; }
-  .lulu .lu-rain line:nth-child(2) { animation-delay: .45s; } .lulu .lu-rain line:nth-child(3) { animation-delay: .9s; }
   .lulu-bubble {
     position: absolute; left: 10px; bottom: calc(100% - 6px); z-index: 30;
     max-width: min(250px, calc(100% - 20px)); width: max-content;
@@ -722,8 +717,8 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3E5A45"/><g transform="translate(8 9) scale(.4)"><ellipse cx="60" cy="96" rx="42" ry="20" fill="#C49268"/><circle cx="35" cy="45" r="7" fill="#A97C52"/><circle cx="85" cy="45" r="7" fill="#A97C52"/><rect x="28" y="40" width="64" height="56" rx="27" fill="#D4A77B"/><ellipse cx="60" cy="81" rx="20" ry="12.5" fill="#E8C7A2"/><path d="M40 64q4.5 3.6 9 0M71 64q4.5 3.6 9 0" stroke="#4A3324" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="60" cy="34" r="10" fill="#F29A4A"/><path d="M60 25c1.8-4.4 6-5.8 10.5-4.6-2 4.2-6 5.6-10.5 4.6Z" fill="#A9C79A"/></g></svg>
-        <div class="brand-name">小食光<span class="brand-ver num">v3.2.2</span></div>
+        <img class="brand-mark" src="./assets/lulu-sunny.jpg" alt="" width="30" height="30" draggable="false" />
+        <div class="brand-name">小食光<span class="brand-ver num">v3.2.3</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
@@ -734,28 +729,8 @@
     <div class="weather-card" id="weatherCard" aria-live="polite">
       <div class="lulu-bubble" id="luluBubble" role="status"><svg aria-hidden="true"><use href="#lulu-orange"/></svg><span id="luluBubbleTxt"></span></div>
         <button class="lulu" id="lulu" data-mode="cozy" type="button" aria-label="水豚噜噜，点我听句悄悄话" onclick="tapLulu()">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <g class="lu-sun"><g class="lu-sun-core"><circle cx="100" cy="18" r="8" fill="#F6C46E"/><g stroke="#F6C46E" stroke-width="2.4" stroke-linecap="round"><path d="M100 3v4M100 29v4M85 18h4M111 18h4M89.4 7.4l2.8 2.8M107.8 25.8l2.8 2.8M89.4 28.6l2.8-2.8M107.8 10.2l2.8-2.8"/></g></g></g>
-            <g class="lu-umb"><path d="M60 22v58" stroke="#8C6A4C" stroke-width="2.6" stroke-linecap="round"/><path d="M14 30C22 6 98 6 106 30c-6-4-12-4-15.4 0-5-4-11-4-15.3 0-5-4-10.4-4-15.3 0-5-4-10.3-4-15.3 0-3.4-4-9.7-4-15.7 0Z" fill="#E8A27A"/><path d="M60 8.5c-9 4-13 12-15.3 21.5M60 8.5c9 4 13 12 15.3 21.5" stroke="#F7D2BC" stroke-width="1.6" fill="none"/><circle cx="60" cy="8" r="2" fill="#8C6A4C"/></g>
-            <g class="lu-rain" stroke="#9FB4C4" stroke-width="2" stroke-linecap="round"><line x1="10" y1="44" x2="8" y2="50"/><line x1="110" y1="50" x2="108" y2="56"/><line x1="16" y1="70" x2="14" y2="76"/></g>
-            <g class="lu-snow" fill="#FFFFFF" stroke="#D9CFC2" stroke-width=".8"><circle cx="14" cy="40" r="2.6"/><circle cx="106" cy="34" r="2.2"/><circle cx="104" cy="68" r="2.8"/><circle cx="18" cy="76" r="2"/></g>
-            <ellipse cx="60" cy="115" rx="38" ry="4" fill="#6E5A40" opacity=".12"/>
-            <ellipse cx="60" cy="94" rx="41" ry="21" fill="#C49268"/>
-            <ellipse cx="43" cy="111" rx="8.5" ry="4.2" fill="#A97C52"/><ellipse cx="77" cy="111" rx="8.5" ry="4.2" fill="#A97C52"/>
-            <circle cx="35" cy="45" r="6.5" fill="#A97C52"/><circle cx="85" cy="45" r="6.5" fill="#A97C52"/>
-            <circle cx="35" cy="45" r="3" fill="#E7B99A"/><circle cx="85" cy="45" r="3" fill="#E7B99A"/>
-            <rect x="28" y="40" width="64" height="56" rx="27" fill="#D4A77B"/>
-            <path d="M36 52c6-6 14-8.5 24-8.5S78 46 84 52" stroke="#E3BF98" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
-            <ellipse cx="60" cy="81" rx="20" ry="12.5" fill="#E8C7A2"/>
-            <ellipse cx="54.5" cy="77.5" rx="2" ry="1.3" fill="#5B3F2A"/><ellipse cx="65.5" cy="77.5" rx="2" ry="1.3" fill="#5B3F2A"/>
-            <path d="M56.5 84.5q3.5 2.6 7 0" stroke="#5B3F2A" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-            <g class="eye-shut" stroke="#4A3324" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M40 64q4.5 3.6 9 0"/><path d="M71 64q4.5 3.6 9 0"/></g>
-            <g class="eye-open"><circle cx="44.5" cy="64" r="3" fill="#3E2B1E"/><circle cx="75.5" cy="64" r="3" fill="#3E2B1E"/><circle cx="45.6" cy="62.9" r="1" fill="#FFF"/><circle cx="76.6" cy="62.9" r="1" fill="#FFF"/></g>
-            <ellipse cx="37.5" cy="72" rx="4.6" ry="2.6" fill="#F0A088" opacity=".55"/><ellipse cx="82.5" cy="72" rx="4.6" ry="2.6" fill="#F0A088" opacity=".55"/>
-            <g class="lu-scarf"><path d="M31 90.5Q60 103 89 90.5L90 98.5Q60 111.5 30 98.5Z" fill="#E58A4E"/><path d="M70 100l3.5 13.5 8.5-2.2-4.2-13.4Z" fill="#D47640"/><path d="M40 95.5l-1 5.6M50 98.3l-.7 5.6M60 99.3v5.6M70 98.3l.7 5.6M80 95.5l1 5.6" stroke="#F3B184" stroke-width="1.3" stroke-linecap="round"/></g>
-            <circle cx="60" cy="35" r="8.6" fill="#F29A4A"/><ellipse cx="56.6" cy="32.4" rx="2.4" ry="1.5" fill="#FFF" opacity=".45"/>
-            <path d="M60 26.6c1.6-4 5.6-5.4 9.6-4.2-1.8 3.8-5.6 5.2-9.6 4.2Z" fill="#7FA06F"/><path d="M60 26.8v-3" stroke="#6E5A40" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
+          <img class="lu-img-sun" src="./assets/lulu-sunny.jpg" alt="" width="88" height="88" decoding="async" draggable="false" />
+          <img class="lu-img-rain" src="./assets/lulu-rainy.jpg" alt="" width="88" height="88" decoding="async" draggable="false" />
         </button>
       <div class="wx-main">
         <div class="wx-top"><span class="wx-temp" id="wxTemp">--°</span><span class="wx-cond" id="wxCond">看看天空…</span><span class="wx-loc"><svg class="i"><use href="#i-pin"/></svg>杭州 · 余杭</span></div>

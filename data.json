@@ -1,75 +1,231 @@
 {
   "version": "3.0",
   "lastUpdated": "2026-12-10",
-  "menuSourceNote": "当前为默认参考菜谱 · 去「🥬 买菜生谱」勾选你买到的食材，即可实时替换成你的专属本周菜谱！",
+  "menuSourceNote": "已按 12/10 冰箱食材实时定制：牛腩 · 牛肋条 · 鸡蛋 · 速冻大虾仁 · 压榨老豆腐 · 彩椒/青椒 · 油麦菜/生菜 · 白米饭（全程无麸质 + 低FODMAP + 无牛奶）",
   "pantryOptions": [
     {
       "cat": "meat",
       "title": "🥩 畜禽肉蛋（夫妻中午共食主力 · 0 FODMAP）",
       "items": [
-        { "name": "牛腩", "light": "green", "note": "适合一锅炖两顿" },
-        { "name": "嫩牛肉片", "light": "green", "note": "玉米淀粉上浆快炒" },
-        { "name": "去皮鸡腿", "light": "green", "note": "照烧/白切/盐焗都行" },
-        { "name": "鸡胸肉", "light": "green", "note": "切丁滑炒或鸡丝" },
-        { "name": "猪里脊", "light": "green", "note": "滑肉汤/小炒" },
-        { "name": "排骨", "light": "green", "note": "炖土豆胡萝卜" },
-        { "name": "鸡蛋", "light": "green", "note": "早饭水煮/蒸蛋" },
-        { "name": "鹌鹑蛋", "light": "green", "note": "免煮快手蛋白" }
+        {
+          "name": "牛腩",
+          "light": "green",
+          "note": "适合一锅炖两顿"
+        },
+        {
+          "name": "嫩牛肉片",
+          "light": "green",
+          "note": "玉米淀粉上浆快炒"
+        },
+        {
+          "name": "去皮鸡腿",
+          "light": "green",
+          "note": "照烧/白切/盐焗都行"
+        },
+        {
+          "name": "鸡胸肉",
+          "light": "green",
+          "note": "切丁滑炒或鸡丝"
+        },
+        {
+          "name": "猪里脊",
+          "light": "green",
+          "note": "滑肉汤/小炒"
+        },
+        {
+          "name": "排骨",
+          "light": "green",
+          "note": "炖土豆胡萝卜"
+        },
+        {
+          "name": "鸡蛋",
+          "light": "green",
+          "note": "早饭水煮/蒸蛋"
+        },
+        {
+          "name": "鹌鹑蛋",
+          "light": "green",
+          "note": "免煮快手蛋白"
+        }
       ]
     },
     {
       "cat": "seafood",
       "title": "🦐 鱼虾海鲜（老婆零油烟快手 · 0 FODMAP）",
       "items": [
-        { "name": "速冻去壳大虾仁", "light": "green", "note": "开水2分钟烫熟" },
-        { "name": "免浆黑鱼片", "light": "green", "note": "开水烫2分钟零油烟" },
-        { "name": "基围虾", "light": "green", "note": "白灼鲜甜" },
-        { "name": "三文鱼", "light": "green", "note": "高蛋白+优质油脂" },
-        { "name": "鲈鱼", "light": "green", "note": "姜葱绿清蒸" },
-        { "name": "龙利鱼/鳕鱼", "light": "green", "note": "无刺好消化" }
+        {
+          "name": "速冻去壳大虾仁",
+          "light": "green",
+          "note": "开水2分钟烫熟"
+        },
+        {
+          "name": "免浆黑鱼片",
+          "light": "green",
+          "note": "开水烫2分钟零油烟"
+        },
+        {
+          "name": "基围虾",
+          "light": "green",
+          "note": "白灼鲜甜"
+        },
+        {
+          "name": "三文鱼",
+          "light": "green",
+          "note": "高蛋白+优质油脂"
+        },
+        {
+          "name": "鲈鱼",
+          "light": "green",
+          "note": "姜葱绿清蒸"
+        },
+        {
+          "name": "龙利鱼/鳕鱼",
+          "light": "green",
+          "note": "无刺好消化"
+        }
       ]
     },
     {
       "cat": "veg",
       "title": "🥬 低 FODMAP 蔬菜 & 豆制品（防胀气）",
       "items": [
-        { "name": "土豆", "light": "green", "note": "0 FODMAP 绝佳碳水" },
-        { "name": "胡萝卜", "light": "green", "note": "0 FODMAP 炖煮香甜" },
-        { "name": "压榨老豆腐(北豆腐)", "light": "green", "note": "≤170g安全，补钙" },
-        { "name": "番茄", "light": "green", "note": "适量约65g/顿" },
-        { "name": "菜心", "light": "green", "note": "0 FODMAP" },
-        { "name": "油麦菜 / 生菜", "light": "green", "note": "烫菜/蒜香油快炒" },
-        { "name": "黄瓜 / 冬瓜", "light": "green", "note": "清爽不胀气" },
-        { "name": "彩椒 / 青椒", "light": "green", "note": "炒牛肉提香" },
-        { "name": "西兰花(仅花蕾)", "light": "amber", "note": "≤75g安全" }
+        {
+          "name": "土豆",
+          "light": "green",
+          "note": "0 FODMAP 绝佳碳水"
+        },
+        {
+          "name": "胡萝卜",
+          "light": "green",
+          "note": "0 FODMAP 炖煮香甜"
+        },
+        {
+          "name": "压榨老豆腐(北豆腐)",
+          "light": "green",
+          "note": "≤170g安全，补钙"
+        },
+        {
+          "name": "番茄",
+          "light": "green",
+          "note": "适量约65g/顿"
+        },
+        {
+          "name": "菜心",
+          "light": "green",
+          "note": "0 FODMAP"
+        },
+        {
+          "name": "油麦菜 / 生菜",
+          "light": "green",
+          "note": "烫菜/蒜香油快炒"
+        },
+        {
+          "name": "黄瓜 / 冬瓜",
+          "light": "green",
+          "note": "清爽不胀气"
+        },
+        {
+          "name": "彩椒 / 青椒",
+          "light": "green",
+          "note": "炒牛肉提香"
+        },
+        {
+          "name": "西兰花(仅花蕾)",
+          "light": "amber",
+          "note": "≤75g安全"
+        }
       ]
     },
     {
       "cat": "carb",
       "title": "🍚 无麸质主食 & 饮品（低 FODMAP）",
       "items": [
-        { "name": "白米饭", "light": "green", "note": "0 FODMAP 主力" },
-        { "name": "纯大米粉 / 纯河粉", "light": "green", "note": "5分钟快手晚餐" },
-        { "name": "纯大米粉丝", "light": "green", "note": "非绿豆粉丝" },
-        { "name": "有机板栗仁", "light": "amber", "note": "≤100g/次安全" },
-        { "name": "红薯", "light": "amber", "note": "≤75g/次安全" },
-        { "name": "青偏黄香蕉", "light": "amber", "note": "未长黑斑安全" },
-        { "name": "杏仁奶(无菊粉)", "light": "green", "note": "替代牛奶/整豆豆浆" }
+        {
+          "name": "白米饭",
+          "light": "green",
+          "note": "0 FODMAP 主力"
+        },
+        {
+          "name": "纯大米粉 / 纯河粉",
+          "light": "green",
+          "note": "5分钟快手晚餐"
+        },
+        {
+          "name": "纯大米粉丝",
+          "light": "green",
+          "note": "非绿豆粉丝"
+        },
+        {
+          "name": "有机板栗仁",
+          "light": "amber",
+          "note": "≤100g/次安全"
+        },
+        {
+          "name": "红薯",
+          "light": "amber",
+          "note": "≤75g/次安全"
+        },
+        {
+          "name": "青偏黄香蕉",
+          "light": "amber",
+          "note": "未长黑斑安全"
+        },
+        {
+          "name": "杏仁奶(无菊粉)",
+          "light": "green",
+          "note": "替代牛奶/整豆豆浆"
+        }
       ]
     },
     {
       "cat": "snack",
       "title": "🛒 山姆低 FODMAP 安全零食（随手补 500 卡）",
       "items": [
-        { "name": "碳烤鳕鱼片/鱼干", "light": "green", "note": "高蛋白0 FODMAP" },
-        { "name": "鲜烤虾干/鱿鱼丝", "light": "green", "note": "高蛋白+补钙" },
-        { "name": "原味夏威夷果", "light": "green", "note": "≤40g安全" },
-        { "name": "原味核桃仁", "light": "green", "note": "≤30g安全" },
-        { "name": "原味花生/花生酱", "light": "green", "note": "极低 FODMAP" },
-        { "name": "原味海盐纯土豆薯片", "light": "green", "note": "土豆+油+盐 0 FODMAP" },
-        { "name": "纯大米饼/纯玉米片", "light": "green", "note": "查无小麦/蒜粉" },
-        { "name": "冻干草莓", "light": "green", "note": "极低 FODMAP" },
-        { "name": "果味分离乳清", "light": "green", "note": "0乳糖练后锁肌" }
+        {
+          "name": "碳烤鳕鱼片/鱼干",
+          "light": "green",
+          "note": "高蛋白0 FODMAP"
+        },
+        {
+          "name": "鲜烤虾干/鱿鱼丝",
+          "light": "green",
+          "note": "高蛋白+补钙"
+        },
+        {
+          "name": "原味夏威夷果",
+          "light": "green",
+          "note": "≤40g安全"
+        },
+        {
+          "name": "原味核桃仁",
+          "light": "green",
+          "note": "≤30g安全"
+        },
+        {
+          "name": "原味花生/花生酱",
+          "light": "green",
+          "note": "极低 FODMAP"
+        },
+        {
+          "name": "原味海盐纯土豆薯片",
+          "light": "green",
+          "note": "土豆+油+盐 0 FODMAP"
+        },
+        {
+          "name": "纯大米饼/纯玉米片",
+          "light": "green",
+          "note": "查无小麦/蒜粉"
+        },
+        {
+          "name": "冻干草莓",
+          "light": "green",
+          "note": "极低 FODMAP"
+        },
+        {
+          "name": "果味分离乳清",
+          "light": "green",
+          "note": "0乳糖练后锁肌"
+        }
       ]
     }
   ],
@@ -102,40 +258,40 @@
       "dayIndex": 1,
       "short": "周一",
       "label": "星期一",
-      "trick": "炖一锅吃两顿",
+      "trick": "牛腩豆腐一锅炖",
       "meals": [
         {
           "id": "d1-bf",
           "type": "bf",
           "tag": "早·0开火",
-          "fodmap": "amber",
-          "fodmapTip": "板栗 ≤100g 绿灯",
-          "title": "水煮蛋 2 个 + 山姆有机板栗仁 80g + 杏仁奶 250ml",
-          "detail": "冰箱拿出来 3 分钟搞定；板栗仁单次 ≤80-100g 属低 FODMAP",
-          "kcal": 380,
-          "protein": 18
+          "fodmap": "green",
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "提前煮好的水煮蛋 2 个 + 微波热白米饭 120g",
+          "detail": "冰箱拿出直接加热 2 分钟搞定，米饭拌少许无麸质酱油与香油暖胃不顶；可随手搭 1 份山姆低 FODMAP 零食",
+          "kcal": 320,
+          "protein": 15
         },
         {
           "id": "d1-ln",
           "type": "ln",
           "tag": "午·夫妻共食",
           "fodmap": "green",
-          "fodmapTip": "低 FODMAP 绿灯",
-          "title": "番茄土豆胡萝卜炖牛腩 + 烫生菜 + 熟米饭 150g",
-          "detail": "中午一次炖一大锅（只用姜丝/葱绿，禁大蒜洋葱），留一半给晚上；你吃一小平碗七分饱",
-          "kcal": 590,
-          "protein": 27
+          "fodmapTip": "老豆腐 ≤170g 绿灯",
+          "title": "姜葱绿清炖牛腩老豆腐 + 白灼生菜 + 熟米饭 150g",
+          "detail": "只用姜片、葱绿（禁葱白大蒜）和海盐炖一大锅，最后放压榨老豆腐（每人 ≤170g）补钙，留一半给晚上；你吃七分饱",
+          "kcal": 580,
+          "protein": 29
         },
         {
           "id": "d1-dn",
           "type": "dn",
           "tag": "晚·3分钟",
           "fodmap": "green",
-          "fodmapTip": "低 FODMAP 绿灯",
-          "title": "微波炉热中午留的番茄土豆牛腩 + 熟米饭 140g",
-          "detail": "馋海鲜时顺手开水 2 分钟烫速冻去壳虾仁 60g 蘸无麸质酱油",
-          "kcal": 580,
-          "protein": 28
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "复热清炖牛腩老豆腐 + 2分钟白灼大虾仁 80g + 熟米饭 140g",
+          "detail": "微波热中午留的炖菜；烧水 2 分钟烫熟速冻去壳大虾仁，蘸姜丝无麸质酱油，零油烟满足鱼虾胃",
+          "kcal": 540,
+          "protein": 32
         }
       ]
     },
@@ -143,28 +299,28 @@
       "dayIndex": 2,
       "short": "周二",
       "label": "星期二",
-      "trick": "一锅焖4个鸡腿",
+      "trick": "香煎牛肋条分两顿",
       "meals": [
         {
           "id": "d2-bf",
           "type": "bf",
           "tag": "早·0开火",
           "fodmap": "green",
-          "fodmapTip": "低 FODMAP 绿灯",
-          "title": "盐焗鹌鹑蛋/水煮蛋 2 颗 + 纯大米饼 2 片 + 杏仁奶/果味乳清",
-          "detail": "0 油烟快手早餐，干湿分离不顶胃",
-          "kcal": 380,
-          "protein": 20
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "微波炉 2 分钟嫩蒸蛋（2蛋）+ 热白米饭 120g",
+          "detail": "2 个鸡蛋加温水与少许盐搅匀，盖保鲜膜扎孔微波 2 分钟即成滑嫩蛋羹，温和养胃",
+          "kcal": 320,
+          "protein": 15
         },
         {
           "id": "d2-ln",
           "type": "ln",
           "tag": "午·夫妻共食",
           "fodmap": "green",
-          "fodmapTip": "低 FODMAP 绿灯",
-          "title": "无麸质照烧去皮鸡腿 + 清炒菜心 + 熟米饭 150g",
-          "detail": "一次做 4 个鸡腿（无麸质酱油+姜丝+少许糖），两人吃 2 个、留 2 个给晚上",
-          "kcal": 590,
+          "fodmapTip": "青椒 ≤75g 绿灯",
+          "title": "海盐黑胡椒煎牛肋条配青椒 + 蒜香油拌油麦菜 + 熟米饭 150g",
+          "detail": "牛肋条切小块煎香，下青椒（≤75g，若用红彩椒控制在 ≤43g）快翻提香，盛出一半留给晚上；油麦菜烫熟拌无蒜粒蒜香油",
+          "kcal": 600,
           "protein": 28
         },
         {
@@ -172,11 +328,11 @@
           "type": "dn",
           "tag": "晚·3分钟",
           "fodmap": "green",
-          "fodmapTip": "老豆腐 ≤170g 绿灯",
-          "title": "热中午留的照烧鸡腿 + 压榨老豆腐 120g 淋香油 + 熟米饭 140g",
-          "detail": "豆腐只买压榨老豆腐/北豆腐（已滤去高 FODMAP 的 GOS），同时补钙",
-          "kcal": 590,
-          "protein": 26
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "复热黑胡椒牛肋条 + 2分钟烫大虾仁 80g ＆ 生菜 + 熟米饭 140g",
+          "detail": "微波热牛肋条的同时，开水锅 2 分钟一锅烫熟大虾仁和生菜，撒海盐滴香油即可开吃",
+          "kcal": 530,
+          "protein": 31
         }
       ]
     },
@@ -184,40 +340,40 @@
       "dayIndex": 3,
       "short": "周三",
       "label": "星期三",
-      "trick": "排骨一锅通吃",
+      "trick": "红烧牛腩+虾仁豆腐汤",
       "meals": [
         {
           "id": "d3-bf",
           "type": "bf",
           "tag": "早·0开火",
-          "fodmap": "amber",
-          "fodmapTip": "选青偏黄香蕉",
-          "title": "水煮蛋 2 个 + 青偏黄香蕉 1 根 + 杏仁奶 250ml",
-          "detail": "注意选未长黑斑的青偏黄香蕉（Monash 低 FODMAP）",
-          "kcal": 370,
-          "protein": 17
+          "fodmap": "green",
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "水煮蛋 2 个 + 海盐温热白米饭 120g",
+          "detail": "0 开火极简组合，胃口小时先吃 1 个蛋+小半碗饭，另一半带到上午当加餐，绝不顶胃",
+          "kcal": 320,
+          "protein": 15
         },
         {
           "id": "d3-ln",
           "type": "ln",
           "tag": "午·夫妻共食",
           "fodmap": "green",
-          "fodmapTip": "蒜香油 0 果聚糖",
-          "title": "土豆胡萝卜炖排骨 + 蒜香油炒油麦菜 + 熟米饭 150g",
-          "detail": "一次炖大锅软烂入味；用蒜香油代替大蒜（果聚糖不溶于油，有蒜香不胀气）",
-          "kcal": 610,
-          "protein": 26
+          "fodmapTip": "青椒 ≤75g 绿灯",
+          "title": "姜丝红烧牛腩 + 青椒炒鸡蛋 + 熟米饭 150g",
+          "detail": "牛腩用无麸质酱油+姜片+葱绿炖软（留一半给晚）；青椒（≤75g）快炒鸡蛋，夫妻共食零鱼虾",
+          "kcal": 590,
+          "protein": 29
         },
         {
           "id": "d3-dn",
           "type": "dn",
           "tag": "晚·3分钟",
           "fodmap": "green",
-          "fodmapTip": "低 FODMAP 绿灯",
-          "title": "热另一半土豆排骨 + 熟米饭 140g",
-          "detail": "馋鱼的话开水 2 分钟烫一把免浆黑鱼片 100g 淋香油，连炒锅都不用洗",
-          "kcal": 590,
-          "protein": 29
+          "fodmapTip": "老豆腐 ≤170g 绿灯",
+          "title": "复热红烧牛腩 + 3分钟虾仁老豆腐清汤 + 熟米饭 130g",
+          "detail": "小锅烧水放姜丝、北豆腐 120g、去壳大虾仁 70g 煮 3 分钟加盐撒葱绿，零油烟又高蛋白高钙",
+          "kcal": 540,
+          "protein": 33
         }
       ]
     },
@@ -225,27 +381,27 @@
       "dayIndex": 4,
       "short": "周四",
       "label": "星期四",
-      "trick": "椰浆咖喱拌饭",
+      "trick": "清炖牛肋条暖胃日",
       "meals": [
         {
           "id": "d4-bf",
           "type": "bf",
           "tag": "早·0开火",
           "fodmap": "green",
-          "fodmapTip": "花生酱+草莓 绿灯",
-          "title": "水煮蛋 2 个 + 纯大米饼抹 1 勺纯花生酱 + 冻干草莓 1 小把",
-          "detail": "花生酱与草莓均为 Monash 极低 FODMAP，热量密度高不占胃",
-          "kcal": 390,
-          "protein": 18
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "水煮蛋 2 个 + 微波热白米饭 120g",
+          "detail": "3 分钟解决早餐，米饭淋一点温水或无麸质酱油顺口好咽；记得搭配今日 500 卡山姆低 FODMAP 零食",
+          "kcal": 320,
+          "protein": 15
         },
         {
           "id": "d4-ln",
           "type": "ln",
           "tag": "午·夫妻共食",
           "fodmap": "green",
-          "fodmapTip": "避日式咖喱块",
-          "title": "姜黄椰浆土豆鸡块 + 清炒黄瓜片 + 熟米饭 150g",
-          "detail": "用纯姜黄粉/纯咖喱粉+纯椰浆炖双份，避开含小麦和蒜洋葱粉的日式咖喱块",
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "原味清炖牛肋条 + 白灼油麦菜 + 熟米饭 150g",
+          "detail": "牛肋条只加姜片、葱绿与海盐炖至软烂，汤清肉嫩不刺激肠胃，留一半给晚上；油麦菜沸水焯熟淋无麸质酱油",
           "kcal": 600,
           "protein": 28
         },
@@ -254,11 +410,11 @@
           "type": "dn",
           "tag": "晚·3分钟",
           "fodmap": "green",
-          "fodmapTip": "软糯好消化",
-          "title": "微波炉热另一半椰浆土豆鸡块，直接浇熟米饭 140g 拌着吃",
-          "detail": "汤汁拌饭软糯好消化，完全不顶胃",
-          "kcal": 570,
-          "protein": 27
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "复热清炖牛肋条 + 2分钟水煮大虾仁 80g + 熟米饭 140g",
+          "detail": "中午留的清炖牛肋条微波热透，顺手烫 80g 去壳大虾仁，清爽高蛋白无油烟",
+          "kcal": 530,
+          "protein": 31
         }
       ]
     },
@@ -266,28 +422,28 @@
       "dayIndex": 5,
       "short": "周五",
       "label": "星期五",
-      "trick": "快手炒牛+老豆腐",
+      "trick": "高钙老豆腐+虾仁滑蛋",
       "meals": [
         {
           "id": "d5-bf",
           "type": "bf",
           "tag": "早·0开火",
-          "fodmap": "amber",
-          "fodmapTip": "板栗 ≤100g 绿灯",
-          "title": "水煮蛋 2 个 + 山姆有机板栗仁 80g + 杏仁奶 250ml",
-          "detail": "提前备好的鸡蛋+板栗，出门前 3 分钟解决",
-          "kcal": 380,
-          "protein": 18
+          "fodmap": "green",
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "微波炉 2 分钟蒸蛋羹（2蛋）+ 热白米饭 120g",
+          "detail": "嫩滑不费牙，早上胃口没开也能轻松吃下，稳住上午蛋白底盘",
+          "kcal": 320,
+          "protein": 15
         },
         {
           "id": "d5-ln",
           "type": "ln",
           "tag": "午·夫妻共食",
-          "fodmap": "green",
-          "fodmapTip": "老豆腐 绿灯",
-          "title": "彩椒滑炒嫩牛肉片 + 煎压榨老豆腐 + 熟米饭 150g",
-          "detail": "牛肉片用玉米淀粉+无麸质酱油上浆，10 分钟炒双份留一半给晚上",
-          "kcal": 600,
+          "fodmap": "amber",
+          "fodmapTip": "红彩椒 ≤43g / 青椒 ≤75g",
+          "title": "彩椒青椒小炒牛腩片 + 香煎压榨老豆腐 + 熟米饭 150g",
+          "detail": "牛腩切薄片快炒青椒与少量红彩椒（≤43g 防果糖），留一半给晚；压榨老豆腐 150g 少油煎金黄撒海盐",
+          "kcal": 590,
           "protein": 30
         },
         {
@@ -295,11 +451,11 @@
           "type": "dn",
           "tag": "晚·3分钟",
           "fodmap": "green",
-          "fodmapTip": "双蛋白 0 FODMAP",
-          "title": "热中午留的嫩牛肉片 + 开水 2 分钟烫去壳虾仁 80g + 熟米饭 140g",
-          "detail": "双蛋白组合，虾仁零油烟快速补齐蛋白",
-          "kcal": 580,
-          "protein": 28
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "复热青椒牛腩 + 3分钟微波/快手虾仁滑蛋 + 熟米饭 130g",
+          "detail": "去壳虾仁 70g 焯熟打入 1 颗蛋液+葱绿，小火或微波 2 分钟滑熟，软嫩鲜甜极好消化",
+          "kcal": 540,
+          "protein": 32
         }
       ]
     },
@@ -307,137 +463,435 @@
       "dayIndex": 6,
       "short": "周六",
       "label": "星期六",
-      "trick": "电饭煲一键焖鸡",
+      "trick": "周末懒人一锅炖",
       "meals": [
         {
           "id": "d6-bf",
           "type": "bf",
           "tag": "早·0开火",
-          "fodmap": "amber",
-          "fodmapTip": "芝麻酱 ≤20g 绿灯",
-          "title": "盐焗鹌鹑蛋/水煮蛋 2 颗 + 原味纯米糕 1 块 + 1 勺纯芝麻酱",
-          "detail": "纯芝麻酱（≤20g）低 FODMAP 且极佳补钙",
-          "kcal": 390,
-          "protein": 17
+          "fodmap": "green",
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "水煮蛋 2 个 + 暖胃肉汤泡白米饭 120g",
+          "detail": "周末多睡会儿，用前两天留的一点清牛肉汤泡热米饭配水煮蛋，零开火 2 分钟开吃",
+          "kcal": 320,
+          "protein": 15
         },
         {
           "id": "d6-ln",
           "type": "ln",
           "tag": "午·夫妻共食",
           "fodmap": "green",
-          "fodmapTip": "姜葱绿蘸料 绿灯",
-          "title": "电饭煲盐焗/白切鸡腿 + 清炒菜心 + 熟米饭 150g",
-          "detail": "0 油烟一次焖 4 个鸡腿，配姜丝葱绿花生油蘸料，留一半晚上吃",
+          "fodmapTip": "老豆腐 ≤170g 绿灯",
+          "title": "牛肋条炖压榨老豆腐 + 清烫生菜 + 熟米饭 150g",
+          "detail": "牛肋条的肉香融进北豆腐（≤170g），只放姜葱绿和无麸质酱油一锅出，留一半给晚上",
           "kcal": 600,
-          "protein": 28
+          "protein": 30
         },
         {
           "id": "d6-dn",
           "type": "dn",
-          "tag": "晚·5分钟",
+          "tag": "晚·3分钟",
           "fodmap": "green",
-          "fodmapTip": "低 FODMAP 绿灯",
-          "title": "中午剩的鸡腿撕丝 + 紫菜蛋花汤 + 熟米饭 140g",
-          "detail": "想吃米粉时可直接 5 分钟煮纯大米粉配速冻虾仁",
-          "kcal": 590,
-          "protein": 28
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "复热牛肋条炖老豆腐 + 2分钟白灼大虾仁 80g + 熟米饭 140g",
+          "detail": "热好炖菜再顺手开水烫 80g 大虾仁，周末晚上零油烟轻松收尾",
+          "kcal": 540,
+          "protein": 32
         }
       ]
     },
     {
-      "dayIndex": 0,
+      "dayIndex": 7,
       "short": "周日",
       "label": "星期日",
-      "trick": "滑肉汤变身米粉",
+      "trick": "清冰箱无浪费",
       "meals": [
         {
-          "id": "d0-bf",
+          "id": "d7-bf",
           "type": "bf",
           "tag": "早·0开火",
-          "fodmap": "amber",
-          "fodmapTip": "红薯 ≤75g / 土豆0限制",
-          "title": "水煮蛋 2 个 + 熟土豆（或红薯 ≤75g）+ 杏仁奶 250ml",
-          "detail": "土豆 0 FODMAP；红薯含甘露醇，单次控制在 75g 以内",
-          "kcal": 370,
-          "protein": 17
+          "fodmap": "green",
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "水煮蛋 2 个 + 热白米饭 120g",
+          "detail": "顺手清掉本周剩下的鸡蛋和米饭，吃七分饱，留肚子给下午零食加餐",
+          "kcal": 320,
+          "protein": 15
         },
         {
-          "id": "d0-ln",
+          "id": "d7-ln",
           "type": "ln",
           "tag": "午·夫妻共食",
           "fodmap": "green",
-          "fodmapTip": "压榨老豆腐 绿灯",
-          "title": "番茄滑肉老豆腐煲 + 熟米饭 150g",
-          "detail": "猪里脊肉片玉米淀粉上浆 + 压榨老豆腐 + 番茄，多炖半锅汤留给晚上",
-          "kcal": 600,
-          "protein": 28
+          "fodmapTip": "青椒 ≤75g / 豆腐 ≤170g",
+          "title": "海盐黑胡椒煎剩余牛腩/牛肋条 + 青椒炒老豆腐 + 熟米饭 150g",
+          "detail": "把剩余牛肉一次煎好留一半给晚；青椒（≤75g）配北豆腐条（≤150g）快炒收尾不浪费",
+          "kcal": 590,
+          "protein": 29
         },
         {
-          "id": "d0-dn",
+          "id": "d7-dn",
           "type": "dn",
-          "tag": "晚·5分钟",
+          "tag": "晚·3分钟",
           "fodmap": "green",
-          "fodmapTip": "纯大米粉 0 FODMAP",
-          "title": "中午番茄汤烧开下纯大米粉 70g + 鸡蛋 1 个 + 虾仁几颗",
-          "detail": "一锅汤变身热乎海鲜滑肉米粉，5 分钟出锅超省事",
-          "kcal": 580,
-          "protein": 27
+          "fodmapTip": "0 FODMAP 绿灯",
+          "title": "复热黑胡椒牛肉豆腐 + 虾仁生菜清汤 + 熟米饭 140g",
+          "detail": "最后的大虾仁 80g 和生菜下姜丝葱绿沸水滚 2 分钟，清甜暖胃，一周食材完美清仓！",
+          "kcal": 530,
+          "protein": 31
         }
       ]
     }
   ],
   "snacks": [
-    { "id": "s-p1", "cat": "pro", "light": "green", "limit": "0 FODMAP", "name": "碳烤鳕鱼片 / 软烤鱼干", "serving": "35g", "kcal": 120, "protein": 18, "tip": "爱吃鱼虾首选，查无小麦酱油" },
-    { "id": "s-p2", "cat": "pro", "light": "green", "limit": "0 FODMAP", "name": "鲜烤虾干 / 磷虾干 / 鱿鱼丝", "serving": "30g", "kcal": 105, "protein": 17, "tip": "天然高钙 + 零负担补蛋白" },
-    { "id": "s-p3", "cat": "pro", "light": "green", "limit": "查配料表", "name": "原味海盐风干牛肉干", "serving": "30g", "kcal": 110, "protein": 16, "tip": "只选纯盐/黑胡椒款，避开蒜粉小麦酱油" },
-    { "id": "s-p4", "cat": "pro", "light": "green", "limit": "查配料表", "name": "无淀粉原味鸡胸肉肠", "serving": "1根", "kcal": 90, "protein": 11, "tip": "核对无小麦淀粉、无蒜洋葱粉" },
-    { "id": "s-p5", "cat": "pro", "light": "green", "limit": "0 FODMAP", "name": "盐焗鹌鹑蛋 / 水煮蛋", "serving": "4-5颗", "kcal": 95, "protein": 9, "tip": "独立小包方便带，查无小麦酱油" },
-    { "id": "s-p6", "cat": "pro", "light": "green", "limit": "0 乳糖", "name": "果味分离乳清 Clear Whey", "serving": "1勺", "kcal": 100, "protein": 22, "tip": "冲出来像果汁，练后锁肌神器" },
-
-    { "id": "s-c1", "cat": "carb", "light": "green", "limit": "0 FODMAP", "name": "原味海盐纯土豆薯片", "serving": "30g", "kcal": 160, "protein": 2, "tip": "配料只有土豆+油+盐，解馋神器" },
-    { "id": "s-c2", "cat": "carb", "light": "amber", "limit": "≤100g/次", "name": "MM 有机板栗仁", "serving": "80-100g", "kcal": 175, "protein": 3, "tip": "Monash 认证低 FODMAP，控量在1小袋内" },
-    { "id": "s-c3", "cat": "carb", "light": "green", "limit": "0 FODMAP", "name": "原味非油炸纯大米饼", "serving": "30g", "kcal": 125, "protein": 2, "tip": "确认配料以大米为主、无小麦粉" },
-    { "id": "s-c4", "cat": "carb", "light": "green", "limit": "查调味粉", "name": "原味海盐纯玉米脆片", "serving": "30g", "kcal": 145, "protein": 2, "tip": "选纯玉米海盐款，避开洋葱蒜粉" },
-    { "id": "s-c5", "cat": "carb", "light": "green", "limit": "极低 FODMAP", "name": "冻干草莓", "serving": "25-30g", "kcal": 105, "protein": 1, "tip": "入口即化完全不占胃容积" },
-    { "id": "s-c6", "cat": "carb", "light": "amber", "limit": "选青偏黄", "name": "原味木薯虾片 / 青偏黄香蕉", "serving": "1份", "kcal": 115, "protein": 1, "tip": "木薯虾片无小麦 / 香蕉选未长黑斑的" },
-
-    { "id": "s-f1", "cat": "fat", "light": "green", "limit": "≤40g安全", "name": "原味/海盐夏威夷果", "serving": "25-30g", "kcal": 195, "protein": 2, "tip": "Monash 安全上限高达 20 颗，热量密度王" },
-    { "id": "s-f2", "cat": "fat", "light": "green", "limit": "≤30g安全", "name": "原味核桃仁", "serving": "25-30g", "kcal": 175, "protein": 4, "tip": "安全上限 10 半，富含 Omega-3" },
-    { "id": "s-f3", "cat": "fat", "light": "amber", "limit": "≤20g安全", "name": "原味碧根果", "serving": "20g", "kcal": 140, "protein": 2, "tip": "控量 10 半以内，大份变中 FODMAP" },
-    { "id": "s-f4", "cat": "fat", "light": "green", "limit": "≤28g安全", "name": "原味烤花生 / 100%纯花生酱", "serving": "28g", "kcal": 165, "protein": 7, "tip": "Monash 极低 FODMAP，补油又补蛋白" },
-    { "id": "s-f5", "cat": "fat", "light": "amber", "limit": "≤20g安全", "name": "100% 纯芝麻酱", "serving": "15-20g", "kcal": 115, "protein": 4, "tip": "蘸米饼/拌饭，不喝牛奶补钙佳品" },
-    { "id": "s-f6", "cat": "fat", "light": "green", "limit": "查酱油", "name": "海盐橄榄油烤海苔", "serving": "2小包", "kcal": 70, "protein": 3, "tip": "核对无小麦酱油与蒜粉" }
+    {
+      "id": "s-p1",
+      "cat": "pro",
+      "light": "green",
+      "limit": "0 FODMAP",
+      "name": "碳烤鳕鱼片 / 软烤鱼干",
+      "serving": "35g",
+      "kcal": 120,
+      "protein": 18,
+      "tip": "爱吃鱼虾首选，查无小麦酱油"
+    },
+    {
+      "id": "s-p2",
+      "cat": "pro",
+      "light": "green",
+      "limit": "0 FODMAP",
+      "name": "鲜烤虾干 / 磷虾干 / 鱿鱼丝",
+      "serving": "30g",
+      "kcal": 105,
+      "protein": 17,
+      "tip": "天然高钙 + 零负担补蛋白"
+    },
+    {
+      "id": "s-p3",
+      "cat": "pro",
+      "light": "green",
+      "limit": "查配料表",
+      "name": "原味海盐风干牛肉干",
+      "serving": "30g",
+      "kcal": 110,
+      "protein": 16,
+      "tip": "只选纯盐/黑胡椒款，避开蒜粉小麦酱油"
+    },
+    {
+      "id": "s-p4",
+      "cat": "pro",
+      "light": "green",
+      "limit": "查配料表",
+      "name": "无淀粉原味鸡胸肉肠",
+      "serving": "1根",
+      "kcal": 90,
+      "protein": 11,
+      "tip": "核对无小麦淀粉、无蒜洋葱粉"
+    },
+    {
+      "id": "s-p5",
+      "cat": "pro",
+      "light": "green",
+      "limit": "0 FODMAP",
+      "name": "盐焗鹌鹑蛋 / 水煮蛋",
+      "serving": "4-5颗",
+      "kcal": 95,
+      "protein": 9,
+      "tip": "独立小包方便带，查无小麦酱油"
+    },
+    {
+      "id": "s-p6",
+      "cat": "pro",
+      "light": "green",
+      "limit": "0 乳糖",
+      "name": "果味分离乳清 Clear Whey",
+      "serving": "1勺",
+      "kcal": 100,
+      "protein": 22,
+      "tip": "冲出来像果汁，练后锁肌神器"
+    },
+    {
+      "id": "s-c1",
+      "cat": "carb",
+      "light": "green",
+      "limit": "0 FODMAP",
+      "name": "原味海盐纯土豆薯片",
+      "serving": "30g",
+      "kcal": 160,
+      "protein": 2,
+      "tip": "配料只有土豆+油+盐，解馋神器"
+    },
+    {
+      "id": "s-c2",
+      "cat": "carb",
+      "light": "amber",
+      "limit": "≤100g/次",
+      "name": "MM 有机板栗仁",
+      "serving": "80-100g",
+      "kcal": 175,
+      "protein": 3,
+      "tip": "Monash 认证低 FODMAP，控量在1小袋内"
+    },
+    {
+      "id": "s-c3",
+      "cat": "carb",
+      "light": "green",
+      "limit": "0 FODMAP",
+      "name": "原味非油炸纯大米饼",
+      "serving": "30g",
+      "kcal": 125,
+      "protein": 2,
+      "tip": "确认配料以大米为主、无小麦粉"
+    },
+    {
+      "id": "s-c4",
+      "cat": "carb",
+      "light": "green",
+      "limit": "查调味粉",
+      "name": "原味海盐纯玉米脆片",
+      "serving": "30g",
+      "kcal": 145,
+      "protein": 2,
+      "tip": "选纯玉米海盐款，避开洋葱蒜粉"
+    },
+    {
+      "id": "s-c5",
+      "cat": "carb",
+      "light": "green",
+      "limit": "极低 FODMAP",
+      "name": "冻干草莓",
+      "serving": "25-30g",
+      "kcal": 105,
+      "protein": 1,
+      "tip": "入口即化完全不占胃容积"
+    },
+    {
+      "id": "s-c6",
+      "cat": "carb",
+      "light": "amber",
+      "limit": "选青偏黄",
+      "name": "原味木薯虾片 / 青偏黄香蕉",
+      "serving": "1份",
+      "kcal": 115,
+      "protein": 1,
+      "tip": "木薯虾片无小麦 / 香蕉选未长黑斑的"
+    },
+    {
+      "id": "s-f1",
+      "cat": "fat",
+      "light": "green",
+      "limit": "≤40g安全",
+      "name": "原味/海盐夏威夷果",
+      "serving": "25-30g",
+      "kcal": 195,
+      "protein": 2,
+      "tip": "Monash 安全上限高达 20 颗，热量密度王"
+    },
+    {
+      "id": "s-f2",
+      "cat": "fat",
+      "light": "green",
+      "limit": "≤30g安全",
+      "name": "原味核桃仁",
+      "serving": "25-30g",
+      "kcal": 175,
+      "protein": 4,
+      "tip": "安全上限 10 半，富含 Omega-3"
+    },
+    {
+      "id": "s-f3",
+      "cat": "fat",
+      "light": "amber",
+      "limit": "≤20g安全",
+      "name": "原味碧根果",
+      "serving": "20g",
+      "kcal": 140,
+      "protein": 2,
+      "tip": "控量 10 半以内，大份变中 FODMAP"
+    },
+    {
+      "id": "s-f4",
+      "cat": "fat",
+      "light": "green",
+      "limit": "≤28g安全",
+      "name": "原味烤花生 / 100%纯花生酱",
+      "serving": "28g",
+      "kcal": 165,
+      "protein": 7,
+      "tip": "Monash 极低 FODMAP，补油又补蛋白"
+    },
+    {
+      "id": "s-f5",
+      "cat": "fat",
+      "light": "amber",
+      "limit": "≤20g安全",
+      "name": "100% 纯芝麻酱",
+      "serving": "15-20g",
+      "kcal": 115,
+      "protein": 4,
+      "tip": "蘸米饼/拌饭，不喝牛奶补钙佳品"
+    },
+    {
+      "id": "s-f6",
+      "cat": "fat",
+      "light": "green",
+      "limit": "查酱油",
+      "name": "海盐橄榄油烤海苔",
+      "serving": "2小包",
+      "kcal": 70,
+      "protein": 3,
+      "tip": "核对无小麦酱油与蒜粉"
+    }
   ],
   "ingredientIndex": [
-    { "name": "腰果 / 腰果仁", "status": "red", "reason": "极高 FODMAP（GOS + 果聚糖），少量即易胀气" },
-    { "name": "开心果", "status": "red", "reason": "极高 FODMAP（GOS + 果聚糖），超过 7 颗即超标" },
-    { "name": "混合每日坚果包", "status": "red", "reason": "通常含腰果、超量扁桃仁及高果糖蔓越莓/葡萄干" },
-    { "name": "扁桃仁 / 巴旦木", "status": "amber", "reason": "≤10 颗（12g）绿灯；超过 20 颗即变高 FODMAP（GOS）" },
-    { "name": "夏威夷果", "status": "green", "reason": "Monash 绿灯安全上限高达 40g（约 20 颗），最稳坚果" },
-    { "name": "核桃仁", "status": "green", "reason": "≤30g（约 10 半）为安全低 FODMAP" },
-    { "name": "碧根果", "status": "amber", "reason": "≤20g（约 10 半）安全，过量含 GOS" },
-    { "name": "花生 / 100%纯花生酱", "status": "green", "reason": "Monash 极低 FODMAP（花生 28g / 花生酱 32g 均绿灯）" },
-    { "name": "板栗 / 有机板栗仁", "status": "amber", "reason": "水煮高达 20 颗安全；烘烤板栗单次控制在 ≤80-100g（10颗左右）" },
-    { "name": "普通整豆豆浆", "status": "red", "reason": "整颗黄豆含大量水溶性 GOS，易产气腹胀" },
-    { "name": "嫩豆腐 / 内酯豆腐", "status": "red", "reason": "未压榨去水，保留了高浓度水溶性 GOS" },
-    { "name": "压榨老豆腐 / 北豆腐", "status": "green", "reason": "压榨已滤去 GOS，Monash 安全量高达 170g" },
-    { "name": "杏仁奶（无添加菊粉）", "status": "green", "reason": "Monash 认证低 FODMAP（250ml 绿灯），可替代豆浆牛奶" },
-    { "name": "苹果 / 苹果干", "status": "red", "reason": "高过量果糖 + 山梨醇，极易引发肠胃胀气" },
-    { "name": "NFC 椰子水", "status": "red", "reason": "含山梨醇，超过 100ml 即变高 FODMAP" },
-    { "name": "大蒜 / 蒜粉 / 洋葱 / 葱白", "status": "red", "reason": "果聚糖含量天花板，极易诱发胀气腹痛" },
-    { "name": "蒜香油（Garlic-infused oil）", "status": "green", "reason": "果聚糖不溶于油！只有蒜香，0 FODMAP 不胀气" },
-    { "name": "葱绿（仅葱叶绿色部分） / 姜", "status": "green", "reason": "0 FODMAP，中式炒菜去腥提香完美替代" },
-    { "name": "青偏黄香蕉（未长黑斑）", "status": "green", "reason": "1 根（100g）属低 FODMAP；熟透长黑斑香蕉果聚糖飙升变红灯" },
-    { "name": "草莓 / 冻干草莓 / 蓝莓", "status": "green", "reason": "Monash 认证极低 FODMAP 水果" },
-    { "name": "芒果 / 冻干无花果 / 西瓜", "status": "red", "reason": "高过量果糖/多元醇，易腹胀" },
-    { "name": "土豆 / 原味海盐薯片", "status": "green", "reason": "土豆本身 0 FODMAP + 0 麸质，原味薯片配料只有土豆+油+盐" },
-    { "name": "红薯 / 地瓜", "status": "amber", "reason": "含甘露醇，单次 ≤75g 安全，吃多易胀气" },
-    { "name": "白米饭 / 纯大米粉 / 纯河粉", "status": "green", "reason": "0 FODMAP + 0 麸质，最温和好消化的主食" },
-    { "name": "绿豆粉丝", "status": "red", "reason": "绿豆含 GOS，建议换纯大米粉丝" },
-    { "name": "普通生抽 / 老抽 / 蚝油", "status": "red", "reason": "传统酿造含约 50% 小麦（麸质）！必须换无麸质 Tamari 酱油" },
-    { "name": "日式咖喱块", "status": "red", "reason": "几乎都含小麦粉 + 洋葱粉 + 蒜粉，请改用纯姜黄粉/纯咖喱粉+纯椰浆" },
-    { "name": "瑞士卷 / 麻薯 / 蛋黄酥 / 饼干", "status": "red", "reason": "含小麦面粉（麸质）与乳制品，山姆烘焙区直接跳过" },
-    { "name": "蜂蜜 / 麦芽糖浆 / 高果糖浆", "status": "red", "reason": "蜂蜜高果糖（高 FODMAP）；麦芽糖浆可能含大麦/小麦麸质" },
-    { "name": "分离乳清蛋白（WPI）", "status": "green", "reason": "已过滤绝大部分乳糖，属低 FODMAP 且吸收最快" }
+    {
+      "name": "腰果 / 腰果仁",
+      "status": "red",
+      "reason": "极高 FODMAP（GOS + 果聚糖），少量即易胀气"
+    },
+    {
+      "name": "开心果",
+      "status": "red",
+      "reason": "极高 FODMAP（GOS + 果聚糖），超过 7 颗即超标"
+    },
+    {
+      "name": "混合每日坚果包",
+      "status": "red",
+      "reason": "通常含腰果、超量扁桃仁及高果糖蔓越莓/葡萄干"
+    },
+    {
+      "name": "扁桃仁 / 巴旦木",
+      "status": "amber",
+      "reason": "≤10 颗（12g）绿灯；超过 20 颗即变高 FODMAP（GOS）"
+    },
+    {
+      "name": "夏威夷果",
+      "status": "green",
+      "reason": "Monash 绿灯安全上限高达 40g（约 20 颗），最稳坚果"
+    },
+    {
+      "name": "核桃仁",
+      "status": "green",
+      "reason": "≤30g（约 10 半）为安全低 FODMAP"
+    },
+    {
+      "name": "碧根果",
+      "status": "amber",
+      "reason": "≤20g（约 10 半）安全，过量含 GOS"
+    },
+    {
+      "name": "花生 / 100%纯花生酱",
+      "status": "green",
+      "reason": "Monash 极低 FODMAP（花生 28g / 花生酱 32g 均绿灯）"
+    },
+    {
+      "name": "板栗 / 有机板栗仁",
+      "status": "amber",
+      "reason": "水煮高达 20 颗安全；烘烤板栗单次控制在 ≤80-100g（10颗左右）"
+    },
+    {
+      "name": "普通整豆豆浆",
+      "status": "red",
+      "reason": "整颗黄豆含大量水溶性 GOS，易产气腹胀"
+    },
+    {
+      "name": "嫩豆腐 / 内酯豆腐",
+      "status": "red",
+      "reason": "未压榨去水，保留了高浓度水溶性 GOS"
+    },
+    {
+      "name": "压榨老豆腐 / 北豆腐",
+      "status": "green",
+      "reason": "压榨已滤去 GOS，Monash 安全量高达 170g"
+    },
+    {
+      "name": "杏仁奶（无添加菊粉）",
+      "status": "green",
+      "reason": "Monash 认证低 FODMAP（250ml 绿灯），可替代豆浆牛奶"
+    },
+    {
+      "name": "苹果 / 苹果干",
+      "status": "red",
+      "reason": "高过量果糖 + 山梨醇，极易引发肠胃胀气"
+    },
+    {
+      "name": "NFC 椰子水",
+      "status": "red",
+      "reason": "含山梨醇，超过 100ml 即变高 FODMAP"
+    },
+    {
+      "name": "大蒜 / 蒜粉 / 洋葱 / 葱白",
+      "status": "red",
+      "reason": "果聚糖含量天花板，极易诱发胀气腹痛"
+    },
+    {
+      "name": "蒜香油（Garlic-infused oil）",
+      "status": "green",
+      "reason": "果聚糖不溶于油！只有蒜香，0 FODMAP 不胀气"
+    },
+    {
+      "name": "葱绿（仅葱叶绿色部分） / 姜",
+      "status": "green",
+      "reason": "0 FODMAP，中式炒菜去腥提香完美替代"
+    },
+    {
+      "name": "青偏黄香蕉（未长黑斑）",
+      "status": "green",
+      "reason": "1 根（100g）属低 FODMAP；熟透长黑斑香蕉果聚糖飙升变红灯"
+    },
+    {
+      "name": "草莓 / 冻干草莓 / 蓝莓",
+      "status": "green",
+      "reason": "Monash 认证极低 FODMAP 水果"
+    },
+    {
+      "name": "芒果 / 冻干无花果 / 西瓜",
+      "status": "red",
+      "reason": "高过量果糖/多元醇，易腹胀"
+    },
+    {
+      "name": "土豆 / 原味海盐薯片",
+      "status": "green",
+      "reason": "土豆本身 0 FODMAP + 0 麸质，原味薯片配料只有土豆+油+盐"
+    },
+    {
+      "name": "红薯 / 地瓜",
+      "status": "amber",
+      "reason": "含甘露醇，单次 ≤75g 安全，吃多易胀气"
+    },
+    {
+      "name": "白米饭 / 纯大米粉 / 纯河粉",
+      "status": "green",
+      "reason": "0 FODMAP + 0 麸质，最温和好消化的主食"
+    },
+    {
+      "name": "绿豆粉丝",
+      "status": "red",
+      "reason": "绿豆含 GOS，建议换纯大米粉丝"
+    },
+    {
+      "name": "普通生抽 / 老抽 / 蚝油",
+      "status": "red",
+      "reason": "传统酿造含约 50% 小麦（麸质）！必须换无麸质 Tamari 酱油"
+    },
+    {
+      "name": "日式咖喱块",
+      "status": "red",
+      "reason": "几乎都含小麦粉 + 洋葱粉 + 蒜粉，请改用纯姜黄粉/纯咖喱粉+纯椰浆"
+    },
+    {
+      "name": "瑞士卷 / 麻薯 / 蛋黄酥 / 饼干",
+      "status": "red",
+      "reason": "含小麦面粉（麸质）与乳制品，山姆烘焙区直接跳过"
+    },
+    {
+      "name": "蜂蜜 / 麦芽糖浆 / 高果糖浆",
+      "status": "red",
+      "reason": "蜂蜜高果糖（高 FODMAP）；麦芽糖浆可能含大麦/小麦麸质"
+    },
+    {
+      "name": "分离乳清蛋白（WPI）",
+      "status": "green",
+      "reason": "已过滤绝大部分乳糖，属低 FODMAP 且吸收最快"
+    }
   ]
 }

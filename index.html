@@ -23,6 +23,8 @@
     --teal-light: #E4F0F4;
     --amber: #B06714;
     --amber-light: #FDF1DE;
+    --red: #B23B26;
+    --red-light: #FCECE8;
     --text: #222724;
     --muted: #6C756F;
     --radius: 18px;
@@ -33,7 +35,7 @@
     color: var(--text);
     font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.5;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
     max-width: 520px;
     margin: 0 auto;
     min-height: 100vh;
@@ -43,437 +45,292 @@
   .hero {
     background: linear-gradient(145deg, #1E493A 0%, #2D624E 65%, #37705A 100%);
     color: #fff;
-    padding: calc(18px + env(safe-area-inset-top)) 18px 20px;
+    padding: calc(16px + env(safe-area-inset-top)) 16px 18px;
     border-bottom-left-radius: 26px;
     border-bottom-right-radius: 26px;
     box-shadow: 0 10px 28px rgba(30, 73, 58, 0.16);
   }
-  .hero-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .app-title {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-  .update-pill {
-    font-size: 11px;
-    background: rgba(255,255,255,0.16);
-    padding: 3px 9px;
-    border-radius: 999px;
-    color: #E8F4EE;
-  }
-  .hero-badges {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .h-badge {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.2);
-  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .app-title { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
+  .update-pill { font-size: 11px; background: rgba(255,255,255,0.16); padding: 3px 9px; border-radius: 999px; color: #E8F4EE; }
+  .hero-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .h-badge { font-size: 11px; font-weight: 600; padding: 2.5px 9px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); }
   .h-badge.warm { background: #E08250; border-color: #E08250; }
 
-  /* Progress Box */
   .progress-box {
     background: rgba(255,255,255,0.13);
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 16px;
     padding: 12px 14px;
   }
-  .prog-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .prog-item .lbl {
-    font-size: 11.5px;
-    color: rgba(255,255,255,0.84);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 4px;
-  }
-  .prog-item .val {
-    font-size: 18px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-  }
+  .prog-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .prog-item .lbl { font-size: 11.5px; color: rgba(255,255,255,0.84); display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .prog-item .val { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
   .prog-item .val span { font-size: 11.5px; font-weight: 400; opacity: 0.85; }
-  .bar-track {
-    height: 6px;
-    background: rgba(255,255,255,0.22);
-    border-radius: 999px;
-    margin-top: 6px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: #FFE0A3;
-    transition: width 0.25s ease;
-  }
+  .bar-track { height: 6px; background: rgba(255,255,255,0.22); border-radius: 999px; margin-top: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: #FFE0A3; transition: width 0.25s ease; }
   .bar-fill.pro { background: #8CE2BE; }
 
-  /* Workout Toggle */
   .workout-toggle {
-    margin-top: 12px;
+    margin-top: 11px;
     background: rgba(0,0,0,0.16);
     border-radius: 12px;
-    padding: 9px 12px;
+    padding: 8px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
     user-select: none;
   }
-  .workout-toggle.active {
-    background: rgba(224, 130, 80, 0.34);
-    border: 1px solid rgba(255, 212, 180, 0.45);
-  }
-  .wt-left { font-size: 12.8px; font-weight: 600; }
-  .wt-sub { font-size: 11px; color: rgba(255,255,255,0.82); font-weight: 400; }
-  .switch {
-    width: 44px;
-    height: 24px;
-    background: rgba(255,255,255,0.28);
-    border-radius: 999px;
-    position: relative;
-    transition: background 0.2s;
-    flex-shrink: 0;
-  }
-  .switch::after {
-    content: "";
-    width: 20px;
-    height: 20px;
-    background: #fff;
-    border-radius: 50%;
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    transition: transform 0.2s;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  }
+  .workout-toggle.active { background: rgba(224, 130, 80, 0.34); border: 1px solid rgba(255, 212, 180, 0.45); }
+  .wt-left { font-size: 12.6px; font-weight: 600; }
+  .wt-sub { font-size: 11px; color: rgba(255,255,255,0.84); font-weight: 400; }
+  .switch { width: 42px; height: 23px; background: rgba(255,255,255,0.28); border-radius: 999px; position: relative; transition: background 0.2s; flex-shrink: 0; }
+  .switch::after { content: ""; width: 19px; height: 19px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
   .workout-toggle.active .switch { background: #E88754; }
-  .workout-toggle.active .switch::after { transform: translateX(20px); }
+  .workout-toggle.active .switch::after { transform: translateX(19px); }
 
-  /* Content Container */
-  .container { padding: 14px 16px; }
+  /* Main */
+  .container { padding: 14px 15px; }
   .panel { display: none; }
   .panel.active { display: block; }
 
-  /* Day Selector */
-  .day-strip {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 2px 0 12px;
-    scrollbar-width: none;
-  }
-  .day-strip::-webkit-scrollbar { display: none; }
-  .day-btn {
-    flex: 1;
-    min-width: 46px;
-    padding: 8px 4px;
-    border-radius: 12px;
+  /* Bowelle-inspired Gut Comfort Quick Check */
+  .gut-bar {
+    background: #fff;
     border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    font-size: 12.5px;
+    border-radius: 16px;
+    padding: 11px 13px;
+    margin-bottom: 12px;
+  }
+  .gut-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .gut-head .t { font-size: 12.8px; font-weight: 700; color: var(--primary); }
+  .gut-head .s { font-size: 11px; color: var(--muted); }
+  .gut-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .gut-btn {
+    border: 1px solid var(--border);
+    background: #FAF7F2;
+    border-radius: 11px;
+    padding: 7px 4px;
+    font-size: 11.5px;
     font-weight: 600;
+    color: var(--muted);
     text-align: center;
     cursor: pointer;
-    transition: all 0.18s;
+    transition: all 0.16s;
   }
-  .day-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-    box-shadow: 0 4px 12px rgba(33, 75, 60, 0.2);
+  .gut-btn .em { display: block; font-size: 16px; margin-bottom: 2px; }
+  .gut-btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+  .gut-btn.warn.active { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+  /* Day Selector */
+  .day-strip { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 11px; scrollbar-width: none; }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-btn {
+    flex: 1; min-width: 44px; padding: 7px 3px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    font-size: 12.2px; font-weight: 600; text-align: center; cursor: pointer;
   }
-  .day-btn .dot {
-    display: block;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    margin: 3px auto 0;
-    background: transparent;
-  }
+  .day-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(33, 75, 60, 0.2); }
+  .day-btn .dot { display: block; width: 4px; height: 4px; border-radius: 50%; margin: 3px auto 0; background: transparent; }
   .day-btn.today .dot { background: var(--accent); }
   .day-btn.active.today .dot { background: #FFE0A3; }
 
-  .day-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .day-meta h2 { font-size: 16px; font-weight: 700; color: var(--primary); }
-  .trick-chip {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-light);
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
+  .day-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .day-meta h2 { font-size: 15.5px; font-weight: 700; color: var(--primary); }
+  .trick-chip { font-size: 11.2px; font-weight: 600; color: var(--accent); background: var(--accent-light); padding: 3px 10px; border-radius: 999px; }
 
-  /* Checkable Meal Card */
+  /* Cards */
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px 15px;
-    margin-bottom: 11px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
     box-shadow: 0 3px 10px rgba(40,50,44,0.03);
-    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
   }
-  .card.checked {
-    background: #F4F9F6;
-    border-color: #BBD8C9;
-  }
-  .card.workout-card {
-    background: linear-gradient(155deg, #FFF7F1 0%, #FDEEE4 100%);
-    border-color: #ECC7B0;
-  }
-  .card.workout-card.checked {
-    background: #F4F9F6;
-    border-color: #BBD8C9;
-  }
-  .meal-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-  .meal-tag {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 7px;
-  }
+  .card.checked { background: #F4F9F6; border-color: #BBD8C9; }
+  .card.workout-card { background: linear-gradient(155deg, #FFF7F1 0%, #FDEEE4 100%); border-color: #ECC7B0; }
+  .card.workout-card.checked { background: #F4F9F6; border-color: #BBD8C9; }
+  .meal-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .tag-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .meal-tag { font-size: 11.2px; font-weight: 700; padding: 2.5px 8px; border-radius: 7px; }
   .meal-tag.bf { background: var(--amber-light); color: var(--amber); }
   .meal-tag.ln { background: var(--primary-light); color: var(--primary); }
   .meal-tag.dn { background: var(--teal-light); color: var(--teal); }
   .meal-tag.wf { background: #D06B3E; color: #fff; }
 
-  .meal-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11.8px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .check-circle {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid #C9C2B6;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: transparent;
-    font-size: 12px;
-    font-weight: 700;
-    transition: all 0.18s;
-  }
-  .card.checked .check-circle {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
-  .meal-title {
-    font-size: 14.8px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-  .card.checked .meal-title { color: #3A5A4C; }
-  .meal-detail {
-    font-size: 12.4px;
-    color: var(--muted);
-    line-height: 1.48;
-  }
+  /* Monash Traffic Light Pill */
+  .tl { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+  .tl.green { background: #E4F4EA; color: #1E6B42; }
+  .tl.amber { background: #FEF3DC; color: #A6620C; }
+  .tl.red { background: #FCE9E5; color: #B23B26; }
 
-  /* Snack Summary Banner */
+  .meal-right { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+  .check-circle {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid #C9C2B6;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: transparent; font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .card.checked .check-circle { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .meal-title { font-size: 14.4px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .card.checked .meal-title { color: #3A5A4C; }
+  .meal-detail { font-size: 12.2px; color: var(--muted); line-height: 1.46; }
+
+  /* Quick Sync CTA under meals */
+  .quick-sync-cta {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #214B3C 0%, #2F6953 100%);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(33, 75, 60, 0.22);
+  }
+  .quick-sync-cta:active { transform: scale(0.99); }
+
+  /* Snacks Tab */
   .snack-summary {
-    background: #FFF;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 13px 15px;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    background: #FFF; border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center;
   }
   .ss-left .t { font-size: 13.5px; font-weight: 700; color: var(--primary); }
-  .ss-left .s { font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+  .ss-left .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .ss-nums { text-align: right; font-variant-numeric: tabular-nums; }
-  .ss-nums .k { font-size: 18px; font-weight: 700; color: var(--accent); }
-  .ss-nums .p { font-size: 11.5px; color: var(--teal); font-weight: 600; }
+  .ss-nums .k { font-size: 17px; font-weight: 700; color: var(--accent); }
+  .ss-nums .p { font-size: 11.4px; color: var(--teal); font-weight: 600; }
 
-  .cat-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    margin: 14px 0 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  .cat-title { font-size: 13.2px; font-weight: 700; margin: 13px 0 7px; display: flex; justify-content: space-between; align-items: center; }
   .cat-title.pro { color: var(--teal); }
   .cat-title.carb { color: var(--amber); }
   .cat-title.fat { color: var(--primary); }
-  .cat-title span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .cat-title span { font-size: 11.2px; font-weight: 500; color: var(--muted); }
 
   .snack-item {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 11px 13px;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
-  .snack-item.picked {
-    border-color: #E08250;
-    background: #FFF9F5;
-  }
+  .snack-item.picked { border-color: #E08250; background: #FFF9F5; }
   .si-info { flex: 1; }
-  .si-name { font-size: 13.8px; font-weight: 600; color: var(--text); }
-  .si-meta { font-size: 11.6px; color: var(--muted); margin-top: 2px; }
-  .si-ctrl {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
-  }
+  .si-name { font-size: 13.5px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .si-meta { font-size: 11.4px; color: var(--muted); margin-top: 2px; }
+  .si-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .qty-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: #FAF7F2;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--primary);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    width: 28px; height: 28px; border-radius: 9px; border: 1px solid var(--border);
+    background: #FAF7F2; font-size: 16px; font-weight: 700; color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .qty-btn.plus { background: var(--primary); border-color: var(--primary); color: #fff; }
   .qty-num { min-width: 18px; text-align: center; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-  /* Guide Tab */
-  .guide-card {
+  /* Fig-inspired Ingredient Search */
+  .search-box {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid #D9CFC0;
     background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 15px;
-    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 11px;
+    outline: none;
   }
-  .guide-card.danger {
-    background: #FDF3EE;
-    border-color: #F0CFC1;
+  .search-box:focus { border-color: var(--primary); }
+  .ing-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 13px;
+    padding: 10px 13px; margin-bottom: 8px;
   }
-  .guide-card h3 {
-    font-size: 14.5px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--primary);
-  }
-  .guide-card.danger h3 { color: #9E3D22; }
-  .guide-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 13px;
-    color: #363E39;
-    line-height: 1.5;
-  }
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .chip {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: var(--primary-light);
-    color: var(--primary);
-  }
-  .chip.bad { background: #FBE4DA; color: #9E3D22; }
+  .ing-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .ing-name { font-size: 13.8px; font-weight: 700; }
+  .ing-reason { font-size: 12.2px; color: var(--muted); }
 
-  .reset-link {
-    display: block;
-    text-align: center;
-    margin: 14px auto 4px;
-    font-size: 12px;
-    color: var(--muted);
-    background: none;
-    border: none;
-    text-decoration: underline;
-    cursor: pointer;
+  /* Feedback & Sync Tab */
+  .box {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 15px; margin-bottom: 12px;
+  }
+  .box h3 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .box p.sub { font-size: 12.2px; color: var(--muted); margin-bottom: 10px; }
+  .status-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+  .status-badge.ok { background: #E4F4EA; color: #1E6B42; }
+  .status-badge.no { background: #FDF1DE; color: #A6620C; }
+
+  .input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .text-input, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #D9CFC0;
+    background: #FAF7F2; font-size: 13.5px; font-family: inherit; color: var(--text); outline: none;
+  }
+  .text-input:focus, textarea:focus { border-color: var(--primary); background: #fff; }
+  textarea { min-height: 88px; resize: vertical; margin-bottom: 10px; }
+
+  .fb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .fb-tag {
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: #FAF7F2; color: var(--muted); cursor: pointer;
+  }
+  .fb-tag.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .btn-row { display: flex; gap: 8px; }
+  .btn-primary {
+    flex: 1; padding: 11px; border-radius: 12px; border: none;
+    background: var(--primary); color: #fff; font-size: 13.8px; font-weight: 700; cursor: pointer;
+  }
+  .btn-warm {
+    flex: 1; padding: 11px; border-radius: 12px; border: none;
+    background: var(--accent); color: #fff; font-size: 13.8px; font-weight: 700; cursor: pointer;
+  }
+  .btn-ghost {
+    padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+    background: #FAF7F2; color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
   }
 
-  /* Bottom Nav */
+  .summary-preview {
+    background: #FAF7F2; border-radius: 12px; padding: 10px 12px;
+    font-size: 12.2px; color: #3D4540; line-height: 1.55; margin-bottom: 10px;
+    white-space: pre-line;
+  }
+
+  details summary { font-size: 12.5px; color: var(--muted); cursor: pointer; font-weight: 600; }
+  .toast {
+    position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%);
+    background: rgba(25, 45, 36, 0.94); color: #fff; padding: 10px 18px;
+    border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity 0.22s; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  .reset-link { display: block; text-align: center; margin: 12px auto 4px; font-size: 12px; color: var(--muted); background: none; border: none; text-decoration: underline; cursor: pointer; }
+
+  /* 4-Tab Bottom Nav */
   .tabbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    max-width: 520px;
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    z-index: 99;
+    position: fixed; left: 0; right: 0; bottom: 0; max-width: 520px; margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom)); z-index: 99;
   }
   .tab-btn {
-    background: none;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #7E8782;
-    cursor: pointer;
-    padding: 3px 0;
+    background: none; border: none; display: flex; flex-direction: column; align-items: center;
+    gap: 2px; font-size: 10.8px; font-weight: 600; color: #7E8782; cursor: pointer; padding: 3px 0;
   }
-  .tab-btn .ico { font-size: 19px; line-height: 1; }
+  .tab-btn .ico { font-size: 18px; line-height: 1; }
   .tab-btn.active { color: var(--primary); }
 </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-top">
-      <div class="app-title">小食光 · 每日食谱</div>
+      <div class="app-title">小食光 · 每日食谱 <span style="font-size:12px;opacity:.75;font-weight:500;">v2.0</span></div>
       <div class="update-pill" id="lastUpdated">更新于 2026-12-10</div>
     </div>
     <div class="hero-badges">
-      <span class="h-badge warm">无麸质 × 低 FODMAP</span>
+      <span class="h-badge warm">无麸质 × Monash 低 FODMAP</span>
       <span class="h-badge">夫妻一锅省事</span>
-      <span class="h-badge">七分饱防顶胃</span>
+      <span class="h-badge">打卡可实时回传</span>
     </div>
 
     <div class="progress-box">
@@ -503,6 +360,20 @@
   <main class="container">
     <!-- TAB 1: MEALS -->
     <section class="panel active" id="panel-meals">
+      <!-- Bowelle-style 1-Tap Gut Comfort -->
+      <div class="gut-bar">
+        <div class="gut-head">
+          <span class="t">🌿 今日肠胃体感（点一下记录，帮 AI 排查诱因）</span>
+          <span class="s" id="gutLabel">未选择</span>
+        </div>
+        <div class="gut-opts" id="gutOpts">
+          <button class="gut-btn" data-val="很舒服" onclick="setGut('很舒服')"><span class="em">😊</span>很舒服</button>
+          <button class="gut-btn" data-val="轻微胀气" onclick="setGut('轻微胀气')"><span class="em">😐</span>轻微胀气</button>
+          <button class="gut-btn warn" data-val="胃顶着难受" onclick="setGut('胃顶着难受')"><span class="em">😣</span>胃顶难受</button>
+          <button class="gut-btn warn" data-val="肠胃不适" onclick="setGut('肠胃不适')"><span class="em">🌀</span>肠胃不适</button>
+        </div>
+      </div>
+
       <div class="day-strip" id="dayStrip"></div>
       <div class="day-meta">
         <h2 id="dayHeading">今天食谱</h2>
@@ -510,6 +381,8 @@
       </div>
       <div id="workoutFuelList"></div>
       <div id="mealList"></div>
+
+      <button class="quick-sync-cta" onclick="syncCheckinNow()">🚀 同步今日打卡数据给健康负责人</button>
       <button class="reset-link" onclick="resetToday()">清空今日打卡记录</button>
     </section>
 
@@ -518,7 +391,7 @@
       <div class="snack-summary">
         <div class="ss-left">
           <div class="t">山姆低 FODMAP 零食计算器</div>
-          <div class="s">建议 A蛋白 + B碳水 + C好油 各选 1 样，拆 2-3 次啃</div>
+          <div class="s">🟢 绿灯放心吃 ｜ 🟡 黄灯注意单次上限</div>
         </div>
         <div class="ss-nums">
           <div class="k"><span id="snackKcal">0</span> / 500</div>
@@ -528,77 +401,120 @@
       <div id="snackList"></div>
     </section>
 
-    <!-- TAB 3: GUIDE -->
+    <!-- TAB 3: INGREDIENT CHECKER (FIG-INSPIRED) -->
     <section class="panel" id="panel-guide">
-      <div class="guide-card danger">
-        <h3>🚫 严禁踩雷黑名单（高 FODMAP + 麸质）</h3>
-        <div class="chip-row">
-          <span class="chip bad">腰果</span>
-          <span class="chip bad">开心果</span>
-          <span class="chip bad">混合每日坚果</span>
-          <span class="chip bad">扁桃仁 &gt;10颗</span>
-          <span class="chip bad">整豆豆浆</span>
-          <span class="chip bad">嫩豆腐/内酯豆腐</span>
-          <span class="chip bad">大蒜/蒜粉</span>
-          <span class="chip bad">洋葱/葱白</span>
-          <span class="chip bad">苹果/苹果干</span>
-          <span class="chip bad">NFC 椰子水</span>
-          <span class="chip bad">绿豆粉丝</span>
-          <span class="chip bad">熟透长斑香蕉</span>
-          <span class="chip bad">山姆烘焙区(瑞士卷/麻薯)</span>
+      <input class="search-box" id="ingSearch" type="search" placeholder="🔍 逛山姆/买菜速查：搜 腰果、豆腐、板栗、酱油、蒜..." oninput="renderIngredients()" />
+      <div id="ingList"></div>
+    </section>
+
+    <!-- TAB 4: FEEDBACK & SYNC HUB -->
+    <section class="panel" id="panel-sync">
+      <!-- Feedback Box -->
+      <div class="box">
+        <h3>💬 吐槽软件 / 提食谱意见</h3>
+        <p class="sub">觉得哪里难用、哪道菜不想吃、哪个零食吃了不舒服，直接写下来发给我，我收到就会针对性改版迭代！</p>
+        <div class="fb-tags" id="fbTags">
+          <span class="fb-tag" onclick="toggleFbTag(this)">界面/操作不好用</span>
+          <span class="fb-tag" onclick="toggleFbTag(this)">这道菜不想吃</span>
+          <span class="fb-tag" onclick="toggleFbTag(this)">吃了胀气/顶胃</span>
+          <span class="fb-tag" onclick="toggleFbTag(this)">想加山姆新零食</span>
+          <span class="fb-tag" onclick="toggleFbTag(this)">想要新功能</span>
+        </div>
+        <textarea id="fbText" placeholder="随便吐槽，比如：周三排骨太麻烦不想炖 / 想加个喝水提醒 / 某某零食能不能吃..."></textarea>
+        <div class="btn-row">
+          <button class="btn-warm" onclick="submitFeedback()">📣 发送吐槽给 AI 迭代</button>
+          <button class="btn-ghost" onclick="copyFeedback()">复制发微信</button>
         </div>
       </div>
 
-      <div class="guide-card">
-        <h3>🧂 厨房必换 4 样无麸质调味</h3>
-        <div class="chip-row">
-          <span class="chip">无麸质酱油 Tamari</span>
-          <span class="chip">无麸质蚝油</span>
-          <span class="chip">纯大米白醋</span>
-          <span class="chip">玉米淀粉 / 纯姜黄粉</span>
+      <!-- Check-in Sync Box -->
+      <div class="box">
+        <h3>
+          <span>📤 今日打卡数据回传</span>
+          <span class="status-badge no" id="syncBadge">未绑定自动回传</span>
+        </h3>
+        <div class="input-row">
+          <input class="text-input" id="weightInput" type="number" step="0.05" placeholder="可选：记录今日晨起体重（kg，不填也可以）" oninput="setWeight(this.value)" />
         </div>
-        <ul class="guide-list" style="margin-top:10px;">
-          <li>• <b>去腥提香替代：</b>用<b>姜丝 + 葱叶绿色部分</b>或<b>蒜香油</b>（果聚糖不溶于油，只有蒜香不胀气）。</li>
-          <li>• <b>豆腐选择：</b>只买<b>压榨老豆腐/北豆腐</b>（安全量 170g），已滤除水溶性 GOS。</li>
-          <li>• <b>不喝牛奶怎么补钙：</b>老豆腐、纯芝麻酱（≤20g）、鲜烤虾干、杏仁奶。</li>
-        </ul>
+        <div class="summary-preview" id="checkinPreview"></div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="syncCheckinNow()">🚀 一键回传今日打卡</button>
+          <button class="btn-ghost" onclick="copyCheckin()">复制汇总</button>
+        </div>
       </div>
 
-      <div class="guide-card">
-        <h3>💡 防顶胃 &amp; 高强度运动保肌要点</h3>
-        <ul class="guide-list">
-          <li>• <b>正餐只吃 7 分饱：</b>每顿熟米饭仅 130–150g（一小平碗），<b>干湿分离</b>，少在吃饭时喝大量汤水。</li>
-          <li>• <b>馋鱼虾零油烟法：</b>冷冻室常备速冻去壳虾仁 + 免浆黑鱼片，晚上开水烫 2 分钟即可，不用分开做两套菜。</li>
-          <li>• <b>运动日必须加餐：</b>高强度训练若不补 +250–300 kcal，会触发低能量可用性（RED-S）反向拆肌肉；体重回 52 kg 前每周高强度封顶 2–3 次。</li>
-        </ul>
+      <!-- Webhook Config (stored locally only, never in public repo) -->
+      <div class="box">
+        <details id="webhookDetails">
+          <summary>⚙️ 回传通道设置（仅保存在本机，只需绑一次）</summary>
+          <p class="sub" style="margin-top:8px;">把老公在 Orca 里复制的 Webhook 地址粘贴在下面保存，之后点“回传打卡”或“发送吐槽”就会自动直达健康负责人。</p>
+          <div class="input-row">
+            <input class="text-input" id="webhookInput" type="url" placeholder="粘贴 Orca Webhook URL..." />
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="saveWebhook()">保存通道地址</button>
+            <button class="btn-ghost" onclick="clearWebhook()">解绑</button>
+          </div>
+        </details>
       </div>
     </section>
   </main>
 
+  <div class="toast" id="toast"></div>
+
   <nav class="tabbar">
     <button class="tab-btn active" onclick="switchTab('meals', this)"><span class="ico">🍱</span><span>今日食谱</span></button>
     <button class="tab-btn" onclick="switchTab('snacks', this)"><span class="ico">🛒</span><span>山姆零食</span></button>
-    <button class="tab-btn" onclick="switchTab('guide', this)"><span class="ico">🛡️</span><span>排雷速查</span></button>
+    <button class="tab-btn" onclick="switchTab('guide', this)"><span class="ico">🔍</span><span>扫雷速查</span></button>
+    <button class="tab-btn" onclick="switchTab('sync', this)"><span class="ico">💬</span><span>吐槽回传</span></button>
   </nav>
 
 <script>
 const TODAY_KEY = new Date().toISOString().slice(0, 10);
-const STORAGE_KEY = 'meal_plan_state_' + TODAY_KEY;
+const STORAGE_KEY = 'meal_plan_v2_' + TODAY_KEY;
+const WEBHOOK_KEY = 'meal_plan_webhook_url';
 
 let APP_DATA = null;
-let selectedDay = new Date().getDay(); // 0=Sun..6=Sat
+let selectedDay = new Date().getDay();
 let state = loadState();
+let selectedFbTags = new Set();
+
+// Support 1-click magic link binding: https://.../#sync=<encoded_webhook_url>
+(function checkMagicBind() {
+  try {
+    const hash = window.location.hash || '';
+    const m = hash.match(/sync=([^&]+)/);
+    if (m && m[1]) {
+      const url = decodeURIComponent(m[1]).trim();
+      if (url.startsWith('https://') || url.startsWith('http://')) {
+        localStorage.setItem(WEBHOOK_KEY, url);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        setTimeout(() => showToast('✅ 已自动绑定实时回传通道！'), 400);
+      }
+    }
+  } catch (e) {}
+})();
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
-  return { workout: false, checked: {}, snacks: {} };
+  return { workout: false, checked: {}, snacks: {}, gut: '', weight: '' };
 }
-
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function getWebhook() {
+  try { return localStorage.getItem(WEBHOOK_KEY) || ''; } catch (e) { return ''; }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
 function switchTab(name, btn) {
@@ -606,20 +522,15 @@ function switchTab(name, btn) {
   document.getElementById('panel-' + name).classList.add('active');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  if (name === 'sync') renderSyncBox();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function toggleWorkout() {
-  state.workout = !state.workout;
-  saveState();
-  renderAll();
-}
-
-function toggleCheck(id) {
-  state.checked[id] = !state.checked[id];
-  saveState();
-  renderAll();
-}
+function toggleWorkout() { state.workout = !state.workout; saveState(); renderAll(); }
+function toggleCheck(id) { state.checked[id] = !state.checked[id]; saveState(); renderAll(); }
+function setGut(val) { state.gut = (state.gut === val ? '' : val); saveState(); renderAll(); }
+function setWeight(val) { state.weight = val; saveState(); renderSyncBox(); }
+function selectDay(dayIndex) { selectedDay = dayIndex; renderAll(); }
 
 function changeSnack(id, delta) {
   const cur = state.snacks[id] || 0;
@@ -631,26 +542,215 @@ function changeSnack(id, delta) {
 }
 
 function resetToday() {
-  state = { workout: false, checked: {}, snacks: {} };
+  state = { workout: false, checked: {}, snacks: {}, gut: '', weight: '' };
   saveState();
   renderAll();
+  showToast('已清空今日打卡');
 }
 
-function selectDay(dayIndex) {
-  selectedDay = dayIndex;
-  renderAll();
+function toggleFbTag(el) {
+  const t = el.textContent.trim();
+  if (selectedFbTags.has(t)) { selectedFbTags.delete(t); el.classList.remove('active'); }
+  else { selectedFbTags.add(t); el.classList.add('active'); }
+}
+
+function saveWebhook() {
+  const v = (document.getElementById('webhookInput').value || '').trim();
+  if (!v.startsWith('http')) { showToast('请输入有效的 Webhook 网址'); return; }
+  localStorage.setItem(WEBHOOK_KEY, v);
+  renderSyncBox();
+  showToast('✅ 回传通道已保存！');
+}
+function clearWebhook() {
+  localStorage.removeItem(WEBHOOK_KEY);
+  document.getElementById('webhookInput').value = '';
+  renderSyncBox();
+  showToast('已解绑回传通道');
+}
+
+function buildCheckinPayload() {
+  const dayObj = APP_DATA.days.find(x => x.dayIndex === selectedDay);
+  const mealsDone = dayObj.meals.filter(m => state.checked[m.id]).map(m => `${m.tag}: ${m.title}`);
+  const workoutDone = state.workout
+    ? APP_DATA.workoutFuel.filter(w => state.checked[w.id]).map(w => w.title)
+    : [];
+  const snacksDone = [];
+  let snackKcal = 0, snackPro = 0;
+  APP_DATA.snacks.forEach(s => {
+    const q = state.snacks[s.id] || 0;
+    if (q > 0) {
+      snacksDone.push(`${s.name} x${q}`);
+      snackKcal += s.kcal * q;
+      snackPro += s.protein * q;
+    }
+  });
+  let totalKcal = snackKcal, totalPro = snackPro;
+  dayObj.meals.forEach(m => { if (state.checked[m.id]) { totalKcal += m.kcal; totalPro += m.protein; } });
+  if (state.workout) {
+    APP_DATA.workoutFuel.forEach(w => { if (state.checked[w.id]) { totalKcal += w.kcal; totalPro += w.protein; } });
+  }
+  const targetKcal = state.workout ? APP_DATA.targets.workoutKcal : APP_DATA.targets.restKcal;
+  return {
+    type: 'checkin',
+    date: TODAY_KEY,
+    dayLabel: dayObj.label,
+    workoutDay: state.workout,
+    totalKcal,
+    targetKcal,
+    totalProtein: totalPro,
+    targetProtein: APP_DATA.targets.protein,
+    gutFeeling: state.gut || '未填',
+    morningWeightKg: state.weight || null,
+    mealsChecked: mealsDone,
+    workoutFuelChecked: workoutDone,
+    snacksEaten: snacksDone
+  };
+}
+
+function formatCheckinText(p) {
+  return [
+    `📅 日期：${p.date}（${p.dayLabel}）${p.workoutDay ? '🔥高强度运动日' : '休息日'}`,
+    `⚡ 热量：${p.totalKcal} / ${p.targetKcal} kcal ｜ 蛋白质：${p.totalProtein} / ${p.targetProtein} g`,
+    `🌿 肠胃体感：${p.gutFeeling}` + (p.morningWeightKg ? ` ｜ 体重：${p.morningWeightKg} kg` : ''),
+    `🍱 正餐打卡：${p.mealsChecked.length ? p.mealsChecked.join('；') : '暂未勾选'}`,
+    p.workoutDay ? `🔥 运动补给：${p.workoutFuelChecked.length ? p.workoutFuelChecked.join('；') : '未打卡'}` : null,
+    `🛒 山姆零食：${p.snacksEaten.length ? p.snacksEaten.join('、') : '未勾选'}`
+  ].filter(Boolean).join('\n');
+}
+
+async function postToWebhook(payload) {
+  const url = getWebhook();
+  if (!url) return { ok: false, reason: 'no_url' };
+  const body = JSON.stringify(payload);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body
+    });
+    if (res.ok || res.type === 'opaque') return { ok: true };
+  } catch (e) {
+    // Fallback for CORS-restricted browser fetch: send opaque POST
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body
+      });
+      return { ok: true, opaque: true };
+    } catch (e2) {
+      return { ok: false, reason: 'network' };
+    }
+  }
+  return { ok: false, reason: 'http' };
+}
+
+async function syncCheckinNow() {
+  const payload = buildCheckinPayload();
+  const res = await postToWebhook(payload);
+  if (res.ok) {
+    showToast('✅ 今日打卡已实时回传给健康负责人！');
+  } else if (res.reason === 'no_url') {
+    showToast('请先在「吐槽回传」页绑定通道地址，或点复制发微信');
+    const syncBtn = document.querySelectorAll('.tab-btn')[3];
+    switchTab('sync', syncBtn);
+    document.getElementById('webhookDetails').open = true;
+  } else {
+    showToast('网络回传失败，已为你复制文字，可直接发微信');
+    copyText(formatCheckinText(payload));
+  }
+}
+
+async function submitFeedback() {
+  const text = (document.getElementById('fbText').value || '').trim();
+  const tags = Array.from(selectedFbTags);
+  if (!text && !tags.length) { showToast('先选个标签或写两句吐槽吧～'); return; }
+  const payload = {
+    type: 'feedback',
+    date: TODAY_KEY,
+    appVersion: APP_DATA ? APP_DATA.version : '2.0',
+    tags,
+    message: text || tags.join('、')
+  };
+  const res = await postToWebhook(payload);
+  if (res.ok) {
+    document.getElementById('fbText').value = '';
+    selectedFbTags.clear();
+    document.querySelectorAll('.fb-tag').forEach(el => el.classList.remove('active'));
+    showToast('✅ 吐槽已发给 AI！马上为你针对性迭代');
+  } else if (res.reason === 'no_url') {
+    showToast('未绑定回传通道，请先绑定或点“复制发微信”');
+    document.getElementById('webhookDetails').open = true;
+  } else {
+    copyText(`【小食光吐槽】(${tags.join('/')}) ${text}`);
+    showToast('网络发送失败，已复制吐槽内容可直接发微信');
+  }
+}
+
+function copyText(txt) {
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+}
+function copyCheckin() {
+  copyText(formatCheckinText(buildCheckinPayload()));
+  showToast('已复制今日打卡汇总，可粘贴发微信');
+}
+function copyFeedback() {
+  const text = (document.getElementById('fbText').value || '').trim();
+  const tags = Array.from(selectedFbTags);
+  if (!text && !tags.length) { showToast('还没有输入吐槽内容'); return; }
+  copyText(`【小食光App吐槽】标签：${tags.join('、') || '通用'}\n内容：${text}`);
+  showToast('已复制吐槽内容，可直接粘贴发微信');
+}
+
+function renderIngredients() {
+  if (!APP_DATA) return;
+  const q = (document.getElementById('ingSearch').value || '').trim().toLowerCase();
+  const list = APP_DATA.ingredientIndex.filter(it =>
+    !q || it.name.toLowerCase().includes(q) || it.reason.toLowerCase().includes(q)
+  );
+  const mapLabel = { green: '🟢 放心吃', amber: '🟡 控量吃', red: '🔴 严禁踩雷' };
+  document.getElementById('ingList').innerHTML = list.length
+    ? list.map(it => `
+        <div class="ing-card">
+          <div class="ing-top">
+            <span class="ing-name">${it.name}</span>
+            <span class="tl ${it.status}">${mapLabel[it.status]}</span>
+          </div>
+          <div class="ing-reason">${it.reason}</div>
+        </div>`).join('')
+    : '<div class="ing-card"><div class="ing-reason">暂未收录该食材，可以去「吐槽回传」问我，我会立刻补录进速查库！</div></div>';
+}
+
+function renderSyncBox() {
+  if (!APP_DATA) return;
+  const url = getWebhook();
+  const badge = document.getElementById('syncBadge');
+  if (url) {
+    badge.className = 'status-badge ok';
+    badge.textContent = '✅ 已连实时回传';
+    document.getElementById('webhookInput').value = url;
+  } else {
+    badge.className = 'status-badge no';
+    badge.textContent = '未绑定回传通道';
+  }
+  document.getElementById('weightInput').value = state.weight || '';
+  document.getElementById('checkinPreview').textContent = formatCheckinText(buildCheckinPayload());
 }
 
 function renderAll() {
   if (!APP_DATA) return;
   document.getElementById('lastUpdated').textContent = '更新于 ' + APP_DATA.lastUpdated;
 
+  // Gut bar
+  document.getElementById('gutLabel').textContent = state.gut ? '已选：' + state.gut : '点一下记录';
+  document.querySelectorAll('.gut-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.val === state.gut);
+  });
+
   const todayIdx = new Date().getDay();
   const order = [1, 2, 3, 4, 5, 6, 0];
-
-  // Day strip
-  const strip = document.getElementById('dayStrip');
-  strip.innerHTML = order.map(idx => {
+  document.getElementById('dayStrip').innerHTML = order.map(idx => {
     const d = APP_DATA.days.find(x => x.dayIndex === idx);
     const cls = ['day-btn'];
     if (idx === selectedDay) cls.push('active');
@@ -658,61 +758,49 @@ function renderAll() {
     return `<button class="${cls.join(' ')}" onclick="selectDay(${idx})">${d.short}<span class="dot"></span></button>`;
   }).join('');
 
-  // Current day meals
   const dayObj = APP_DATA.days.find(x => x.dayIndex === selectedDay);
-  document.getElementById('dayHeading').textContent =
-    (selectedDay === todayIdx ? '今天 · ' : '') + dayObj.label + '正餐';
+  document.getElementById('dayHeading').textContent = (selectedDay === todayIdx ? '今天 · ' : '') + dayObj.label + '正餐';
   document.getElementById('dayTrick').textContent = dayObj.trick;
 
-  // Workout toggle UI
   const wt = document.getElementById('workoutToggle');
   wt.classList.toggle('active', state.workout);
   document.getElementById('wtSub').textContent = state.workout
     ? '已开启 · 运动日目标 ' + APP_DATA.targets.workoutKcal + ' kcal（+270 kcal 护肌补给）'
     : '关闭中 · 休息日目标 ' + APP_DATA.targets.restKcal + ' kcal';
 
-  // Workout fuel cards
   const wfEl = document.getElementById('workoutFuelList');
-  if (state.workout) {
-    wfEl.innerHTML = APP_DATA.workoutFuel.map(w => {
-      const ck = !!state.checked[w.id];
-      return `
-        <div class="card workout-card ${ck ? 'checked' : ''}" onclick="toggleCheck('${w.id}')">
-          <div class="meal-top">
-            <span class="meal-tag wf">🔥 ${w.timing}</span>
-            <div class="meal-right">
-              <span>${w.kcal} kcal · ${w.protein}g 蛋白</span>
-              <span class="check-circle">✓</span>
-            </div>
-          </div>
-          <div class="meal-title">${w.title}</div>
-          <div class="meal-detail">${w.note}</div>
-        </div>`;
-    }).join('');
-  } else {
-    wfEl.innerHTML = '';
-  }
+  wfEl.innerHTML = state.workout ? APP_DATA.workoutFuel.map(w => {
+    const ck = !!state.checked[w.id];
+    return `
+      <div class="card workout-card ${ck ? 'checked' : ''}" onclick="toggleCheck('${w.id}')">
+        <div class="meal-top">
+          <div class="tag-group"><span class="meal-tag wf">🔥 ${w.timing}</span></div>
+          <div class="meal-right"><span>${w.kcal} kcal · ${w.protein}g 蛋白</span><span class="check-circle">✓</span></div>
+        </div>
+        <div class="meal-title">${w.title}</div>
+        <div class="meal-detail">${w.note}</div>
+      </div>`;
+  }).join('') : '';
 
-  // Meal cards
   document.getElementById('mealList').innerHTML = dayObj.meals.map(m => {
     const ck = !!state.checked[m.id];
     return `
       <div class="card ${ck ? 'checked' : ''}" onclick="toggleCheck('${m.id}')">
         <div class="meal-top">
-          <span class="meal-tag ${m.type}">${m.tag}</span>
-          <div class="meal-right">
-            <span>${m.kcal} kcal · ${m.protein}g 蛋白</span>
-            <span class="check-circle">✓</span>
+          <div class="tag-group">
+            <span class="meal-tag ${m.type}">${m.tag}</span>
+            <span class="tl ${m.fodmap}">${m.fodmap === 'green' ? '🟢' : '🟡'} ${m.fodmapTip}</span>
           </div>
+          <div class="meal-right"><span>${m.kcal} kcal · ${m.protein}g</span><span class="check-circle">✓</span></div>
         </div>
         <div class="meal-title">${m.title}</div>
         <div class="meal-detail">${m.detail}</div>
       </div>`;
   }).join('');
 
-  // Snack list
+  // Snacks
   const cats = [
-    { key: 'pro', cls: 'pro', title: 'A. 0 FODMAP 补蛋白主力', sub: '建议每日 1 份 · 顺手补 16–22g 蛋白' },
+    { key: 'pro', cls: 'pro', title: 'A. 0 FODMAP 补蛋白主力', sub: '建议每日 1 份 · 补 16–22g 蛋白' },
     { key: 'carb', cls: 'carb', title: 'B. 低 FODMAP 无麸质碳水', sub: '建议每日 1 份 · 小体积不顶胃' },
     { key: 'fat', cls: 'fat', title: 'C. 低 FODMAP 优质脂肪', sub: '建议每日 1 份 · 热量密度神器' }
   ];
@@ -727,8 +815,11 @@ function renderAll() {
         return `
           <div class="snack-item ${q > 0 ? 'picked' : ''}">
             <div class="si-info">
-              <div class="si-name">${s.name} <span style="font-size:11.5px;color:#7B837E;font-weight:500;">(${s.serving})</span></div>
-              <div class="si-meta">${s.kcal} kcal · 蛋白 ${s.protein}g ｜ ${s.tip}</div>
+              <div class="si-name">
+                <span>${s.name}</span>
+                <span class="tl ${s.light}">${s.light === 'green' ? '🟢' : '🟡'} ${s.limit}</span>
+              </div>
+              <div class="si-meta">${s.serving} · ${s.kcal} kcal · 蛋白 ${s.protein}g ｜ ${s.tip}</div>
             </div>
             <div class="si-ctrl">
               ${q > 0 ? `<button class="qty-btn" onclick="changeSnack('${s.id}', -1)">−</button><span class="qty-num">${q}</span>` : ''}
@@ -741,40 +832,27 @@ function renderAll() {
   document.getElementById('snackKcal').textContent = snackKcal;
   document.getElementById('snackPro').textContent = snackPro;
 
-  // Totals (checked meals of selected day + workout fuel + snacks)
-  let totalKcal = snackKcal;
-  let totalPro = snackPro;
-  dayObj.meals.forEach(m => {
-    if (state.checked[m.id]) { totalKcal += m.kcal; totalPro += m.protein; }
-  });
-  if (state.workout) {
-    APP_DATA.workoutFuel.forEach(w => {
-      if (state.checked[w.id]) { totalKcal += w.kcal; totalPro += w.protein; }
-    });
-  }
-
-  const targetKcal = state.workout ? APP_DATA.targets.workoutKcal : APP_DATA.targets.restKcal;
-  const targetPro = APP_DATA.targets.protein;
-  const kPct = Math.min(100, Math.round((totalKcal / targetKcal) * 100));
-  const pPct = Math.min(100, Math.round((totalPro / targetPro) * 100));
-
-  document.getElementById('kcalNow').textContent = totalKcal;
-  document.getElementById('kcalTarget').textContent = targetKcal;
+  const p = buildCheckinPayload();
+  const kPct = Math.min(100, Math.round((p.totalKcal / p.targetKcal) * 100));
+  const pPct = Math.min(100, Math.round((p.totalProtein / p.targetProtein) * 100));
+  document.getElementById('kcalNow').textContent = p.totalKcal;
+  document.getElementById('kcalTarget').textContent = p.targetKcal;
   document.getElementById('kcalPct').textContent = kPct + '%';
   document.getElementById('kcalBar').style.width = kPct + '%';
-
-  document.getElementById('proNow').textContent = totalPro;
-  document.getElementById('proTarget').textContent = targetPro;
+  document.getElementById('proNow').textContent = p.totalProtein;
+  document.getElementById('proTarget').textContent = p.targetProtein;
   document.getElementById('proPct').textContent = pPct + '%';
   document.getElementById('proBar').style.width = pPct + '%';
+
+  renderIngredients();
+  renderSyncBox();
 }
 
 fetch('./data.json?t=' + Date.now())
   .then(r => r.json())
   .then(d => { APP_DATA = d; renderAll(); })
   .catch(() => {
-    document.getElementById('mealList').innerHTML =
-      '<div class="card">数据加载失败，请下拉刷新页面重试。</div>';
+    document.getElementById('mealList').innerHTML = '<div class="card">数据加载失败，请下拉刷新重试。</div>';
   });
 </script>
 </body>

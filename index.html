@@ -51,10 +51,15 @@
     --num: "SF Pro Rounded", ui-rounded, -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
     --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
     --ease-out: cubic-bezier(.22, 1, .36, 1);
+    /* ProMotion 120Hz 顺滑弹簧（轻微回弹，不发飘） */
+    --ease-pro: cubic-bezier(.32, 1.28, .52, 1);
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
     --tabbar-h: 64px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+  button, a, label, input, textarea, select, [onclick], [role="switch"] { touch-action: manipulation; }
   body {
     background:
       radial-gradient(120% 60% at 100% 0%, rgba(200, 113, 75, 0.10) 0%, rgba(200, 113, 75, 0) 55%),
@@ -66,11 +71,14 @@
     font-size: 14px;
     line-height: 1.55;
     letter-spacing: 0.01em;
-    padding-bottom: calc(var(--tabbar-h) + 34px + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--tabbar-h) + 34px + var(--safe-b));
+    padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
     max-width: 520px;
     margin: 0 auto;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
+    overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
   }
   button, input, textarea { font-family: inherit; color: inherit; }
@@ -79,7 +87,7 @@
   svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
   /* ───────── Header ───────── */
-  .hero { padding: calc(14px + env(safe-area-inset-top)) 18px 4px; }
+  .hero { padding: calc(14px + var(--safe-t)) 18px 4px; }
   .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .brand-mark { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 4px 10px -4px rgba(62, 90, 69, 0.5); }
@@ -178,7 +186,7 @@
 
   textarea, .text-input {
     width: 100%; padding: 12px 14px; border-radius: var(--radius-s); border: 1.5px solid transparent;
-    background: var(--bg); font-size: 15px; color: var(--ink); outline: none; line-height: 1.55;
+    background: var(--bg); font-size: 16px; color: var(--ink); outline: none; line-height: 1.55;
     -webkit-appearance: none; appearance: none; transition: border-color .2s, background .2s, box-shadow .2s;
   }
   textarea::placeholder, .text-input::placeholder { color: #ADA392; }
@@ -204,7 +212,7 @@
   .btn-primary, .btn-warm, .btn-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     border-radius: 16px; font-weight: 700; white-space: nowrap;
-    transition: transform .25s var(--ease-spring), box-shadow .2s, background .2s;
+    transition: transform .38s var(--ease-pro), box-shadow .2s, background .2s;
   }
   .btn-primary, .btn-warm { flex: 1; padding: 13px 12px; font-size: 14.5px; color: #fff; min-width: 0; }
   .btn-primary { background: linear-gradient(160deg, #6C8C6F 0%, var(--sage-deep) 100%); box-shadow: 0 10px 20px -10px rgba(62, 90, 69, 0.7), inset 0 1px 0 rgba(255,255,255,0.18); }
@@ -263,7 +271,7 @@
   .p-chip.just { animation: pop .45s var(--ease-spring); }
 
   .sticky-gen {
-    position: sticky; bottom: calc(var(--tabbar-h) + 22px + env(safe-area-inset-bottom)); z-index: 20;
+    position: sticky; bottom: calc(var(--tabbar-h) + 22px + var(--safe-b)); z-index: 20;
     margin-top: 4px; padding: 8px; border-radius: 22px;
     background: rgba(255, 252, 247, 0.72); border: 1px solid rgba(255, 255, 255, 0.8);
     -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
@@ -309,7 +317,7 @@
     background: var(--card); border-radius: var(--radius); padding: 14px 14px 14px 16px; margin-bottom: 10px;
     cursor: pointer; box-shadow: var(--shadow-1); border: 1px solid rgba(255, 255, 255, 0.6);
     display: flex; gap: 12px; position: relative; overflow: hidden;
-    transition: transform .35s var(--ease-spring), background .3s, box-shadow .3s;
+    transition: transform .42s var(--ease-pro), background .3s, box-shadow .3s;
     user-select: none; -webkit-user-select: none;
   }
   .card:active { transform: scale(.98); }
@@ -355,7 +363,7 @@
   .search-wrap { position: relative; margin-bottom: 10px; }
   .search-box {
     width: 100%; padding: 14px 16px 14px 44px; border-radius: 18px; border: 1.5px solid transparent;
-    background: var(--card); font-size: 15px; outline: none; box-shadow: var(--shadow-1);
+    background: var(--card); font-size: 16px; outline: none; box-shadow: var(--shadow-1);
     -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s;
   }
   .search-box::-webkit-search-decoration { -webkit-appearance: none; }
@@ -392,7 +400,7 @@
 
   /* Toast */
   .toast {
-    position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top));
+    position: fixed; left: 50%; top: calc(12px + var(--safe-t));
     transform: translate(-50%, -16px) scale(.96);
     display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 32px);
     background: rgba(43, 38, 33, 0.86); color: #FFFCF7; padding: 11px 16px 11px 12px;
@@ -407,7 +415,7 @@
 
   /* Floating glass tabbar */
   .tabbar {
-    position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+    position: fixed; left: calc(12px + env(safe-area-inset-left, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(10px + var(--safe-b));
     max-width: 496px; margin: 0 auto; height: var(--tabbar-h);
     background: rgba(255, 252, 247, 0.68);
     -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
@@ -429,6 +437,126 @@
   .tab-btn:active svg.i { transform: scale(.85); }
   .tab-btn.active { color: #fff; }
   .tab-btn.active svg.i { transform: translateY(-1px); }
+
+  /* ───────── v3.2 · 余杭天气 × 水豚噜噜 ───────── */
+  .weather-card {
+    position: relative; display: flex; align-items: center; gap: 12px;
+    border-radius: var(--radius); padding: 12px 14px 12px 8px; margin-bottom: 12px;
+    background: linear-gradient(140deg, #FBF7EF 0%, #F3EBDD 100%);
+    border: 1px solid rgba(255, 255, 255, 0.75); box-shadow: var(--shadow-1);
+    transition: background .6s var(--ease-out), border-color .6s;
+  }
+  .weather-card.sun { background: linear-gradient(140deg, #FFF8E8 0%, #FCEBC9 100%); border-color: rgba(240, 190, 110, 0.35); }
+  .weather-card.cozy { background: linear-gradient(140deg, #FCF1E8 0%, #F6E0CF 100%); border-color: rgba(214, 140, 96, 0.25); }
+  .lulu {
+    width: 84px; height: 84px; flex-shrink: 0; position: relative; display: block;
+    transform-origin: 50% 92%; cursor: pointer;
+  }
+  .lulu svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .lulu.wiggle { animation: wiggle .9s var(--ease-pro); }
+  .lulu .lu-sun, .lulu .lu-umb, .lulu .lu-rain, .lulu .lu-snow, .lulu .lu-scarf, .lulu .eye-open { display: none; }
+  .lulu[data-mode="sun"] .lu-sun { display: inline; }
+  .lulu[data-mode="rain"] .lu-umb, .lulu[data-mode="rain"] .lu-rain { display: inline; }
+  .lulu[data-mode="snow"] .lu-snow { display: inline; }
+  .lulu[data-mode="rain"] .lu-scarf, .lulu[data-mode="snow"] .lu-scarf, .lulu[data-mode="cozy"] .lu-scarf { display: inline; }
+  .lulu:not([data-mode="sun"]) .eye-shut { display: none; }
+  .lulu:not([data-mode="sun"]) .eye-open { display: inline; }
+  .lulu .lu-sun-core { transform-origin: 100px 18px; animation: sunTurn 18s linear infinite; }
+  .lulu .lu-rain line { animation: drop 1.4s linear infinite; }
+  .lulu .lu-rain line:nth-child(2) { animation-delay: .45s; } .lulu .lu-rain line:nth-child(3) { animation-delay: .9s; }
+  .lulu-bubble {
+    position: absolute; left: 10px; bottom: calc(100% - 6px); z-index: 30;
+    max-width: min(250px, calc(100% - 20px)); width: max-content;
+    background: var(--paper); color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.5;
+    padding: 9px 12px; border-radius: 16px 16px 16px 6px; box-shadow: var(--shadow-2); border: 1px solid var(--line);
+    display: flex; align-items: flex-start; gap: 6px;
+    opacity: 0; transform: translateY(6px) scale(.9); transform-origin: 10% 100%; pointer-events: none;
+    transition: opacity .25s, transform .45s var(--ease-pro);
+  }
+  .lulu-bubble svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
+  .lulu-bubble.show { opacity: 1; transform: none; }
+  .wx-main { flex: 1; min-width: 0; }
+  .wx-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .wx-temp { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+  .wx-cond { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .wx-loc { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.06em; margin-left: auto; white-space: nowrap; }
+  .wx-loc svg.i { width: 12px; height: 12px; }
+  .wx-range { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin: 1px 0 5px; }
+  .wx-msg { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+  .weather-card.sun .wx-msg { color: #7A5A1E; }
+  .weather-card.cozy .wx-msg { color: #84492E; }
+
+  /* ───────── v3.2 · 拍照识别 ───────── */
+  .photo-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .photo-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0;
+    padding: 11px 12px; border-radius: 16px; border: 1.5px dashed rgba(94, 125, 98, 0.45);
+    background: var(--sage-mist); color: var(--sage-deep); font-size: 13.5px; font-weight: 700; white-space: nowrap;
+    transition: transform .38s var(--ease-pro), background .2s; cursor: pointer; position: relative;
+  }
+  .photo-btn:active { transform: scale(.97); background: var(--sage-soft); }
+  .photo-btn svg.i { width: 19px; height: 19px; }
+  .photo-btn small { font-weight: 600; color: var(--ink-3); font-size: 11.5px; }
+  .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none; }
+  .photo-preview {
+    display: none; align-items: center; gap: 12px; padding: 8px; margin-bottom: 10px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+  }
+  .photo-preview.show { display: flex; animation: panelIn .4s var(--ease-pro) both; }
+  .photo-preview img { width: 64px; height: 64px; border-radius: 13px; object-fit: cover; flex-shrink: 0; background: var(--bg); box-shadow: 0 4px 10px -6px rgba(60, 44, 26, 0.5); }
+  .pp-info { flex: 1; min-width: 0; }
+  .pp-t { font-size: 13px; font-weight: 700; color: var(--sage-ink); }
+  .pp-s { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; line-height: 1.5; }
+  .pp-s b { color: var(--sage-deep); }
+  .pp-x { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink-2); flex-shrink: 0; transition: transform .38s var(--ease-pro); }
+  .pp-x:active { transform: scale(.88); }
+  .pp-x svg.i { width: 16px; height: 16px; }
+  .photo-preview.busy .pp-t::after { content: "…"; }
+
+  /* ───────── v3.2 · 肠胃时间轴 ───────── */
+  .gut-btn { position: relative; }
+  .gut-btn .gc {
+    position: absolute; top: 4px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+    font-family: var(--num); font-size: 10px; line-height: 16px; font-weight: 700; color: #fff; background: var(--sage);
+  }
+  .gut-btn.warn .gc { background: var(--clay); }
+  .gut-btn.just { animation: pop .5s var(--ease-pro); }
+  .gut-tl-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 6px; }
+  .gut-tl-head .field-label { margin: 0; }
+  .gut-tl-head span.num { font-size: 11px; color: var(--ink-3); }
+  .gut-tl { margin: 0 0 14px; padding: 4px 2px 0; }
+  .gut-empty { font-size: 12px; color: var(--ink-3); padding: 10px 12px; background: var(--bg); border-radius: 14px; line-height: 1.6; }
+  .gl { position: relative; padding: 0 0 4px 22px; }
+  .gl::before { content: ""; position: absolute; left: 6px; top: 16px; bottom: -4px; width: 1.5px; background: var(--line-strong); }
+  .gl:last-child::before { display: none; }
+  .gl-dot { position: absolute; left: 1px; top: 9px; width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--g); background: var(--card); }
+  .gl.amber .gl-dot { border-color: var(--a); } .gl.red .gl-dot { border-color: var(--r); }
+  .gl-row {
+    display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left;
+    padding: 6px 8px; border-radius: 12px; transition: background .2s;
+  }
+  .gl-row:active { background: var(--bg); }
+  .gl-time { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700; color: var(--ink); flex-shrink: 0; }
+  .gl-feel { font-size: 13px; font-weight: 700; color: #3B6E49; flex-shrink: 0; }
+  .gl.amber .gl-feel { color: #94661A; } .gl.red .gl-feel { color: #9B3F2C; }
+  .gl-note { font-size: 12.5px; color: var(--ink-3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .gl-edit-ico { color: var(--ink-3); opacity: .6; display: flex; }
+  .gl-edit-ico svg.i { width: 14px; height: 14px; }
+  .gl-edit {
+    display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; margin: 4px 0 8px 8px;
+    padding: 10px; background: var(--bg); border-radius: 14px; animation: panelIn .35s var(--ease-pro) both;
+  }
+  .gl-edit .text-input { padding: 9px 10px; background: var(--paper); min-width: 0; }
+  .gl-edit input[type="time"] { font-family: var(--num); font-variant-numeric: tabular-nums; }
+  .gl-edit .acts { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; }
+  .gl-del { color: var(--r); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 10px; }
+  .gl-del svg.i { width: 14px; height: 14px; }
+  .gl-done { font-size: 12.5px; font-weight: 700; color: #fff; background: var(--sage-deep); padding: 7px 16px; border-radius: 999px; transition: transform .38s var(--ease-pro); }
+  .gl-done:active { transform: scale(.94); }
+
+  @keyframes wiggle { 0% { transform: rotate(0) scale(1); } 18% { transform: rotate(-9deg) scale(1.06, .94); } 38% { transform: rotate(7deg) scale(.97, 1.04); } 58% { transform: rotate(-4deg); } 78% { transform: rotate(2deg); } 100% { transform: rotate(0) scale(1); } }
+  @keyframes sunTurn { to { transform: rotate(360deg); } }
+  @keyframes drop { from { transform: translateY(-6px); opacity: 0; } 30% { opacity: .8; } to { transform: translateY(10px); opacity: 0; } }
 
   @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(.9); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
@@ -474,6 +602,12 @@
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
       <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
       <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17h.01"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.3-1.8c.3-.4.7-.7 1.2-.7h2.8c.5 0 .9.3 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.3" r="3.6"/><path d="M17 9.2h.01"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="lulu-orange" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8" fill="#F29A4A"/><path d="M12 6.5c1.2-2.6 3.6-3.3 6-2.6-1.2 2.4-3.6 3.3-6 2.6Z" fill="#7FA06F"/><path d="M12 6.5V4.8" stroke="#6E5A40" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="9" cy="11.5" rx="2" ry="1.3" fill="#FFF" opacity=".45"/></symbol>
       <!-- pantry -->
       <symbol id="c-meat" viewBox="0 0 24 24"><path d="M14.5 4.5c3.5 0 5.5 2.4 5.5 5.3 0 4.5-4.6 8.2-9.4 8.2-1.4 0-2.3-.4-2.9-1l-3.2 3.2"/><path d="M7.7 17c-1.5-1.6-1.6-4.6.2-7.4 1.6-2.6 4-5.1 6.6-5.1"/><circle cx="13.5" cy="10.5" r="1.8"/></symbol>
       <symbol id="c-seafood" viewBox="0 0 24 24"><path d="M3 12c2.5-4 6-5.5 9.5-5.5 3.8 0 6.5 2.5 8.5 5.5-2 3-4.7 5.5-8.5 5.5C9 17.5 5.5 16 3 12Zm0 0-1-3.5M3 12l-1 3.5"/><circle cx="16.5" cy="11" r=".8"/><path d="M10 9c.8 1.8.8 4.2 0 6"/></symbol>
@@ -486,14 +620,47 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3E5A45"/><path d="M14 33h36a18 18 0 0 1-36 0Z" fill="#FFFCF7"/><path d="M19 33a13 13 0 0 0 26 0" fill="#C8714B" opacity=".9"/><path d="M27 26c-2-5 1-9 5-11 2 4 2 8-1 11h-4Z" fill="#A9C2A2"/><circle cx="41" cy="22" r="3.4" fill="#E9A07D"/></svg>
-        <div class="brand-name">小食光<span class="brand-ver num">v3.1</span></div>
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3E5A45"/><g transform="translate(8 9) scale(.4)"><ellipse cx="60" cy="96" rx="42" ry="20" fill="#C49268"/><circle cx="35" cy="45" r="7" fill="#A97C52"/><circle cx="85" cy="45" r="7" fill="#A97C52"/><rect x="28" y="40" width="64" height="56" rx="27" fill="#D4A77B"/><ellipse cx="60" cy="81" rx="20" ry="12.5" fill="#E8C7A2"/><path d="M40 64q4.5 3.6 9 0M71 64q4.5 3.6 9 0" stroke="#4A3324" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="60" cy="34" r="10" fill="#F29A4A"/><path d="M60 25c1.8-4.4 6-5.8 10.5-4.6-2 4.2-6 5.6-10.5 4.6Z" fill="#A9C79A"/></g></svg>
+        <div class="brand-name">小食光<span class="brand-ver num">v3.2</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
     <div class="eyebrow num" id="heroEyebrow"></div>
     <div class="greet" id="heroGreet">你好，<em>慢慢吃</em>就好</div>
     <div class="hero-sub">先记录每天吃了啥让 AI 学习习惯 · 买完菜勾选食材实时生成本周菜谱</div>
+
+    <div class="weather-card" id="weatherCard" aria-live="polite">
+      <div class="lulu-bubble" id="luluBubble" role="status"><svg aria-hidden="true"><use href="#lulu-orange"/></svg><span id="luluBubbleTxt"></span></div>
+        <button class="lulu" id="lulu" data-mode="cozy" type="button" aria-label="水豚噜噜，点我听句悄悄话" onclick="tapLulu()">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <g class="lu-sun"><g class="lu-sun-core"><circle cx="100" cy="18" r="8" fill="#F6C46E"/><g stroke="#F6C46E" stroke-width="2.4" stroke-linecap="round"><path d="M100 3v4M100 29v4M85 18h4M111 18h4M89.4 7.4l2.8 2.8M107.8 25.8l2.8 2.8M89.4 28.6l2.8-2.8M107.8 10.2l2.8-2.8"/></g></g></g>
+            <g class="lu-umb"><path d="M60 22v58" stroke="#8C6A4C" stroke-width="2.6" stroke-linecap="round"/><path d="M14 30C22 6 98 6 106 30c-6-4-12-4-15.4 0-5-4-11-4-15.3 0-5-4-10.4-4-15.3 0-5-4-10.3-4-15.3 0-3.4-4-9.7-4-15.7 0Z" fill="#E8A27A"/><path d="M60 8.5c-9 4-13 12-15.3 21.5M60 8.5c9 4 13 12 15.3 21.5" stroke="#F7D2BC" stroke-width="1.6" fill="none"/><circle cx="60" cy="8" r="2" fill="#8C6A4C"/></g>
+            <g class="lu-rain" stroke="#9FB4C4" stroke-width="2" stroke-linecap="round"><line x1="10" y1="44" x2="8" y2="50"/><line x1="110" y1="50" x2="108" y2="56"/><line x1="16" y1="70" x2="14" y2="76"/></g>
+            <g class="lu-snow" fill="#FFFFFF" stroke="#D9CFC2" stroke-width=".8"><circle cx="14" cy="40" r="2.6"/><circle cx="106" cy="34" r="2.2"/><circle cx="104" cy="68" r="2.8"/><circle cx="18" cy="76" r="2"/></g>
+            <ellipse cx="60" cy="115" rx="38" ry="4" fill="#6E5A40" opacity=".12"/>
+            <ellipse cx="60" cy="94" rx="41" ry="21" fill="#C49268"/>
+            <ellipse cx="43" cy="111" rx="8.5" ry="4.2" fill="#A97C52"/><ellipse cx="77" cy="111" rx="8.5" ry="4.2" fill="#A97C52"/>
+            <circle cx="35" cy="45" r="6.5" fill="#A97C52"/><circle cx="85" cy="45" r="6.5" fill="#A97C52"/>
+            <circle cx="35" cy="45" r="3" fill="#E7B99A"/><circle cx="85" cy="45" r="3" fill="#E7B99A"/>
+            <rect x="28" y="40" width="64" height="56" rx="27" fill="#D4A77B"/>
+            <path d="M36 52c6-6 14-8.5 24-8.5S78 46 84 52" stroke="#E3BF98" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+            <ellipse cx="60" cy="81" rx="20" ry="12.5" fill="#E8C7A2"/>
+            <ellipse cx="54.5" cy="77.5" rx="2" ry="1.3" fill="#5B3F2A"/><ellipse cx="65.5" cy="77.5" rx="2" ry="1.3" fill="#5B3F2A"/>
+            <path d="M56.5 84.5q3.5 2.6 7 0" stroke="#5B3F2A" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            <g class="eye-shut" stroke="#4A3324" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M40 64q4.5 3.6 9 0"/><path d="M71 64q4.5 3.6 9 0"/></g>
+            <g class="eye-open"><circle cx="44.5" cy="64" r="3" fill="#3E2B1E"/><circle cx="75.5" cy="64" r="3" fill="#3E2B1E"/><circle cx="45.6" cy="62.9" r="1" fill="#FFF"/><circle cx="76.6" cy="62.9" r="1" fill="#FFF"/></g>
+            <ellipse cx="37.5" cy="72" rx="4.6" ry="2.6" fill="#F0A088" opacity=".55"/><ellipse cx="82.5" cy="72" rx="4.6" ry="2.6" fill="#F0A088" opacity=".55"/>
+            <g class="lu-scarf"><path d="M31 90.5Q60 103 89 90.5L90 98.5Q60 111.5 30 98.5Z" fill="#E58A4E"/><path d="M70 100l3.5 13.5 8.5-2.2-4.2-13.4Z" fill="#D47640"/><path d="M40 95.5l-1 5.6M50 98.3l-.7 5.6M60 99.3v5.6M70 98.3l.7 5.6M80 95.5l1 5.6" stroke="#F3B184" stroke-width="1.3" stroke-linecap="round"/></g>
+            <circle cx="60" cy="35" r="8.6" fill="#F29A4A"/><ellipse cx="56.6" cy="32.4" rx="2.4" ry="1.5" fill="#FFF" opacity=".45"/>
+            <path d="M60 26.6c1.6-4 5.6-5.4 9.6-4.2-1.8 3.8-5.6 5.2-9.6 4.2Z" fill="#7FA06F"/><path d="M60 26.8v-3" stroke="#6E5A40" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      <div class="wx-main">
+        <div class="wx-top"><span class="wx-temp" id="wxTemp">--°</span><span class="wx-cond" id="wxCond">看看天空…</span><span class="wx-loc"><svg class="i"><use href="#i-pin"/></svg>杭州 · 余杭</span></div>
+        <div class="wx-range num" id="wxRange">正在获取实时天气</div>
+        <div class="wx-msg" id="wxMsg">噜噜正在窗边帮你看今天的天气～</div>
+      </div>
+    </div>
 
     <div class="today-card" id="todayCard">
       <div class="today-main">
@@ -529,21 +696,31 @@
           <h3><span class="h-ico"><svg class="i"><use href="#i-pen"/></svg></span>告诉 AI 今天吃了啥</h3>
           <span class="date-chip num" id="todayDateLbl"></span>
         </div>
-        <div class="field-label">今日肠胃体感</div>
+        <div class="field-label">今日肠胃体感 · 随时点，自动记下时间</div>
         <div class="gut-opts" id="gutOpts">
-          <button class="gut-btn" data-val="很舒服" onclick="setGut('很舒服')">
+          <button class="gut-btn" data-val="很舒服" onclick="addGut('很舒服', this)">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#E3EFE2" stroke="none"/><path d="M11 14c.6-1 1.8-1 2.4 0M18.6 14c.6-1 1.8-1 2.4 0M11.5 18.5c2.4 2.8 6.6 2.8 9 0"/></svg>很舒服</button>
-          <button class="gut-btn" data-val="轻微胀气" onclick="setGut('轻微胀气')">
+          <button class="gut-btn" data-val="轻微胀气" onclick="addGut('轻微胀气', this)">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F8EDD5" stroke="none"/><circle cx="12.2" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="19.8" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M12 19.5h8"/></svg>轻微胀气</button>
-          <button class="gut-btn warn" data-val="胃顶着难受" onclick="setGut('胃顶着难受')">
+          <button class="gut-btn warn" data-val="胃顶着难受" onclick="addGut('胃顶着难受', this)">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F7E3DC" stroke="none"/><path d="M10.5 12.5l2.8 1.5-2.8 1.5M21.5 12.5l-2.8 1.5 2.8 1.5M12 20.5c2.2-2 5.8-2 8 0"/></svg>胃顶难受</button>
-          <button class="gut-btn warn" data-val="肠胃不适" onclick="setGut('肠胃不适')">
+          <button class="gut-btn warn" data-val="肠胃不适" onclick="addGut('肠胃不适', this)">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F7E3DC" stroke="none"/><path d="M16 16.2c0-.8.8-1.2 1.4-.8.9.6.6 2-.4 2.4-1.5.6-3-.6-2.8-2.2.3-2 2.6-2.8 4.3-1.8 2 1.2 2 4 .4 5.4-2 1.8-5.4 1.2-6.6-1.2-1.3-2.6.2-5.8 3-6.6"/></svg>肠胃不适</button>
         </div>
+        <div class="gut-tl-head"><span class="field-label">今日肠胃时间轴</span><span class="num" id="gutTlCount"></span></div>
+        <div class="gut-tl" id="gutTimeline"></div>
         <div class="quick-prompts">
           <button class="qp" onclick="fillDiary('今天吃了：早饭 ，午饭 ，晚饭 ，零食 ')"><svg class="i"><use href="#i-bowl"/></svg>填今日三餐模板</button>
           <button class="qp" onclick="fillDiary('我在山姆看到一个零食，配料表是：，我能吃吗？')"><svg class="i"><use href="#i-cart"/></svg>问山姆零食能不能吃</button>
           <button class="qp" onclick="fillDiary('今天练完普拉提有点饿，晚上快速吃点啥补蛋白不顶胃？')"><svg class="i"><use href="#i-flame"/></svg>问练后怎么补</button>
+        </div>
+        <div class="photo-row">
+          <label class="photo-btn" for="photoInput"><svg class="i"><use href="#i-camera"/></svg>拍餐食 / 扫山姆配料表<input class="sr-file" id="photoInput" type="file" accept="image/*" onchange="onPhotoPicked(this)" /></label>
+        </div>
+        <div class="photo-preview" id="photoPreview">
+          <img id="photoThumb" alt="待发送的照片预览" />
+          <div class="pp-info"><div class="pp-t" id="photoTitle">已压缩，随消息一起发给 AI</div><div class="pp-s" id="photoMeta"></div></div>
+          <button class="pp-x" type="button" aria-label="移除照片" onclick="clearPhoto()"><svg class="i"><use href="#i-x"/></svg></button>
         </div>
         <textarea id="diaryInput" placeholder="直接打字告诉我你今天吃了什么（大概份量就行），或者问我任何饮食/肠胃问题，我会慢慢学习你的习惯～"></textarea>
         <div class="input-wrap">
@@ -636,7 +813,7 @@
         <div class="box-head"><h3><span class="h-ico"><svg class="i"><use href="#i-link"/></svg></span>双向互动通道设置</h3></div>
         <div class="bind-state no" id="bindState"></div>
         <div class="box-sub">粘贴 Orca 自动化卡片上 Copy URL 得到的 Webhook 地址，保存后即可实现「发消息 → AI 自动回复 &amp; 自动更新菜谱」。</div>
-        <input class="text-input" id="webhookInput" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="粘贴 Orca Webhook URL…" style="margin-bottom:10px;font-size:14px;" />
+        <input class="text-input" id="webhookInput" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="粘贴 Orca Webhook URL…" style="margin-bottom:10px;" />
         <div class="btn-row">
           <button class="btn-primary" onclick="saveWebhook()">保存通道</button>
           <button class="btn-ghost" onclick="clearWebhook()">解绑</button>
@@ -672,8 +849,12 @@ const TAB_ORDER = ['diary', 'pantry', 'menu', 'tools'];
 let APP_DATA = null;
 let INBOX_DATA = null;
 let selectedDay = TODAY_IDX;
-let state = loadJSON(STATE_KEY, { workout: false, gut: '', checked: {} });
+let state = loadJSON(STATE_KEY, { workout: false, gut: '', checked: {}, gutLogs: [] });
 if (!state.checked) state.checked = {};
+if (!Array.isArray(state.gutLogs)) {
+  // v3.1 → v3.2 迁移：旧的单选体感保留为一条记录
+  state.gutLogs = state.gut ? [{ id: 'g-legacy', time: '--:--', feeling: state.gut, note: '今日早些时候' }] : [];
+}
 let pickedPantry = new Set(loadJSON(PANTRY_KEY, []));
 let selectedFbTags = new Set();
 let justToggled = null;
@@ -743,7 +924,6 @@ function goBind() {
 }
 
 function toggleWorkout() { state.workout = !state.workout; saveState(); haptic(); renderAll(); }
-function setGut(val) { state.gut = (state.gut === val ? '' : val); saveState(); haptic(); renderAll(); }
 function fillDiary(txt) { const el = document.getElementById('diaryInput'); el.value = txt; el.focus(); }
 function selectDay(idx) { selectedDay = idx; haptic(); renderMenu(); }
 function toggleCheck(id) {
@@ -815,19 +995,23 @@ async function withBusy(btn, fn) {
 async function sendDiaryChat() {
   const text = (document.getElementById('diaryInput').value || '').trim();
   const weight = (document.getElementById('weightInput').value || '').trim();
-  if (!text && !state.gut && !weight) { showToast('先写两句今天吃了啥或选个肠胃体感吧～'); return; }
+  if (!text && !state.gutLogs.length && !weight && !diaryImage) { showToast('先写两句今天吃了啥、拍张照或点个肠胃体感吧～'); return; }
   const payload = {
     type: 'diary_chat',
     date: TODAY_KEY,
     workoutDay: state.workout,
     gutFeeling: state.gut || '未填',
+    gutLogs: gutLogsPayload(),
     morningWeightKg: weight || null,
-    message: text || '（仅记录了肠胃体感/体重）'
+    message: text || (diaryImage ? '（发了一张照片，请帮我识别：算热量蛋白 / 看配料表能不能吃）' : '（仅记录了肠胃体感/体重）'),
+    hasImage: !!diaryImage
   };
+  if (diaryImage) payload.imageBase64 = diaryImage.dataUrl;
   const res = await withBusy(document.getElementById('sendBtn'), () => postWebhook(payload));
   if (!res) return;
   if (res.ok) {
     document.getElementById('diaryInput').value = '';
+    if (diaryImage) { diaryImage = null; renderPhoto(); }
     showToast('已发给 AI！约 30 秒后点「刷新回复」看分析');
     scheduleAutoRefresh();
   } else if (res.reason === 'no_url') {
@@ -872,6 +1056,7 @@ async function syncMenuCheckin() {
     dayLabel: dayObj.label,
     workoutDay: state.workout,
     gutFeeling: state.gut || '未填',
+    gutLogs: gutLogsPayload(),
     mealsChecked: mealsDone
   };
   const res = await postWebhook(payload);
@@ -883,7 +1068,7 @@ async function submitFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
   const tags = Array.from(selectedFbTags);
   if (!text && !tags.length) { showToast('先选标签或写两句吐槽吧～'); return; }
-  const res = await postWebhook({ type: 'feedback', date: TODAY_KEY, appVersion: '3.0', tags, message: text || tags.join('、') });
+  const res = await postWebhook({ type: 'feedback', date: TODAY_KEY, appVersion: '3.2', tags, message: text || tags.join('、') });
   if (res.ok) {
     document.getElementById('fbText').value = '';
     selectedFbTags.clear();
@@ -910,13 +1095,291 @@ function legacyCopy(t) {
 }
 function copyDiary() {
   const text = (document.getElementById('diaryInput').value || '').trim();
-  copyText(`📅 ${TODAY_KEY} ${state.workout ? '🔥运动日' : ''}\n🌿 肠胃：${state.gut || '未填'}\n🍽️ 今日饮食/问题：${text}`);
+  copyText(`📅 ${TODAY_KEY} ${state.workout ? '🔥运动日' : ''}\n🌿 肠胃时间轴：${gutLogsText()}\n🍽️ 今日饮食/问题：${text}${diaryImage ? '\n📷（另附一张照片，微信里单独发给你）' : ''}`);
   showToast('已复制，可粘贴发微信');
 }
 function copyFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
   copyText(`【小食光吐槽】(${Array.from(selectedFbTags).join('/')}) ${text}`);
   showToast('已复制吐槽内容');
+}
+
+// ───────── v3.2 · 今日肠胃时间轴（一天多次记录） ─────────
+const GUT_TONE = { '很舒服': 'green', '轻微胀气': 'amber', '胃顶着难受': 'red', '肠胃不适': 'red' };
+const GUT_SHORT = { '胃顶着难受': '胃顶难受' };
+let gutEditingId = null;
+function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function sortedGutLogs() { return state.gutLogs.slice().sort((a, b) => String(a.time).localeCompare(String(b.time))); }
+function syncLatestGut() { const l = sortedGutLogs(); state.gut = l.length ? l[l.length - 1].feeling : ''; }
+function addGut(val, btn) {
+  const log = { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), time: hhmm(new Date()), feeling: val, note: '' };
+  state.gutLogs.push(log);
+  syncLatestGut(); saveState(); haptic();
+  gutEditingId = log.id;
+  renderGut();
+  if (btn) { btn.classList.remove('just'); void btn.offsetWidth; btn.classList.add('just'); }
+  showToast('已记下 ' + log.time + ' ' + (GUT_SHORT[val] || val) + '，可补一句备注');
+}
+function toggleGutEdit(id) { gutEditingId = gutEditingId === id ? null : id; haptic(); renderGut(); }
+function updateGutLog(id, field, value) {
+  const l = state.gutLogs.find(x => x.id === id);
+  if (!l) return;
+  if (field === 'time') { if (!/^\d{2}:\d{2}$/.test(value)) return; l.time = value; }
+  else l.note = String(value || '').slice(0, 40);
+  syncLatestGut(); saveState();
+}
+function deleteGutLog(id) {
+  state.gutLogs = state.gutLogs.filter(x => x.id !== id);
+  if (gutEditingId === id) gutEditingId = null;
+  syncLatestGut(); saveState(); haptic(); renderGut();
+  showToast('已删除这条记录');
+}
+function doneGutEdit() { gutEditingId = null; haptic(); renderGut(); }
+function gutLogsText() {
+  const l = sortedGutLogs();
+  return l.length ? l.map(x => x.time + ' ' + (GUT_SHORT[x.feeling] || x.feeling) + (x.note ? '（' + x.note + '）' : '')).join(' → ') : '未填';
+}
+function gutLogsPayload() { return sortedGutLogs().map(x => ({ id: x.id, time: x.time, feeling: x.feeling, note: x.note || '' })); }
+function renderGut() {
+  const logs = sortedGutLogs();
+  const counts = {};
+  logs.forEach(l => { counts[l.feeling] = (counts[l.feeling] || 0) + 1; });
+  document.querySelectorAll('.gut-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.val === state.gut);
+    let c = b.querySelector('.gc');
+    const n = counts[b.dataset.val] || 0;
+    if (n && !c) { c = document.createElement('span'); c.className = 'gc'; b.appendChild(c); }
+    if (c) { if (n) c.textContent = n; else c.remove(); }
+  });
+  document.getElementById('gutTlCount').textContent = logs.length ? '共 ' + logs.length + ' 次' : '';
+  const el = document.getElementById('gutTimeline');
+  if (!logs.length) {
+    el.innerHTML = '<div class="gut-empty">还没有记录。哪一刻舒服或不舒服，随手点上面的表情，会自动记下精确时间，AI 能更准地找出是哪顿饭惹的祸。</div>';
+    return;
+  }
+  el.innerHTML = logs.map(l => {
+    const editing = gutEditingId === l.id;
+    return `<div class="gl ${GUT_TONE[l.feeling] || 'amber'}">
+      <i class="gl-dot"></i>
+      <button class="gl-row" type="button" data-id="${esc(l.id)}" onclick="toggleGutEdit(this.dataset.id)" aria-expanded="${editing}">
+        <span class="gl-time">${esc(l.time)}</span><span class="gl-feel">${esc(GUT_SHORT[l.feeling] || l.feeling)}</span>
+        <span class="gl-note">${l.note ? esc('（' + l.note + '）') : ''}</span><span class="gl-edit-ico">${ico('i-pen')}</span>
+      </button>
+      ${editing ? `<div class="gl-edit">
+        <input class="text-input num" type="time" value="${esc(l.time)}" aria-label="调整时间" data-id="${esc(l.id)}" onchange="updateGutLog(this.dataset.id,'time',this.value)" />
+        <input class="text-input" type="text" maxlength="40" enterkeyhint="done" value="${esc(l.note || '')}" placeholder="备注：如 吃完午饭半小时" aria-label="备注" data-id="${esc(l.id)}" oninput="updateGutLog(this.dataset.id,'note',this.value)" onkeydown="if(event.key==='Enter'){this.blur();doneGutEdit();}" />
+        <div class="acts">
+          <button class="gl-del" type="button" data-id="${esc(l.id)}" onclick="deleteGutLog(this.dataset.id)">${ico('i-trash')}删除这条</button>
+          <button class="gl-done" type="button" onclick="doneGutEdit()">完成</button>
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ───────── v3.2 · 拍照上传识别（前端压缩） ─────────
+const PHOTO_MAX_EDGE = 800, PHOTO_QUALITY = 0.72;
+let diaryImage = null;
+function fmtBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function dataUrlBytes(u) {
+  const b = (u.split(',')[1] || '');
+  return Math.round(b.length * 3 / 4) - (b.endsWith('==') ? 2 : b.endsWith('=') ? 1 : 0);
+}
+function loadImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+async function compressImage(file) {
+  const img = await loadImageFile(file);
+  const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+  if (!w0 || !h0) throw new Error('empty');
+  const s = Math.min(1, PHOTO_MAX_EDGE / Math.max(w0, h0));
+  const w = Math.max(1, Math.round(w0 * s)), h = Math.max(1, Math.round(h0 * s));
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, w, h);
+  let q = PHOTO_QUALITY;
+  let dataUrl = cv.toDataURL('image/jpeg', q);
+  // 极少数高细节照片仍偏大时，温和降一档质量，保证 Webhook 稳定送达
+  while (dataUrlBytes(dataUrl) > 160 * 1024 && q > 0.5) { q = +(q - 0.08).toFixed(2); dataUrl = cv.toDataURL('image/jpeg', q); }
+  return { dataUrl, bytes: dataUrlBytes(dataUrl), w, h, origBytes: file.size || 0, quality: q };
+}
+async function onPhotoPicked(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  if (file.type && !/^image\//.test(file.type)) { showToast('只支持图片哦～'); return; }
+  const pv = document.getElementById('photoPreview');
+  pv.classList.add('show', 'busy');
+  document.getElementById('photoTitle').textContent = '正在压缩';
+  document.getElementById('photoMeta').textContent = '原图 ' + fmtBytes(file.size || 0);
+  try {
+    diaryImage = await compressImage(file);
+    renderPhoto();
+    haptic();
+  } catch (e) {
+    diaryImage = null; renderPhoto();
+    showToast('这张图读不出来，换一张试试（可在相册里选 JPG）');
+  }
+}
+function renderPhoto() {
+  const pv = document.getElementById('photoPreview');
+  pv.classList.remove('busy');
+  if (!diaryImage) { pv.classList.remove('show'); document.getElementById('photoThumb').removeAttribute('src'); return; }
+  pv.classList.add('show');
+  document.getElementById('photoThumb').src = diaryImage.dataUrl;
+  document.getElementById('photoTitle').textContent = '已压缩，随消息一起发给 AI';
+  document.getElementById('photoMeta').innerHTML = `<b>${fmtBytes(diaryImage.bytes)}</b> · ${diaryImage.w}×${diaryImage.h}` + (diaryImage.origBytes ? `<br/>原图 ${fmtBytes(diaryImage.origBytes)}` : '');
+}
+function clearPhoto() { diaryImage = null; renderPhoto(); haptic(); }
+
+// ───────── v3.2 · 杭州余杭实时天气 × 水豚噜噜 ─────────
+const WEATHER_KEY = 'xiaoshiguang_weather_yuhang';
+const WEATHER_TTL = 15 * 60 * 1000;
+const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=30.418&longitude=120.299&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FShanghai&forecast_days=1';
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function wmoInfo(code) {
+  code = +code;
+  if (code === 0) return { label: '晴', kind: 'clear' };
+  if (code === 1) return { label: '晴间少云', kind: 'clear' };
+  if (code === 2) return { label: '多云', kind: 'cloudy' };
+  if (code === 3) return { label: '阴', kind: 'cloudy' };
+  if (code === 45 || code === 48) return { label: '有雾', kind: 'cloudy' };
+  if (code >= 51 && code <= 57) return { label: '毛毛雨', kind: 'rain' };
+  if (code >= 61 && code <= 67) return { label: code >= 65 ? '大雨' : '下雨', kind: 'rain' };
+  if (code >= 71 && code <= 77) return { label: '下雪', kind: 'snow' };
+  if (code >= 80 && code <= 82) return { label: '阵雨', kind: 'rain' };
+  if (code === 85 || code === 86) return { label: '阵雪', kind: 'snow' };
+  if (code >= 95) return { label: '雷雨', kind: 'rain' };
+  return { label: '多云', kind: 'cloudy' };
+}
+const WX_SUN_MSG = [
+  t => `余杭今天出太阳啦 ${t}°C，阳光正好，噜噜陪你晒晒太阳慢慢吃。`,
+  t => `${t}°C 的晴天，连空气都是暖的。午饭后去窗边站一会儿，胃也会跟着舒展开。`,
+  t => `今天是你喜欢的好天气！${t}°C 阳光刚刚好，记得把开心也吃进肚子里。`
+];
+const WX_HOT_MSG = [t => `余杭今天大太阳 ${t}°C，有点热。多喝温水少冰饮，噜噜帮你撑着小阴凉。`];
+const WX_COZY_MSG = {
+  rain: [
+    t => `外面在下雨，${t}°C，湿湿冷冷的确实很讨厌。不想出门就不出门，屋里暖暖的，吃点温热软糯的饭菜，噜噜一直陪着你。`,
+    t => `下雨天心情容易跟着变灰，这很正常。今天不逼自己，煮一碗热乎乎的粥或汤，慢慢喝，噜噜给你打伞。`,
+    t => `雨声滴滴答答 ${t}°C，就当是给自己放个慢假。胃也怕凉，今天多吃一口热的，噜噜在旁边挨着你。`
+  ],
+  cold: [
+    t => `余杭今天只有 ${t}°C，冬天的阴冷确实很难熬。围好围巾，吃点温热软糯的东西，噜噜一直陪着你。`,
+    t => `${t}°C 冷飕飕的，不喜欢冬天一点也不奇怪。今天就在屋里暖暖地待着，热汤热饭最治愈，不逼自己。`,
+    t => `天冷的时候人会有点没劲，这不是你的错。抱个暖水袋，喝口温水，慢慢吃，噜噜给你焐着手。`
+  ],
+  cloudy: [
+    t => `今天阴阴的看不到太阳，${t}°C，心情闷闷的也没关系。吃点温热好消化的，噜噜先替你把阳光存着。`,
+    t => `灰蒙蒙的天确实让人提不起劲。不用硬撑着开心，屋里暖暖的、饭菜热热的就很好，噜噜一直陪着你。`
+  ],
+  snow: [
+    t => `余杭下雪啦 ${t}°C，好看是好看，但真的好冷。今天就窝在屋里吃热乎乎的饭菜，噜噜给你围上小围巾。`
+  ]
+};
+const WX_FALLBACK = {
+  winter: '冬天的阴冷确实很讨厌，暂时没拿到实时天气也不要紧。屋里暖暖的，吃点温热软糯的饭菜，不逼自己，噜噜一直陪着你。',
+  spring: '春天的余杭忽冷忽热，出门带件薄外套。今天也慢慢吃，噜噜陪着你。',
+  summer: '夏天容易贪凉，冰饮少一点、温水多一点，胃会谢谢你。噜噜陪你躲躲太阳。',
+  autumn: '秋天早晚凉，早饭吃点热乎的。暂时没拿到实时天气，但噜噜一直都在。'
+};
+const LULU_QUOTES = [
+  '噜噜说：今天也要被温柔对待呀',
+  '慢慢嚼，胃最喜欢不着急的你',
+  '阴天也没关系，撸撸我充点电',
+  '吃饱饱、睡好好，就已经很厉害了',
+  '不舒服就记下来，不是你的错，是食物还没摸清你',
+  '噜噜把头顶的小橘子分你一半',
+  '今天不用完美，七分饱刚刚好',
+  '喝口温水，噜噜陪你发会儿呆',
+  '你已经很努力啦，奖励自己一口好吃的',
+  '冷的时候就靠过来，噜噜很暖和的'
+];
+let lastQuote = -1;
+function tapLulu() {
+  const el = document.getElementById('lulu');
+  el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle');
+  haptic();
+  let i = Math.floor(Math.random() * LULU_QUOTES.length);
+  if (i === lastQuote) i = (i + 1) % LULU_QUOTES.length;
+  lastQuote = i;
+  const b = document.getElementById('luluBubble');
+  document.getElementById('luluBubbleTxt').textContent = LULU_QUOTES[i];
+  b.classList.add('show');
+  clearTimeout(window._lb);
+  window._lb = setTimeout(() => b.classList.remove('show'), 3200);
+}
+function seasonOf(m) { return (m === 11 || m <= 1) ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn'; }
+function renderWeather(w, opts) {
+  const card = document.getElementById('weatherCard');
+  const lulu = document.getElementById('lulu');
+  const $ = id => document.getElementById(id);
+  if (!w) {
+    const season = seasonOf(new Date().getMonth());
+    const cozy = season === 'winter';
+    card.className = 'weather-card ' + (cozy ? 'cozy' : 'sun');
+    lulu.dataset.mode = cozy ? 'cozy' : 'sun';
+    $('wxTemp').textContent = '--°';
+    $('wxCond').textContent = { winter: '冬日', spring: '春日', summer: '夏日', autumn: '秋日' }[season];
+    $('wxRange').textContent = opts && opts.offline ? '暂时没连上天气 · 季节小提示' : '正在获取实时天气';
+    $('wxMsg').textContent = WX_FALLBACK[season];
+    return;
+  }
+  const info = wmoInfo(w.code);
+  const t = Math.round(w.temp);
+  const cozy = info.kind !== 'clear' || t <= 12;
+  const mode = info.kind === 'rain' ? 'rain' : info.kind === 'snow' ? 'snow' : cozy ? 'cozy' : 'sun';
+  card.className = 'weather-card ' + (cozy ? 'cozy' : 'sun');
+  lulu.dataset.mode = mode;
+  $('wxTemp').textContent = t + '°';
+  $('wxCond').textContent = info.label;
+  const parts = [];
+  if (w.feels != null) parts.push('体感 ' + Math.round(w.feels) + '°');
+  if (w.min != null && w.max != null) parts.push('今日 ' + Math.round(w.min) + '° / ' + Math.round(w.max) + '°');
+  if (opts && opts.stale) parts.push('稍早数据');
+  $('wxRange').textContent = parts.join(' · ');
+  let msgFn;
+  if (!cozy) msgFn = pick(t >= 30 ? WX_HOT_MSG : WX_SUN_MSG);
+  else if (info.kind === 'rain') msgFn = pick(WX_COZY_MSG.rain);
+  else if (info.kind === 'snow') msgFn = pick(WX_COZY_MSG.snow);
+  else if (t <= 12) msgFn = pick(WX_COZY_MSG.cold);
+  else msgFn = pick(WX_COZY_MSG.cloudy);
+  $('wxMsg').textContent = msgFn(t);
+}
+async function loadWeather() {
+  const cached = loadJSON(WEATHER_KEY, null);
+  if (cached && cached.data && Date.now() - cached.ts < WEATHER_TTL) { renderWeather(cached.data); return; }
+  renderWeather(null);
+  let timer = null;
+  try {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    if (ctrl) timer = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(WEATHER_URL, ctrl ? { signal: ctrl.signal } : {});
+    if (!r.ok) throw new Error('http');
+    const j = await r.json();
+    const c = j.current || {}, d = j.daily || {};
+    if (typeof c.temperature_2m !== 'number') throw new Error('shape');
+    const data = {
+      temp: c.temperature_2m,
+      feels: typeof c.apparent_temperature === 'number' ? c.apparent_temperature : null,
+      code: c.weather_code != null ? c.weather_code : (d.weather_code || [])[0],
+      max: (d.temperature_2m_max || [])[0], min: (d.temperature_2m_min || [])[0]
+    };
+    try { localStorage.setItem(WEATHER_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
+    renderWeather(data);
+  } catch (e) {
+    if (cached && cached.data) renderWeather(cached.data, { stale: true });
+    else renderWeather(null, { offline: true });
+  } finally { clearTimeout(timer); }
 }
 
 function renderSyncStatus() {
@@ -1087,7 +1550,7 @@ function renderAll() {
   document.getElementById('todayDateLbl').textContent = TODAY_KEY;
   renderHero();
   renderSyncStatus();
-  document.querySelectorAll('.gut-btn').forEach(b => b.classList.toggle('active', b.dataset.val === state.gut));
+  renderGut();
   const wt = document.getElementById('workoutToggle');
   wt.classList.toggle('active', state.workout);
   wt.setAttribute('aria-checked', String(!!state.workout));
@@ -1120,9 +1583,16 @@ function refreshInbox(manual) {
     .finally(() => setSpin('inboxRefreshBtn', false));
 }
 
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const c = loadJSON(WEATHER_KEY, null);
+  if (!c || Date.now() - c.ts >= WEATHER_TTL) loadWeather();
+});
 renderHero();
 renderSyncStatus();
+renderGut();
 renderInbox();
+loadWeather();
 refreshData(false);
 refreshInbox(false);
 </script>

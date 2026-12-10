@@ -1,15 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6C8C6F"/>
+      <stop offset="0%" stop-color="#7A9A7C"/>
       <stop offset="100%" stop-color="#3E5A45"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0%" stop-color="#FFF6E3" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFF6E3" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="262" r="168" fill="#FFFCF7" opacity="0.10"/>
-  <path d="M112 262h288a144 144 0 0 1-288 0Z" fill="#FFFCF7"/>
-  <path d="M152 262a104 104 0 0 0 208 0Z" fill="#C8714B"/>
-  <path d="M200 382h112" stroke="#FFFCF7" stroke-width="18" stroke-linecap="round"/>
-  <path d="M232 214c-14-34 6-66 38-82 14 32 12 62-12 82h-26Z" fill="#CFE0C8"/>
-  <circle cx="338" cy="168" r="24" fill="#E9A07D"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <!-- 水豚噜噜 · 头顶小橘子 -->
+  <g transform="translate(64 58) scale(3.2)">
+    <ellipse cx="60" cy="115" rx="40" ry="4.5" fill="#1F3326" opacity=".22"/>
+    <ellipse cx="60" cy="96" rx="42" ry="20" fill="#C49268"/>
+    <circle cx="35" cy="45" r="6.5" fill="#A97C52"/><circle cx="85" cy="45" r="6.5" fill="#A97C52"/>
+    <circle cx="35" cy="45" r="3" fill="#E7B99A"/><circle cx="85" cy="45" r="3" fill="#E7B99A"/>
+    <rect x="28" y="40" width="64" height="56" rx="27" fill="#D4A77B"/>
+    <ellipse cx="60" cy="81" rx="20" ry="12.5" fill="#E8C7A2"/>
+    <ellipse cx="54.5" cy="77.5" rx="2" ry="1.3" fill="#5B3F2A"/><ellipse cx="65.5" cy="77.5" rx="2" ry="1.3" fill="#5B3F2A"/>
+    <path d="M56.5 84.5q3.5 2.6 7 0" stroke="#5B3F2A" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M40 64q4.5 3.6 9 0M71 64q4.5 3.6 9 0" stroke="#4A3324" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="37.5" cy="72" rx="4.6" ry="2.6" fill="#F0A088" opacity=".6"/><ellipse cx="82.5" cy="72" rx="4.6" ry="2.6" fill="#F0A088" opacity=".6"/>
+    <circle cx="60" cy="35" r="8.6" fill="#F29A4A"/><ellipse cx="56.6" cy="32.4" rx="2.4" ry="1.5" fill="#FFF" opacity=".45"/>
+    <path d="M60 26.6c1.6-4 5.6-5.4 9.6-4.2-1.8 3.8-5.6 5.2-9.6 4.2Z" fill="#A9C79A"/><path d="M60 26.8v-3" stroke="#6E5A40" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
 </svg>

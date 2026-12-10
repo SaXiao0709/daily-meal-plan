@@ -554,10 +554,13 @@
     background: #F6E6D2; border: 2px solid rgba(255, 244, 228, 0.95);
     box-shadow: 0 0 0 1px rgba(214, 160, 110, 0.28), 0 8px 18px -8px rgba(120, 80, 40, 0.38);
   }
-  .lulu img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 18px; transition: opacity .5s var(--ease-out); -webkit-user-drag: none; user-select: none; }
-  .lulu .lu-img-rain { position: absolute; inset: 0; }
-  .lulu[data-mode="sun"] .lu-img-rain { opacity: 0; }
-  .lulu:not([data-mode="sun"]) .lu-img-sun { opacity: 0; }
+  .lulu img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 18px; transition: opacity .28s var(--ease-out), transform .28s var(--ease-out); -webkit-user-drag: none; user-select: none; }
+  .lulu img.swap { opacity: 0; transform: scale(.94); }
+  /* v3.3 · 今日噜噜图库提示 */
+  .lulu-hint { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 8px 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-3); background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(214, 160, 110, 0.22); cursor: pointer; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lulu-hint::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #E9A75A; flex-shrink: 0; }
+  .lulu-bubble .lb-txt { display: flex; flex-direction: column; gap: 2px; }
+  .lulu-bubble .lb-cap { font-size: 11px; color: #B0753A; letter-spacing: 0.03em; }
   .lulu.wiggle { animation: wiggle .9s var(--ease-pro); }
   .lulu-bubble {
     position: absolute; left: 10px; bottom: calc(100% - 6px); z-index: 30;
@@ -717,8 +720,8 @@
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
-        <img class="brand-mark" src="./assets/lulu-sunny.jpg" alt="" width="30" height="30" draggable="false" />
-        <div class="brand-name">小食光<span class="brand-ver num">v3.2.3</span></div>
+        <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="" width="30" height="30" draggable="false" />
+        <div class="brand-name">小食光<span class="brand-ver num">v3.3</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
@@ -727,15 +730,15 @@
     <div class="hero-sub">先记录每天吃了啥让 AI 学习习惯 · 买完菜勾选食材实时生成本周菜谱</div>
 
     <div class="weather-card" id="weatherCard" aria-live="polite">
-      <div class="lulu-bubble" id="luluBubble" role="status"><svg aria-hidden="true"><use href="#lulu-orange"/></svg><span id="luluBubbleTxt"></span></div>
-        <button class="lulu" id="lulu" data-mode="cozy" type="button" aria-label="水豚噜噜，点我听句悄悄话" onclick="tapLulu()">
-          <img class="lu-img-sun" src="./assets/lulu-sunny.jpg" alt="" width="88" height="88" decoding="async" draggable="false" />
-          <img class="lu-img-rain" src="./assets/lulu-rainy.jpg" alt="" width="88" height="88" decoding="async" draggable="false" />
+      <div class="lulu-bubble" id="luluBubble" role="status"><svg aria-hidden="true"><use href="#lulu-orange"/></svg><span class="lb-txt"><span class="lb-cap" id="luluBubbleCap"></span><span id="luluBubbleTxt"></span></span></div>
+        <button class="lulu" id="lulu" data-mode="cozy" type="button" aria-label="水豚噜噜，点我换一张并听句悄悄话" onclick="tapLulu()">
+          <img id="luluImg" src="./assets/lulu/lulu_12.jpg" alt="今日水豚噜噜" width="88" height="88" decoding="async" draggable="false" />
         </button>
       <div class="wx-main">
         <div class="wx-top"><span class="wx-temp" id="wxTemp">--°</span><span class="wx-cond" id="wxCond">看看天空…</span><span class="wx-loc"><svg class="i"><use href="#i-pin"/></svg>杭州 · 余杭</span></div>
         <div class="wx-range num" id="wxRange">正在获取实时天气</div>
         <div class="wx-msg" id="wxMsg">噜噜正在窗边帮你看今天的天气～</div>
+        <div class="lulu-hint num" id="luluHint" onclick="tapLulu()">今日噜噜 · 点我换一张</div>
       </div>
     </div>
 
@@ -1720,15 +1723,75 @@ const LULU_QUOTES = [
   '你已经很努力啦，奖励自己一口好吃的',
   '冷的时候就靠过来，噜噜很暖和的'
 ];
+// ───────── v3.3 · 抖音原版水豚噜噜每日轮换图库 ─────────
+const LULU_OFFSET_KEY = 'xiaoshiguang_lulu_offset';
+let LULU_GALLERY = {
+  sunny: [{ file: './assets/lulu/lulu_01.jpg', caption: '歪头甜笑的噜噜' }],
+  cozy: [{ file: './assets/lulu/lulu_12.jpg', caption: '戴蓝围巾顶雪球的冬日噜噜' }]
+};
+let luluGroup = 'cozy';
+let luluCurrent = null;
+function localDateInt() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+function luluOffset() {
+  try { const o = JSON.parse(localStorage.getItem(LULU_OFFSET_KEY) || 'null'); if (o && o.date === localDateInt()) return o.offset | 0; } catch (e) {}
+  return 0;
+}
+function setLuluOffset(n) { try { localStorage.setItem(LULU_OFFSET_KEY, JSON.stringify({ date: localDateInt(), offset: n })); } catch (e) {} }
+function luluAll() { return [...(LULU_GALLERY.sunny || []), ...(LULU_GALLERY.cozy || [])]; }
+function luluPick() {
+  const g = luluGroup === 'sunny' ? 'sunny' : 'cozy';
+  const own = LULU_GALLERY[g] || [], other = LULU_GALLERY[g === 'sunny' ? 'cozy' : 'sunny'] || [];
+  const ring = [...own, ...other];
+  if (!ring.length) return null;
+  const base = own.length ? localDateInt() % own.length : 0;
+  return ring[(base + luluOffset()) % ring.length];
+}
+function renderLulu(animate) {
+  const item = luluPick();
+  if (!item) return;
+  const changed = !luluCurrent || luluCurrent.file !== item.file;
+  luluCurrent = item;
+  const img = document.getElementById('luluImg'), brand = document.getElementById('brandLulu');
+  const all = luluAll(), pos = all.findIndex(x => x.file === item.file) + 1;
+  document.getElementById('luluHint').textContent = `今日噜噜 · 点我换一张 (${pos}/${all.length})`;
+  img.alt = brand.alt = item.caption || '今日水豚噜噜';
+  if (!changed && img.getAttribute('src') === item.file) return;
+  const apply = () => { img.src = item.file; brand.src = item.file; };
+  if (!animate) { apply(); return; }
+  img.classList.add('swap');
+  setTimeout(() => {
+    apply();
+    const done = () => img.classList.remove('swap');
+    if (img.complete) requestAnimationFrame(done); else { img.onload = img.onerror = done; }
+  }, 200);
+}
+function setLuluGroup(g) { if (luluGroup !== g) { luluGroup = g; renderLulu(!!luluCurrent); } }
+async function loadLuluGallery() {
+  renderLulu(false);
+  try {
+    const r = await fetch('./lulu_gallery.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('http');
+    const j = await r.json();
+    const ok = a => Array.isArray(a) && a.filter(x => x && typeof x.file === 'string');
+    const sunny = ok(j.sunny) || [], cozy = ok(j.cozy) || [];
+    if (sunny.length + cozy.length) { LULU_GALLERY = { sunny, cozy }; renderLulu(true); }
+  } catch (e) { /* 断网：保留内置 fallback */ }
+}
 let lastQuote = -1;
 function tapLulu() {
   const el = document.getElementById('lulu');
   el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle');
   haptic();
+  const total = luluAll().length || 1;
+  setLuluOffset((luluOffset() + 1) % total);
+  renderLulu(true);
   let i = Math.floor(Math.random() * LULU_QUOTES.length);
   if (i === lastQuote) i = (i + 1) % LULU_QUOTES.length;
   lastQuote = i;
   const b = document.getElementById('luluBubble');
+  const cap = luluCurrent && luluCurrent.caption;
+  document.getElementById('luluBubbleCap').textContent = cap ? '今日噜噜 · ' + cap : '';
+  document.getElementById('luluBubbleCap').style.display = cap ? '' : 'none';
   document.getElementById('luluBubbleTxt').textContent = LULU_QUOTES[i];
   b.classList.add('show');
   clearTimeout(window._lb);
@@ -1744,6 +1807,7 @@ function renderWeather(w, opts) {
     const cozy = season === 'winter';
     card.className = 'weather-card ' + (cozy ? 'cozy' : 'sun');
     lulu.dataset.mode = cozy ? 'cozy' : 'sun';
+    setLuluGroup(opts && opts.offline ? 'cozy' : (cozy ? 'cozy' : 'sunny'));
     $('wxTemp').textContent = '--°';
     $('wxCond').textContent = { winter: '冬日', spring: '春日', summer: '夏日', autumn: '秋日' }[season];
     $('wxRange').textContent = opts && opts.offline ? '暂时没连上天气 · 季节小提示' : '正在获取实时天气';
@@ -1756,6 +1820,7 @@ function renderWeather(w, opts) {
   const mode = info.kind === 'rain' ? 'rain' : info.kind === 'snow' ? 'snow' : cozy ? 'cozy' : 'sun';
   card.className = 'weather-card ' + (cozy ? 'cozy' : 'sun');
   lulu.dataset.mode = mode;
+  setLuluGroup(cozy ? 'cozy' : 'sunny');
   $('wxTemp').textContent = t + '°';
   $('wxCond').textContent = info.label;
   const parts = [];
@@ -2065,6 +2130,7 @@ renderSyncStatus();
 renderGut();
 renderPantry();
 renderInbox();
+loadLuluGallery();
 loadWeather();
 refreshData(false);
 refreshInbox(false);

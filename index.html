@@ -279,6 +279,40 @@
   }
   .sticky-gen .btn-warm { font-size: 14px; }
 
+  /* ───────── v3.2.1 · 清单外自定义食材 ───────── */
+  .pantry-custom-box { margin-bottom: 16px; scroll-margin-bottom: 180px; }
+  .extra-add-row { display: flex; gap: 8px; align-items: stretch; }
+  .extra-add-row .text-input { flex: 1; min-width: 0; padding: 11px 13px; scroll-margin-bottom: 180px; }
+  .extra-add-btn {
+    flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 0 15px; min-height: 46px; border-radius: var(--radius-s);
+    background: linear-gradient(160deg, #6C8C6F 0%, var(--sage-deep) 100%);
+    color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 8px 16px -8px rgba(62, 90, 69, 0.72), inset 0 1px 0 rgba(255,255,255,0.18);
+    transition: transform .32s var(--ease-pro), box-shadow .2s, opacity .2s;
+  }
+  .extra-add-btn svg.i { width: 15px; height: 15px; stroke-width: 2.5; }
+  .extra-add-btn:active { transform: scale(.94); }
+  .custom-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .custom-chips:empty { display: none; margin-top: 0; }
+  .c-chip {
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+    padding: 6px 7px 6px 12px; border-radius: 999px;
+    background: var(--sage-deep); border: 1px solid var(--sage-deep); color: #fff;
+    font-size: 13px; font-weight: 600; line-height: 1.35;
+    box-shadow: 0 6px 14px -8px rgba(46, 69, 53, 0.78);
+  }
+  .c-chip.just { animation: pop .45s var(--ease-spring); }
+  .c-chip-name { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+  .c-chip-del {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    display: inline-grid; place-items: center;
+    background: rgba(255, 255, 255, 0.2); color: #fff;
+    transition: transform .25s var(--ease-spring), background .2s;
+  }
+  .c-chip-del svg.i { width: 12px; height: 12px; stroke-width: 2.6; }
+  .c-chip-del:active { transform: scale(.86); background: rgba(255, 255, 255, 0.34); }
+
   /* Menu */
   .menu-banner {
     display: flex; gap: 10px; align-items: flex-start;
@@ -604,6 +638,7 @@
       <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17h.01"/></symbol>
       <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.3-1.8c.3-.4.7-.7 1.2-.7h2.8c.5 0 .9.3 1.2.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.3" r="3.6"/><path d="M17 9.2h.01"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
@@ -621,7 +656,7 @@
     <div class="hero-top">
       <div class="brand">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3E5A45"/><g transform="translate(8 9) scale(.4)"><ellipse cx="60" cy="96" rx="42" ry="20" fill="#C49268"/><circle cx="35" cy="45" r="7" fill="#A97C52"/><circle cx="85" cy="45" r="7" fill="#A97C52"/><rect x="28" y="40" width="64" height="56" rx="27" fill="#D4A77B"/><ellipse cx="60" cy="81" rx="20" ry="12.5" fill="#E8C7A2"/><path d="M40 64q4.5 3.6 9 0M71 64q4.5 3.6 9 0" stroke="#4A3324" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="60" cy="34" r="10" fill="#F29A4A"/><path d="M60 25c1.8-4.4 6-5.8 10.5-4.6-2 4.2-6 5.6-10.5 4.6Z" fill="#A9C79A"/></g></svg>
-        <div class="brand-name">小食光<span class="brand-ver num">v3.2</span></div>
+        <div class="brand-name">小食光<span class="brand-ver num">v3.2.1</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
@@ -758,14 +793,25 @@
       </div>
       <div class="box">
         <div id="pantryContainer"></div>
-        <div style="margin-top:16px;">
-          <div class="field-label">清单外的新食材</div>
-          <input class="text-input" id="extraIngredients" placeholder="比如：羊排、山药、某款山姆零食" />
+      </div>
+      <div class="box pantry-custom-box" id="pantryCustomBox">
+        <div class="pantry-cat" style="margin-bottom:10px;">
+          <span class="h-ico clay"><svg class="i"><use href="#i-plus"/></svg></span>
+          <div style="min-width:0">
+            <div class="pc-t">清单外的新食材</div>
+            <div class="pc-s">顿号 / 逗号一次加多个，回车也能加</div>
+          </div>
+          <span class="pc-n num" id="customPantryCount"></span>
         </div>
+        <div class="extra-add-row">
+          <input class="text-input" id="extraIngredients" type="text" enterkeyhint="done" placeholder="输入食材，如 羊排、山药" onkeydown="onExtraKeydown(event)" />
+          <button class="extra-add-btn" id="extraAddBtn" type="button" aria-label="加入清单外食材" onclick="addExtraIngredients()"><svg class="i"><use href="#i-plus"/></svg><span>加入</span></button>
+        </div>
+        <div class="custom-chips" id="customPantryList" aria-live="polite"></div>
       </div>
       <div class="sticky-gen">
         <div class="btn-row">
-          <button class="btn-warm" onclick="requestCustomMenu()"><svg class="i"><use href="#i-sparkle"/></svg>按我买的食材，生成本周专属菜谱</button>
+          <button class="btn-warm" id="genMenuBtn" onclick="requestCustomMenu()"><svg class="i"><use href="#i-sparkle"/></svg>按我买的食材，生成本周专属菜谱</button>
           <button class="btn-ghost" style="border-radius:16px" onclick="clearPantry()">清空</button>
         </div>
       </div>
@@ -842,6 +888,7 @@ function localDateKey(d) {
 const TODAY_KEY = localDateKey(new Date());
 const STATE_KEY = 'xiaoshiguang_v3_' + TODAY_KEY;
 const PANTRY_KEY = 'xiaoshiguang_pantry';
+const CUSTOM_PANTRY_KEY = 'xiaoshiguang_pantry_custom';
 const WEBHOOK_KEY = 'meal_plan_webhook_url';
 const TODAY_IDX = new Date().getDay();
 const TAB_ORDER = ['diary', 'pantry', 'menu', 'tools'];
@@ -856,8 +903,14 @@ if (!Array.isArray(state.gutLogs)) {
   state.gutLogs = state.gut ? [{ id: 'g-legacy', time: '--:--', feeling: state.gut, note: '今日早些时候' }] : [];
 }
 let pickedPantry = new Set(loadJSON(PANTRY_KEY, []));
+let customPantry = Array.from(new Set(
+  (Array.isArray(loadJSON(CUSTOM_PANTRY_KEY, [])) ? loadJSON(CUSTOM_PANTRY_KEY, []) : [])
+    .map(x => String(x == null ? '' : x).trim())
+    .filter(Boolean)
+));
 let selectedFbTags = new Set();
 let justToggled = null;
+let justAddedCustom = null;
 
 // Magic link auto-bind: #sync=<webhook_url>
 (function checkMagicBind() {
@@ -879,6 +932,7 @@ function loadJSON(k, fallback) {
 }
 function saveState() { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {} }
 function savePantry() { try { localStorage.setItem(PANTRY_KEY, JSON.stringify(Array.from(pickedPantry))); } catch (e) {} }
+function saveCustomPantry() { try { localStorage.setItem(CUSTOM_PANTRY_KEY, JSON.stringify(customPantry)); } catch (e) {} }
 function getWebhook() { try { return localStorage.getItem(WEBHOOK_KEY) || ''; } catch (e) { return ''; } }
 
 // ── 展示层小工具 ──
@@ -934,6 +988,80 @@ function toggleCheck(id) {
   justToggled = null;
 }
 
+function parseExtraInput(raw) {
+  const seen = new Set();
+  const out = [];
+  String(raw == null ? '' : raw).split(/[,，、;；\n]+/).forEach(part => {
+    const s = part.trim().slice(0, 40);
+    if (s && !seen.has(s)) { seen.add(s); out.push(s); }
+  });
+  return out;
+}
+function presetPantryNames() {
+  const s = new Set();
+  if (APP_DATA && Array.isArray(APP_DATA.pantryOptions)) {
+    APP_DATA.pantryOptions.forEach(g => (g.items || []).forEach(it => { if (it && it.name) s.add(it.name); }));
+  }
+  return s;
+}
+function allPickedIngredients() {
+  return Array.from(new Set([...pickedPantry, ...customPantry]));
+}
+function onExtraKeydown(e) {
+  if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    addExtraIngredients();
+  }
+}
+function addExtraIngredients(opts) {
+  const silent = !!(opts && opts.silent);
+  const inp = document.getElementById('extraIngredients');
+  const items = parseExtraInput(inp ? inp.value : '');
+  if (!items.length) {
+    if (!silent) {
+      showToast('先输入清单外的食材名哦～');
+      if (inp) inp.focus();
+    }
+    return [];
+  }
+  const presets = presetPantryNames();
+  const addedCustom = [];
+  const addedPreset = [];
+  items.forEach(name => {
+    if (presets.has(name)) {
+      if (!pickedPantry.has(name)) { pickedPantry.add(name); addedPreset.push(name); }
+    } else if (!customPantry.includes(name) && !pickedPantry.has(name)) {
+      customPantry.push(name);
+      addedCustom.push(name);
+    }
+  });
+  if (inp) inp.value = '';
+  const totalAdded = addedCustom.length + addedPreset.length;
+  if (totalAdded) {
+    if (addedPreset.length) savePantry();
+    if (addedCustom.length) saveCustomPantry();
+    justAddedCustom = addedCustom.length ? new Set(addedCustom) : null;
+    justToggled = addedPreset.length === 1 ? addedPreset[0] : null;
+    renderPantry();
+    justAddedCustom = null;
+    justToggled = null;
+    if (!silent) {
+      haptic();
+      if (addedCustom.length && addedPreset.length) showToast('已加入 ' + totalAdded + ' 样食材');
+      else if (addedCustom.length) showToast(addedCustom.length === 1 ? '已加入「' + addedCustom[0] + '」' : '已加入 ' + addedCustom.length + ' 样清单外食材');
+      else showToast(addedPreset.length === 1 ? '已在上方清单勾选「' + addedPreset[0] + '」' : '已在上方清单勾选 ' + addedPreset.length + ' 样食材');
+    }
+  } else if (!silent) {
+    showToast(items.length === 1 ? '「' + items[0] + '」已经在已选里啦' : '这些食材已经在已选里啦');
+  }
+  return addedCustom.concat(addedPreset);
+}
+function removeCustomPantry(name) {
+  customPantry = customPantry.filter(x => x !== name);
+  saveCustomPantry();
+  haptic();
+  renderPantry();
+}
 function togglePantry(name) {
   if (pickedPantry.has(name)) pickedPantry.delete(name);
   else pickedPantry.add(name);
@@ -942,7 +1070,17 @@ function togglePantry(name) {
   renderPantry();
   justToggled = null;
 }
-function clearPantry() { pickedPantry.clear(); savePantry(); renderPantry(); showToast('已清空勾选'); }
+function clearPantry() {
+  pickedPantry.clear();
+  customPantry = [];
+  savePantry();
+  saveCustomPantry();
+  const inp = document.getElementById('extraIngredients');
+  if (inp) inp.value = '';
+  haptic();
+  renderPantry();
+  showToast('已清空所有已选食材');
+}
 
 function toggleFbTag(el) {
   const t = el.textContent.trim();
@@ -1024,16 +1162,19 @@ async function sendDiaryChat() {
 }
 
 async function requestCustomMenu() {
-  const extra = (document.getElementById('extraIngredients').value || '').trim();
-  const list = Array.from(pickedPantry);
-  if (!list.length && !extra) { showToast('先点选几样你买到的食材吧～'); return; }
+  const inp = document.getElementById('extraIngredients');
+  if (inp && inp.value.trim()) addExtraIngredients({ silent: true });
+  const list = allPickedIngredients();
+  const extra = customPantry.join('、');
+  if (!list.length) { showToast('先点选或添加几样你买到的食材吧～'); return; }
   const payload = {
     type: 'generate_menu',
     date: TODAY_KEY,
     boughtIngredients: list,
     extraIngredients: extra
   };
-  const res = await postWebhook(payload);
+  const res = await withBusy(document.getElementById('genMenuBtn'), () => postWebhook(payload));
+  if (!res) return;
   if (res.ok) {
     showToast('已发给 AI 定制本周菜谱！约 40 秒后去「本周菜谱」刷新查看');
     scheduleAutoRefresh();
@@ -1041,7 +1182,7 @@ async function requestCustomMenu() {
     showToast('请先绑定通道，我就能直接把定制菜谱推到你手机上！');
     goBind();
   } else {
-    copyText('【本周买的菜，请帮我生成菜谱】' + list.join('、') + (extra ? '；其他：' + extra : ''));
+    copyText('【本周买的菜，请帮我生成菜谱】' + list.join('、'));
     showToast('网络发送失败，已复制食材清单可发微信');
   }
 }
@@ -1068,7 +1209,7 @@ async function submitFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
   const tags = Array.from(selectedFbTags);
   if (!text && !tags.length) { showToast('先选标签或写两句吐槽吧～'); return; }
-  const res = await postWebhook({ type: 'feedback', date: TODAY_KEY, appVersion: '3.2', tags, message: text || tags.join('、') });
+  const res = await postWebhook({ type: 'feedback', date: TODAY_KEY, appVersion: '3.2.1', tags, message: text || tags.join('、') });
   if (res.ok) {
     document.getElementById('fbText').value = '';
     selectedFbTags.clear();
@@ -1439,11 +1580,23 @@ function splitTitle(title) {
   const m = t.match(/^(.*?)[（(](.*)[）)]\s*$/);
   return m ? [m[1].trim(), m[2].trim()] : [t, ''];
 }
+function renderCustomPantry() {
+  const cnt = document.getElementById('customPantryCount');
+  if (cnt) cnt.textContent = customPantry.length ? '已加 ' + customPantry.length + ' 样' : '';
+  const listEl = document.getElementById('customPantryList');
+  if (!listEl) return;
+  listEl.innerHTML = customPantry.map(name => `<span class="c-chip${justAddedCustom && justAddedCustom.has(name) ? ' just' : ''}"><span class="c-chip-name">${esc(name)}</span><button class="c-chip-del" type="button" data-name="${esc(name)}" aria-label="删除 ${esc(name)}" onclick="removeCustomPantry(this.dataset.name)">${ico('i-x')}</button></span>`).join('');
+}
 function renderPantry() {
+  const allPreset = (APP_DATA && APP_DATA.pantryOptions)
+    ? APP_DATA.pantryOptions.reduce((n, g) => n + g.items.length, 0)
+    : 0;
+  const totalPicked = allPickedIngredients().length;
+  document.getElementById('pickedCount').innerHTML = '已选 <span class="num">' + totalPicked + '</span> 样';
+  const denom = (allPreset || 20) + customPantry.length;
+  document.getElementById('pantryBar').style.width = (totalPicked ? Math.min(100, totalPicked / denom * 100) : 0) + '%';
+  renderCustomPantry();
   if (!APP_DATA || !APP_DATA.pantryOptions) return;
-  const all = APP_DATA.pantryOptions.reduce((n, g) => n + g.items.length, 0);
-  document.getElementById('pickedCount').innerHTML = '已选 <span class="num">' + pickedPantry.size + '</span> 样';
-  document.getElementById('pantryBar').style.width = (all ? Math.min(100, pickedPantry.size / all * 100) : 0) + '%';
   document.getElementById('pantryContainer').innerHTML = APP_DATA.pantryOptions.map(g => {
     const [t, s] = splitTitle(g.title);
     const n = g.items.filter(it => pickedPantry.has(it.name)).length;
@@ -1591,6 +1744,7 @@ document.addEventListener('visibilitychange', () => {
 renderHero();
 renderSyncStatus();
 renderGut();
+renderPantry();
 renderInbox();
 loadWeather();
 refreshData(false);

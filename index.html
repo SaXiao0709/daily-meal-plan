@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="小食光食谱" />
+<meta name="theme-color" content="#214B3C" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<title>小食光 · 无麸质低FODMAP每日食谱</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --border: #EAE2D6;
+    --primary: #214B3C;
+    --primary-light: #E6F1EC;
+    --accent: #D06B3E;
+    --accent-light: #FDF1EC;
+    --teal: #1E5E73;
+    --teal-light: #E4F0F4;
+    --amber: #B06714;
+    --amber-light: #FDF1DE;
+    --text: #222724;
+    --muted: #6C756F;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(145deg, #1E493A 0%, #2D624E 65%, #37705A 100%);
+    color: #fff;
+    padding: calc(18px + env(safe-area-inset-top)) 18px 20px;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+    box-shadow: 0 10px 28px rgba(30, 73, 58, 0.16);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .update-pill {
+    font-size: 11px;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: #E8F4EE;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .h-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .h-badge.warm { background: #E08250; border-color: #E08250; }
+
+  /* Progress Box */
+  .progress-box {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .prog-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .prog-item .lbl {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.84);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .prog-item .val {
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .prog-item .val span { font-size: 11.5px; font-weight: 400; opacity: 0.85; }
+  .bar-track {
+    height: 6px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 999px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #FFE0A3;
+    transition: width 0.25s ease;
+  }
+  .bar-fill.pro { background: #8CE2BE; }
+
+  /* Workout Toggle */
+  .workout-toggle {
+    margin-top: 12px;
+    background: rgba(0,0,0,0.16);
+    border-radius: 12px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .workout-toggle.active {
+    background: rgba(224, 130, 80, 0.34);
+    border: 1px solid rgba(255, 212, 180, 0.45);
+  }
+  .wt-left { font-size: 12.8px; font-weight: 600; }
+  .wt-sub { font-size: 11px; color: rgba(255,255,255,0.82); font-weight: 400; }
+  .switch {
+    width: 44px;
+    height: 24px;
+    background: rgba(255,255,255,0.28);
+    border-radius: 999px;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .switch::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .workout-toggle.active .switch { background: #E88754; }
+  .workout-toggle.active .switch::after { transform: translateX(20px); }
+
+  /* Content Container */
+  .container { padding: 14px 16px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Day Selector */
+  .day-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 12px;
+    scrollbar-width: none;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-btn {
+    flex: 1;
+    min-width: 46px;
+    padding: 8px 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .day-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(33, 75, 60, 0.2);
+  }
+  .day-btn .dot {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    margin: 3px auto 0;
+    background: transparent;
+  }
+  .day-btn.today .dot { background: var(--accent); }
+  .day-btn.active.today .dot { background: #FFE0A3; }
+
+  .day-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .day-meta h2 { font-size: 16px; font-weight: 700; color: var(--primary); }
+  .trick-chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Checkable Meal Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    margin-bottom: 11px;
+    box-shadow: 0 3px 10px rgba(40,50,44,0.03);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .card.checked {
+    background: #F4F9F6;
+    border-color: #BBD8C9;
+  }
+  .card.workout-card {
+    background: linear-gradient(155deg, #FFF7F1 0%, #FDEEE4 100%);
+    border-color: #ECC7B0;
+  }
+  .card.workout-card.checked {
+    background: #F4F9F6;
+    border-color: #BBD8C9;
+  }
+  .meal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .meal-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+  }
+  .meal-tag.bf { background: var(--amber-light); color: var(--amber); }
+  .meal-tag.ln { background: var(--primary-light); color: var(--primary); }
+  .meal-tag.dn { background: var(--teal-light); color: var(--teal); }
+  .meal-tag.wf { background: #D06B3E; color: #fff; }
+
+  .meal-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.8px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .check-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #C9C2B6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.18s;
+  }
+  .card.checked .check-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .meal-title {
+    font-size: 14.8px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .card.checked .meal-title { color: #3A5A4C; }
+  .meal-detail {
+    font-size: 12.4px;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  /* Snack Summary Banner */
+  .snack-summary {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ss-left .t { font-size: 13.5px; font-weight: 700; color: var(--primary); }
+  .ss-left .s { font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+  .ss-nums { text-align: right; font-variant-numeric: tabular-nums; }
+  .ss-nums .k { font-size: 18px; font-weight: 700; color: var(--accent); }
+  .ss-nums .p { font-size: 11.5px; color: var(--teal); font-weight: 600; }
+
+  .cat-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 14px 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cat-title.pro { color: var(--teal); }
+  .cat-title.carb { color: var(--amber); }
+  .cat-title.fat { color: var(--primary); }
+  .cat-title span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+  .snack-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .snack-item.picked {
+    border-color: #E08250;
+    background: #FFF9F5;
+  }
+  .si-info { flex: 1; }
+  .si-name { font-size: 13.8px; font-weight: 600; color: var(--text); }
+  .si-meta { font-size: 11.6px; color: var(--muted); margin-top: 2px; }
+  .si-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #FAF7F2;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .qty-btn.plus { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .qty-num { min-width: 18px; text-align: center; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Guide Tab */
+  .guide-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+  }
+  .guide-card.danger {
+    background: #FDF3EE;
+    border-color: #F0CFC1;
+  }
+  .guide-card h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--primary);
+  }
+  .guide-card.danger h3 { color: #9E3D22; }
+  .guide-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: #363E39;
+    line-height: 1.5;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .chip.bad { background: #FBE4DA; color: #9E3D22; }
+
+  .reset-link {
+    display: block;
+    text-align: center;
+    margin: 14px auto 4px;
+    font-size: 12px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Bottom Nav */
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 520px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    z-index: 99;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #7E8782;
+    cursor: pointer;
+    padding: 3px 0;
+  }
+  .tab-btn .ico { font-size: 19px; line-height: 1; }
+  .tab-btn.active { color: var(--primary); }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="app-title">小食光 · 每日食谱</div>
+      <div class="update-pill" id="lastUpdated">更新于 2026-12-10</div>
+    </div>
+    <div class="hero-badges">
+      <span class="h-badge warm">无麸质 × 低 FODMAP</span>
+      <span class="h-badge">夫妻一锅省事</span>
+      <span class="h-badge">七分饱防顶胃</span>
+    </div>
+
+    <div class="progress-box">
+      <div class="prog-row">
+        <div class="prog-item">
+          <div class="lbl"><span>今日已吃热量</span><span id="kcalPct">0%</span></div>
+          <div class="val"><b id="kcalNow">0</b> <span>/ <span id="kcalTarget">2050</span> kcal</span></div>
+          <div class="bar-track"><div class="bar-fill" id="kcalBar" style="width:0%"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="lbl"><span>今日已吃蛋白</span><span id="proPct">0%</span></div>
+          <div class="val"><b id="proNow">0</b> <span>/ <span id="proTarget">90</span> g</span></div>
+          <div class="bar-track"><div class="bar-fill pro" id="proBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="workout-toggle" id="workoutToggle" onclick="toggleWorkout()">
+        <div>
+          <div class="wt-left">🔥 今天有高强度运动？</div>
+          <div class="wt-sub" id="wtSub">关闭中 · 休息日目标 2050 kcal</div>
+        </div>
+        <div class="switch"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: MEALS -->
+    <section class="panel active" id="panel-meals">
+      <div class="day-strip" id="dayStrip"></div>
+      <div class="day-meta">
+        <h2 id="dayHeading">今天食谱</h2>
+        <span class="trick-chip" id="dayTrick"></span>
+      </div>
+      <div id="workoutFuelList"></div>
+      <div id="mealList"></div>
+      <button class="reset-link" onclick="resetToday()">清空今日打卡记录</button>
+    </section>
+
+    <!-- TAB 2: SAM'S SNACKS -->
+    <section class="panel" id="panel-snacks">
+      <div class="snack-summary">
+        <div class="ss-left">
+          <div class="t">山姆低 FODMAP 零食计算器</div>
+          <div class="s">建议 A蛋白 + B碳水 + C好油 各选 1 样，拆 2-3 次啃</div>
+        </div>
+        <div class="ss-nums">
+          <div class="k"><span id="snackKcal">0</span> / 500</div>
+          <div class="p">已补蛋白 +<span id="snackPro">0</span>g</div>
+        </div>
+      </div>
+      <div id="snackList"></div>
+    </section>
+
+    <!-- TAB 3: GUIDE -->
+    <section class="panel" id="panel-guide">
+      <div class="guide-card danger">
+        <h3>🚫 严禁踩雷黑名单（高 FODMAP + 麸质）</h3>
+        <div class="chip-row">
+          <span class="chip bad">腰果</span>
+          <span class="chip bad">开心果</span>
+          <span class="chip bad">混合每日坚果</span>
+          <span class="chip bad">扁桃仁 &gt;10颗</span>
+          <span class="chip bad">整豆豆浆</span>
+          <span class="chip bad">嫩豆腐/内酯豆腐</span>
+          <span class="chip bad">大蒜/蒜粉</span>
+          <span class="chip bad">洋葱/葱白</span>
+          <span class="chip bad">苹果/苹果干</span>
+          <span class="chip bad">NFC 椰子水</span>
+          <span class="chip bad">绿豆粉丝</span>
+          <span class="chip bad">熟透长斑香蕉</span>
+          <span class="chip bad">山姆烘焙区(瑞士卷/麻薯)</span>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3>🧂 厨房必换 4 样无麸质调味</h3>
+        <div class="chip-row">
+          <span class="chip">无麸质酱油 Tamari</span>
+          <span class="chip">无麸质蚝油</span>
+          <span class="chip">纯大米白醋</span>
+          <span class="chip">玉米淀粉 / 纯姜黄粉</span>
+        </div>
+        <ul class="guide-list" style="margin-top:10px;">
+          <li>• <b>去腥提香替代：</b>用<b>姜丝 + 葱叶绿色部分</b>或<b>蒜香油</b>（果聚糖不溶于油，只有蒜香不胀气）。</li>
+          <li>• <b>豆腐选择：</b>只买<b>压榨老豆腐/北豆腐</b>（安全量 170g），已滤除水溶性 GOS。</li>
+          <li>• <b>不喝牛奶怎么补钙：</b>老豆腐、纯芝麻酱（≤20g）、鲜烤虾干、杏仁奶。</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h3>💡 防顶胃 &amp; 高强度运动保肌要点</h3>
+        <ul class="guide-list">
+          <li>• <b>正餐只吃 7 分饱：</b>每顿熟米饭仅 130–150g（一小平碗），<b>干湿分离</b>，少在吃饭时喝大量汤水。</li>
+          <li>• <b>馋鱼虾零油烟法：</b>冷冻室常备速冻去壳虾仁 + 免浆黑鱼片，晚上开水烫 2 分钟即可，不用分开做两套菜。</li>
+          <li>• <b>运动日必须加餐：</b>高强度训练若不补 +250–300 kcal，会触发低能量可用性（RED-S）反向拆肌肉；体重回 52 kg 前每周高强度封顶 2–3 次。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" onclick="switchTab('meals', this)"><span class="ico">🍱</span><span>今日食谱</span></button>
+    <button class="tab-btn" onclick="switchTab('snacks', this)"><span class="ico">🛒</span><span>山姆零食</span></button>
+    <button class="tab-btn" onclick="switchTab('guide', this)"><span class="ico">🛡️</span><span>排雷速查</span></button>
+  </nav>
+
+<script>
+const TODAY_KEY = new Date().toISOString().slice(0, 10);
+const STORAGE_KEY = 'meal_plan_state_' + TODAY_KEY;
+
+let APP_DATA = null;
+let selectedDay = new Date().getDay(); // 0=Sun..6=Sat
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { workout: false, checked: {}, snacks: {} };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleWorkout() {
+  state.workout = !state.workout;
+  saveState();
+  renderAll();
+}
+
+function toggleCheck(id) {
+  state.checked[id] = !state.checked[id];
+  saveState();
+  renderAll();
+}
+
+function changeSnack(id, delta) {
+  const cur = state.snacks[id] || 0;
+  const next = Math.max(0, Math.min(5, cur + delta));
+  if (next === 0) delete state.snacks[id];
+  else state.snacks[id] = next;
+  saveState();
+  renderAll();
+}
+
+function resetToday() {
+  state = { workout: false, checked: {}, snacks: {} };
+  saveState();
+  renderAll();
+}
+
+function selectDay(dayIndex) {
+  selectedDay = dayIndex;
+  renderAll();
+}
+
+function renderAll() {
+  if (!APP_DATA) return;
+  document.getElementById('lastUpdated').textContent = '更新于 ' + APP_DATA.lastUpdated;
+
+  const todayIdx = new Date().getDay();
+  const order = [1, 2, 3, 4, 5, 6, 0];
+
+  // Day strip
+  const strip = document.getElementById('dayStrip');
+  strip.innerHTML = order.map(idx => {
+    const d = APP_DATA.days.find(x => x.dayIndex === idx);
+    const cls = ['day-btn'];
+    if (idx === selectedDay) cls.push('active');
+    if (idx === todayIdx) cls.push('today');
+    return `<button class="${cls.join(' ')}" onclick="selectDay(${idx})">${d.short}<span class="dot"></span></button>`;
+  }).join('');
+
+  // Current day meals
+  const dayObj = APP_DATA.days.find(x => x.dayIndex === selectedDay);
+  document.getElementById('dayHeading').textContent =
+    (selectedDay === todayIdx ? '今天 · ' : '') + dayObj.label + '正餐';
+  document.getElementById('dayTrick').textContent = dayObj.trick;
+
+  // Workout toggle UI
+  const wt = document.getElementById('workoutToggle');
+  wt.classList.toggle('active', state.workout);
+  document.getElementById('wtSub').textContent = state.workout
+    ? '已开启 · 运动日目标 ' + APP_DATA.targets.workoutKcal + ' kcal（+270 kcal 护肌补给）'
+    : '关闭中 · 休息日目标 ' + APP_DATA.targets.restKcal + ' kcal';
+
+  // Workout fuel cards
+  const wfEl = document.getElementById('workoutFuelList');
+  if (state.workout) {
+    wfEl.innerHTML = APP_DATA.workoutFuel.map(w => {
+      const ck = !!state.checked[w.id];
+      return `
+        <div class="card workout-card ${ck ? 'checked' : ''}" onclick="toggleCheck('${w.id}')">
+          <div class="meal-top">
+            <span class="meal-tag wf">🔥 ${w.timing}</span>
+            <div class="meal-right">
+              <span>${w.kcal} kcal · ${w.protein}g 蛋白</span>
+              <span class="check-circle">✓</span>
+            </div>
+          </div>
+          <div class="meal-title">${w.title}</div>
+          <div class="meal-detail">${w.note}</div>
+        </div>`;
+    }).join('');
+  } else {
+    wfEl.innerHTML = '';
+  }
+
+  // Meal cards
+  document.getElementById('mealList').innerHTML = dayObj.meals.map(m => {
+    const ck = !!state.checked[m.id];
+    return `
+      <div class="card ${ck ? 'checked' : ''}" onclick="toggleCheck('${m.id}')">
+        <div class="meal-top">
+          <span class="meal-tag ${m.type}">${m.tag}</span>
+          <div class="meal-right">
+            <span>${m.kcal} kcal · ${m.protein}g 蛋白</span>
+            <span class="check-circle">✓</span>
+          </div>
+        </div>
+        <div class="meal-title">${m.title}</div>
+        <div class="meal-detail">${m.detail}</div>
+      </div>`;
+  }).join('');
+
+  // Snack list
+  const cats = [
+    { key: 'pro', cls: 'pro', title: 'A. 0 FODMAP 补蛋白主力', sub: '建议每日 1 份 · 顺手补 16–22g 蛋白' },
+    { key: 'carb', cls: 'carb', title: 'B. 低 FODMAP 无麸质碳水', sub: '建议每日 1 份 · 小体积不顶胃' },
+    { key: 'fat', cls: 'fat', title: 'C. 低 FODMAP 优质脂肪', sub: '建议每日 1 份 · 热量密度神器' }
+  ];
+  let snackKcal = 0, snackPro = 0;
+  document.getElementById('snackList').innerHTML = cats.map(c => {
+    const items = APP_DATA.snacks.filter(s => s.cat === c.key);
+    return `<div class="cat-title ${c.cls}">${c.title}<span>${c.sub}</span></div>` +
+      items.map(s => {
+        const q = state.snacks[s.id] || 0;
+        snackKcal += s.kcal * q;
+        snackPro += s.protein * q;
+        return `
+          <div class="snack-item ${q > 0 ? 'picked' : ''}">
+            <div class="si-info">
+              <div class="si-name">${s.name} <span style="font-size:11.5px;color:#7B837E;font-weight:500;">(${s.serving})</span></div>
+              <div class="si-meta">${s.kcal} kcal · 蛋白 ${s.protein}g ｜ ${s.tip}</div>
+            </div>
+            <div class="si-ctrl">
+              ${q > 0 ? `<button class="qty-btn" onclick="changeSnack('${s.id}', -1)">−</button><span class="qty-num">${q}</span>` : ''}
+              <button class="qty-btn plus" onclick="changeSnack('${s.id}', 1)">+</button>
+            </div>
+          </div>`;
+      }).join('');
+  }).join('');
+
+  document.getElementById('snackKcal').textContent = snackKcal;
+  document.getElementById('snackPro').textContent = snackPro;
+
+  // Totals (checked meals of selected day + workout fuel + snacks)
+  let totalKcal = snackKcal;
+  let totalPro = snackPro;
+  dayObj.meals.forEach(m => {
+    if (state.checked[m.id]) { totalKcal += m.kcal; totalPro += m.protein; }
+  });
+  if (state.workout) {
+    APP_DATA.workoutFuel.forEach(w => {
+      if (state.checked[w.id]) { totalKcal += w.kcal; totalPro += w.protein; }
+    });
+  }
+
+  const targetKcal = state.workout ? APP_DATA.targets.workoutKcal : APP_DATA.targets.restKcal;
+  const targetPro = APP_DATA.targets.protein;
+  const kPct = Math.min(100, Math.round((totalKcal / targetKcal) * 100));
+  const pPct = Math.min(100, Math.round((totalPro / targetPro) * 100));
+
+  document.getElementById('kcalNow').textContent = totalKcal;
+  document.getElementById('kcalTarget').textContent = targetKcal;
+  document.getElementById('kcalPct').textContent = kPct + '%';
+  document.getElementById('kcalBar').style.width = kPct + '%';
+
+  document.getElementById('proNow').textContent = totalPro;
+  document.getElementById('proTarget').textContent = targetPro;
+  document.getElementById('proPct').textContent = pPct + '%';
+  document.getElementById('proBar').style.width = pPct + '%';
+}
+
+fetch('./data.json?t=' + Date.now())
+  .then(r => r.json())
+  .then(d => { APP_DATA = d; renderAll(); })
+  .catch(() => {
+    document.getElementById('mealList').innerHTML =
+      '<div class="card">数据加载失败，请下拉刷新页面重试。</div>';
+  });
+</script>
+</body>
+</html>

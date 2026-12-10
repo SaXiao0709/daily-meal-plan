@@ -1,0 +1,17 @@
+{
+  "name": "小食光 · 无麸质低FODMAP食谱",
+  "short_name": "小食光食谱",
+  "description": "无麸质 × Monash 低 FODMAP 夫妻一锅省事食谱与山姆零食计算器",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#214B3C",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

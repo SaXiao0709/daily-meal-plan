@@ -1,0 +1,296 @@
+{
+  "lastUpdated": "2026-12-10",
+  "targets": {
+    "restKcal": 2050,
+    "workoutKcal": 2320,
+    "protein": 90,
+    "snackKcal": 500
+  },
+  "workoutFuel": [
+    {
+      "id": "wf-pre",
+      "timing": "练前 45 分钟 · 快碳不顶胃",
+      "title": "青偏黄香蕉 1 根（未长黑斑）或 纯大米饼 2 片",
+      "kcal": 110,
+      "protein": 2,
+      "note": "防止空腹高强度训练拉高皮质醇拆解肌肉"
+    },
+    {
+      "id": "wf-post",
+      "timing": "练后 30 分钟内 · 立刻锁住肌肉",
+      "title": "果味分离乳清 1 勺（0乳糖）或 碳烤鳕鱼片 35g + 少量坚果",
+      "kcal": 170,
+      "protein": 22,
+      "note": "第一时间切断肌肉分解，让高强度训练真正长出肌肉"
+    }
+  ],
+  "days": [
+    {
+      "dayIndex": 1,
+      "short": "周一",
+      "label": "星期一",
+      "trick": "炖一锅吃两顿",
+      "meals": [
+        {
+          "id": "d1-bf",
+          "type": "bf",
+          "tag": "早·0开火",
+          "title": "水煮蛋 2 个 + 山姆有机板栗仁 80g + 杏仁奶 250ml",
+          "detail": "冰箱拿出来 3 分钟搞定；板栗仁单次 ≤80-100g 属低 FODMAP",
+          "kcal": 380,
+          "protein": 18
+        },
+        {
+          "id": "d1-ln",
+          "type": "ln",
+          "tag": "午·夫妻共食",
+          "title": "番茄土豆胡萝卜炖牛腩 + 烫生菜 + 熟米饭 150g",
+          "detail": "中午一次炖一大锅（只用姜丝/葱绿，禁大蒜洋葱），留一半给晚上；你吃一小平碗七分饱",
+          "kcal": 590,
+          "protein": 27
+        },
+        {
+          "id": "d1-dn",
+          "type": "dn",
+          "tag": "晚·3分钟",
+          "title": "微波炉热中午留的番茄土豆牛腩 + 熟米饭 140g",
+          "detail": "馋海鲜时顺手开水 2 分钟烫速冻去壳虾仁 60g 蘸无麸质酱油",
+          "kcal": 580,
+          "protein": 28
+        }
+      ]
+    },
+    {
+      "dayIndex": 2,
+      "short": "周二",
+      "label": "星期二",
+      "trick": "一锅焖4个鸡腿",
+      "meals": [
+        {
+          "id": "d2-bf",
+          "type": "bf",
+          "tag": "早·0开火",
+          "title": "盐焗鹌鹑蛋/水煮蛋 2 颗 + 纯大米饼 2 片 + 杏仁奶/果味乳清",
+          "detail": "0 油烟快手早餐，干湿分离不顶胃",
+          "kcal": 380,
+          "protein": 20
+        },
+        {
+          "id": "d2-ln",
+          "type": "ln",
+          "tag": "午·夫妻共食",
+          "title": "无麸质照烧去皮鸡腿 + 清炒菜心 + 熟米饭 150g",
+          "detail": "一次做 4 个鸡腿（无麸质酱油+姜丝+少许糖），两人吃 2 个、留 2 个给晚上",
+          "kcal": 590,
+          "protein": 28
+        },
+        {
+          "id": "d2-dn",
+          "type": "dn",
+          "tag": "晚·3分钟",
+          "title": "热中午留的照烧鸡腿 + 压榨老豆腐 120g 淋香油 + 熟米饭 140g",
+          "detail": "豆腐只买压榨老豆腐/北豆腐（已滤去高 FODMAP 的 GOS），同时补钙",
+          "kcal": 590,
+          "protein": 26
+        }
+      ]
+    },
+    {
+      "dayIndex": 3,
+      "short": "周三",
+      "label": "星期三",
+      "trick": "排骨一锅通吃",
+      "meals": [
+        {
+          "id": "d3-bf",
+          "type": "bf",
+          "tag": "早·0开火",
+          "title": "水煮蛋 2 个 + 青偏黄香蕉 1 根 + 杏仁奶 250ml",
+          "detail": "注意选未长黑斑的青偏黄香蕉（Monash 低 FODMAP）",
+          "kcal": 370,
+          "protein": 17
+        },
+        {
+          "id": "d3-ln",
+          "type": "ln",
+          "tag": "午·夫妻共食",
+          "title": "土豆胡萝卜炖排骨 + 蒜香油炒油麦菜 + 熟米饭 150g",
+          "detail": "一次炖大锅软烂入味；用蒜香油代替大蒜（果聚糖不溶于油，有蒜香不胀气）",
+          "kcal": 610,
+          "protein": 26
+        },
+        {
+          "id": "d3-dn",
+          "type": "dn",
+          "tag": "晚·3分钟",
+          "title": "热另一半土豆排骨 + 熟米饭 140g",
+          "detail": "馋鱼的话开水 2 分钟烫一把免浆黑鱼片 100g 淋香油，连炒锅都不用洗",
+          "kcal": 590,
+          "protein": 29
+        }
+      ]
+    },
+    {
+      "dayIndex": 4,
+      "short": "周四",
+      "label": "星期四",
+      "trick": "椰浆咖喱拌饭",
+      "meals": [
+        {
+          "id": "d4-bf",
+          "type": "bf",
+          "tag": "早·0开火",
+          "title": "水煮蛋 2 个 + 纯大米饼抹 1 勺纯花生酱 + 冻干草莓 1 小把",
+          "detail": "花生酱与草莓均为 Monash 极低 FODMAP，热量密度高不占胃",
+          "kcal": 390,
+          "protein": 18
+        },
+        {
+          "id": "d4-ln",
+          "type": "ln",
+          "tag": "午·夫妻共食",
+          "title": "姜黄椰浆土豆鸡块 + 清炒黄瓜片 + 熟米饭 150g",
+          "detail": "用纯姜黄粉/纯咖喱粉+纯椰浆炖双份，避开含小麦和蒜洋葱粉的日式咖喱块",
+          "kcal": 600,
+          "protein": 28
+        },
+        {
+          "id": "d4-dn",
+          "type": "dn",
+          "tag": "晚·3分钟",
+          "title": "微波炉热另一半椰浆土豆鸡块，直接浇熟米饭 140g 拌着吃",
+          "detail": "汤汁拌饭软糯好消化，完全不顶胃",
+          "kcal": 570,
+          "protein": 27
+        }
+      ]
+    },
+    {
+      "dayIndex": 5,
+      "short": "周五",
+      "label": "星期五",
+      "trick": "快手炒牛+老豆腐",
+      "meals": [
+        {
+          "id": "d5-bf",
+          "type": "bf",
+          "tag": "早·0开火",
+          "title": "水煮蛋 2 个 + 山姆有机板栗仁 80g + 杏仁奶 250ml",
+          "detail": "提前备好的鸡蛋+板栗，出门前 3 分钟解决",
+          "kcal": 380,
+          "protein": 18
+        },
+        {
+          "id": "d5-ln",
+          "type": "ln",
+          "tag": "午·夫妻共食",
+          "title": "彩椒滑炒嫩牛肉片 + 煎压榨老豆腐 + 熟米饭 150g",
+          "detail": "牛肉片用玉米淀粉+无麸质酱油上浆，10 分钟炒双份留一半给晚上",
+          "kcal": 600,
+          "protein": 30
+        },
+        {
+          "id": "d5-dn",
+          "type": "dn",
+          "tag": "晚·3分钟",
+          "title": "热中午留的嫩牛肉片 + 开水 2 分钟烫去壳虾仁 80g + 熟米饭 140g",
+          "detail": "双蛋白组合，虾仁零油烟快速补齐蛋白",
+          "kcal": 580,
+          "protein": 28
+        }
+      ]
+    },
+    {
+      "dayIndex": 6,
+      "short": "周六",
+      "label": "星期六",
+      "trick": "电饭煲一键焖鸡",
+      "meals": [
+        {
+          "id": "d6-bf",
+          "type": "bf",
+          "tag": "早·0开火",
+          "title": "盐焗鹌鹑蛋/水煮蛋 2 颗 + 原味纯米糕 1 块 + 1 勺纯芝麻酱",
+          "detail": "纯芝麻酱（≤20g）低 FODMAP 且极佳补钙",
+          "kcal": 390,
+          "protein": 17
+        },
+        {
+          "id": "d6-ln",
+          "type": "ln",
+          "tag": "午·夫妻共食",
+          "title": "电饭煲盐焗/白切鸡腿 + 清炒菜心 + 熟米饭 150g",
+          "detail": "0 油烟一次焖 4 个鸡腿，配姜丝葱绿花生油蘸料，留一半晚上吃",
+          "kcal": 600,
+          "protein": 28
+        },
+        {
+          "id": "d6-dn",
+          "type": "dn",
+          "tag": "晚·5分钟",
+          "title": "中午剩的鸡腿撕丝 + 紫菜蛋花汤 + 熟米饭 140g",
+          "detail": "想吃米粉时可直接 5 分钟煮纯大米粉配速冻虾仁",
+          "kcal": 590,
+          "protein": 28
+        }
+      ]
+    },
+    {
+      "dayIndex": 0,
+      "short": "周日",
+      "label": "星期日",
+      "trick": "滑肉汤变身米粉",
+      "meals": [
+        {
+          "id": "d0-bf",
+          "type": "bf",
+          "tag": "早·0开火",
+          "title": "水煮蛋 2 个 + 熟土豆（或红薯 ≤75g）+ 杏仁奶 250ml",
+          "detail": "土豆 0 FODMAP；红薯含甘露醇，单次控制在 75g 以内",
+          "kcal": 370,
+          "protein": 17
+        },
+        {
+          "id": "d0-ln",
+          "type": "ln",
+          "tag": "午·夫妻共食",
+          "title": "番茄滑肉老豆腐煲 + 熟米饭 150g",
+          "detail": "猪里脊肉片玉米淀粉上浆 + 压榨老豆腐 + 番茄，多炖半锅汤留给晚上",
+          "kcal": 600,
+          "protein": 28
+        },
+        {
+          "id": "d0-dn",
+          "type": "dn",
+          "tag": "晚·5分钟",
+          "title": "中午番茄汤烧开下纯大米粉 70g + 鸡蛋 1 个 + 虾仁几颗",
+          "detail": "一锅汤变身热乎海鲜滑肉米粉，5 分钟出锅超省事",
+          "kcal": 580,
+          "protein": 27
+        }
+      ]
+    }
+  ],
+  "snacks": [
+    { "id": "s-p1", "cat": "pro", "name": "碳烤鳕鱼片 / 软烤鱼干", "serving": "35g", "kcal": 120, "protein": 18, "tip": "0 FODMAP · 爱吃鱼虾首选" },
+    { "id": "s-p2", "cat": "pro", "name": "鲜烤虾干 / 磷虾干 / 鱿鱼丝", "serving": "30g", "kcal": 105, "protein": 17, "tip": "0 FODMAP + 天然高钙" },
+    { "id": "s-p3", "cat": "pro", "name": "原味海盐风干牛肉干", "serving": "30g", "kcal": 110, "protein": 16, "tip": "选纯盐/黑胡椒款，避开蒜粉小麦酱油" },
+    { "id": "s-p4", "cat": "pro", "name": "无淀粉原味鸡胸肉肠", "serving": "1根", "kcal": 90, "protein": 11, "tip": "核对配料无小麦淀粉与蒜洋葱粉" },
+    { "id": "s-p5", "cat": "pro", "name": "盐焗鹌鹑蛋 / 水煮蛋", "serving": "4-5颗", "kcal": 95, "protein": 9, "tip": "0 FODMAP · 独立小包方便带" },
+    { "id": "s-p6", "cat": "pro", "name": "果味分离乳清 Clear Whey", "serving": "1勺", "kcal": 100, "protein": 22, "tip": "0乳糖像果汁 · 练后锁肌神器" },
+
+    { "id": "s-c1", "cat": "carb", "name": "原味海盐纯土豆薯片", "serving": "30g", "kcal": 160, "protein": 2, "tip": "土豆+油+盐 · 0 FODMAP 解馋神器" },
+    { "id": "s-c2", "cat": "carb", "name": "MM 有机板栗仁", "serving": "80-100g", "kcal": 175, "protein": 3, "tip": "单次≤100g属低 FODMAP，软糯不顶胃" },
+    { "id": "s-c3", "cat": "carb", "name": "原味非油炸纯大米饼", "serving": "30g", "kcal": 125, "protein": 2, "tip": "大米 0 FODMAP · 查无小麦粉" },
+    { "id": "s-c4", "cat": "carb", "name": "原味海盐纯玉米脆片", "serving": "30g", "kcal": 145, "protein": 2, "tip": "选纯玉米粉海盐款，避开洋葱蒜粉" },
+    { "id": "s-c5", "cat": "carb", "name": "冻干草莓", "serving": "25-30g", "kcal": 105, "protein": 1, "tip": "Monash 极低 FODMAP · 入口即化" },
+    { "id": "s-c6", "cat": "carb", "name": "原味木薯虾片 / 青偏黄香蕉", "serving": "1份", "kcal": 115, "protein": 1, "tip": "查木薯淀粉无小麦 / 香蕉未长黑斑" },
+
+    { "id": "s-f1", "cat": "fat", "name": "原味/海盐夏威夷果", "serving": "25-30g", "kcal": 195, "protein": 2, "tip": "Monash 安全上限高达 40g，热量密度王" },
+    { "id": "s-f2", "cat": "fat", "name": "原味核桃仁", "serving": "25-30g", "kcal": 175, "protein": 4, "tip": "安全上限 30g · 富含 Omega-3" },
+    { "id": "s-f3", "cat": "fat", "name": "原味碧根果", "serving": "20g", "kcal": 140, "protein": 2, "tip": "安全上限 20g（约10半）" },
+    { "id": "s-f4", "cat": "fat", "name": "原味烤花生 / 100%纯花生酱", "serving": "28g", "kcal": 165, "protein": 7, "tip": "Monash 极低 FODMAP · 补油又补蛋白" },
+    { "id": "s-f5", "cat": "fat", "name": "100% 纯芝麻酱", "serving": "15-20g", "kcal": 115, "protein": 4, "tip": "蘸米饼/拌饭 · 不喝牛奶补钙佳品" },
+    { "id": "s-f6", "cat": "fat", "name": "海盐橄榄油烤海苔", "serving": "2小包", "kcal": 70, "protein": 3, "tip": "核对无小麦酱油与蒜粉" }
+  ]
+}

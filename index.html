@@ -4,254 +4,520 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="小食光助手" />
-<meta name="theme-color" content="#214B3C" />
+<meta name="theme-color" content="#F5EFE4" />
+<meta name="format-detection" content="telephone=no" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.svg" />
-<title>小食光 · AI 动态饮食助手</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<title>小食光 · AI 饮食助手</title>
 <style>
   :root {
-    --bg: #FAF7F2;
-    --card: #FFFFFF;
-    --border: #EAE2D6;
-    --primary: #214B3C;
-    --primary-light: #E6F1EC;
-    --accent: #D06B3E;
-    --accent-light: #FDF1EC;
-    --teal: #1E5E73;
-    --teal-light: #E4F0F4;
-    --amber: #B06714;
-    --amber-light: #FDF1DE;
-    --red: #B23B26;
-    --red-light: #FCECE8;
-    --text: #222724;
-    --muted: #6C756F;
-    --radius: 18px;
+    color-scheme: light;
+    /* 奶油燕麦底 */
+    --bg: #F5EFE4;
+    --bg-deep: #EDE4D4;
+    --paper: #FFFCF7;
+    --card: #FFFDF9;
+    --line: rgba(92, 74, 52, 0.10);
+    --line-strong: rgba(92, 74, 52, 0.18);
+    /* 鼠尾草绿 */
+    --sage: #5E7D62;
+    --sage-deep: #3E5A45;
+    --sage-ink: #2E4535;
+    --sage-soft: #E5EBDF;
+    --sage-mist: #F0F3EB;
+    /* 陶土暖橘 */
+    --clay: #C8714B;
+    --clay-deep: #A85A38;
+    --clay-soft: #F7E6DB;
+    --clay-mist: #FBF1EA;
+    /* 交通灯（低饱和） */
+    --g: #4E8A5E; --g-bg: #E3EFE2;
+    --a: #C08A2E; --a-bg: #F8EDD5;
+    --r: #B9533E; --r-bg: #F7E3DC;
+    /* 文字 */
+    --ink: #2B2621;
+    --ink-2: #5A5148;
+    --ink-3: #8F8578;
+    --radius: 22px;
+    --radius-s: 14px;
+    --shadow-1: 0 1px 2px rgba(74, 56, 36, 0.04), 0 6px 18px -8px rgba(74, 56, 36, 0.12);
+    --shadow-2: 0 2px 6px rgba(74, 56, 36, 0.05), 0 18px 40px -18px rgba(74, 56, 36, 0.28);
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    --num: "SF Pro Rounded", ui-rounded, -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
+    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --tabbar-h: 64px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.5;
-    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(200, 113, 75, 0.10) 0%, rgba(200, 113, 75, 0) 55%),
+      radial-gradient(90% 50% at 0% 8%, rgba(94, 125, 98, 0.12) 0%, rgba(94, 125, 98, 0) 60%),
+      var(--bg);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    padding-bottom: calc(var(--tabbar-h) + 34px + env(safe-area-inset-bottom));
     max-width: 520px;
     margin: 0 auto;
     min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
+  button, input, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  .num { font-family: var(--num); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Header */
-  .hero {
-    background: linear-gradient(145deg, #1E493A 0%, #2D624E 65%, #37705A 100%);
-    color: #fff;
-    padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-    box-shadow: 0 10px 26px rgba(30, 73, 58, 0.15);
+  /* ───────── Header ───────── */
+  .hero { padding: calc(14px + env(safe-area-inset-top)) 18px 4px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 4px 10px -4px rgba(62, 90, 69, 0.5); }
+  .brand-name { font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+  .brand-ver { font-size: 10px; color: var(--ink-3); font-weight: 600; margin-left: 4px; letter-spacing: 0.04em; }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    font-size: 11.5px; font-weight: 600; padding: 6px 11px 6px 9px; border-radius: 999px;
+    background: rgba(255, 253, 249, 0.7); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transition: transform .2s var(--ease-spring);
   }
-  .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .app-title { font-size: 19px; font-weight: 700; }
-  .sync-pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 600; cursor: pointer; }
-  .sync-pill.ok { background: rgba(140, 226, 190, 0.24); color: #D9FBEA; border: 1px solid rgba(140,226,190,0.4); }
-  .sync-pill.no { background: rgba(255, 220, 150, 0.22); color: #FFE8B5; border: 1px solid rgba(255,220,150,0.4); }
-  .hero-sub { font-size: 12.2px; color: rgba(255,255,255,0.86); margin-bottom: 12px; }
+  .sync-pill:active { transform: scale(.95); }
+  .sync-pill .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 3px rgba(192, 138, 46, 0.18); }
+  .sync-pill.ok { color: var(--sage-deep); }
+  .sync-pill.ok .dot-live { background: var(--g); box-shadow: 0 0 0 3px rgba(78, 138, 94, 0.18); animation: breathe 2.6s ease-in-out infinite; }
+  .sync-pill.no { color: var(--clay-deep); }
+
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 4px; }
+  .greet { font-family: var(--serif); font-size: 25px; line-height: 1.3; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .greet em { font-style: normal; color: var(--sage); }
+  .hero-sub { font-size: 12.5px; color: var(--ink-2); margin-bottom: 14px; }
+
+  .today-card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-2);
+    border: 1px solid rgba(255, 255, 255, 0.7); padding: 14px; position: relative; overflow: hidden;
+  }
+  .today-main { display: flex; align-items: center; gap: 14px; }
+  .ring { width: 74px; height: 74px; position: relative; flex-shrink: 0; }
+  .ring svg { width: 74px; height: 74px; transform: rotate(-90deg); }
+  .ring .trk { stroke: var(--sage-soft); }
+  .ring .bar { stroke: var(--sage); transition: stroke-dashoffset .8s var(--ease-out), stroke .3s; }
+  .today-card.workout .ring .bar { stroke: var(--clay); }
+  .ring-val { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-val b { font-family: var(--num); font-size: 19px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ring-val span { font-size: 9.5px; color: var(--ink-3); margin-top: 3px; letter-spacing: 0.06em; }
+  .stats { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; min-width: 0; }
+  .stat-k { font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.04em; }
+  .stat-v { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+  .stat-v small { font-size: 10.5px; font-weight: 600; color: var(--ink-3); margin-left: 2px; }
 
   .workout-toggle {
-    background: rgba(0,0,0,0.16);
-    border-radius: 12px;
-    padding: 8px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    user-select: none;
+    margin-top: 12px; border-radius: 16px; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--bg); border: 1px solid transparent; cursor: pointer; user-select: none; -webkit-user-select: none;
+    transition: background .3s, border-color .3s;
   }
-  .workout-toggle.active { background: rgba(224, 130, 80, 0.36); border: 1px solid rgba(255, 212, 180, 0.45); }
-  .wt-left { font-size: 12.5px; font-weight: 600; }
-  .wt-sub { font-size: 11px; color: rgba(255,255,255,0.84); }
-  .switch { width: 42px; height: 23px; background: rgba(255,255,255,0.28); border-radius: 999px; position: relative; transition: background 0.2s; flex-shrink: 0; }
-  .switch::after { content: ""; width: 19px; height: 19px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform 0.2s; }
-  .workout-toggle.active .switch { background: #E88754; }
-  .workout-toggle.active .switch::after { transform: translateX(19px); }
+  .workout-toggle.active { background: var(--clay-mist); border-color: rgba(200, 113, 75, 0.22); }
+  .wt-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .wt-ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--paper); color: var(--ink-3); flex-shrink: 0; transition: all .3s; }
+  .workout-toggle.active .wt-ico { background: var(--clay); color: #fff; }
+  .wt-left { font-size: 13px; font-weight: 650; font-weight: 600; }
+  .wt-sub { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .switch { width: 44px; height: 26px; background: #DCD2C2; border-radius: 999px; position: relative; transition: background .25s; flex-shrink: 0; }
+  .switch::after {
+    content: ""; width: 22px; height: 22px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); transition: transform .35s var(--ease-spring);
+  }
+  .workout-toggle.active .switch { background: var(--clay); }
+  .workout-toggle.active .switch::after { transform: translateX(18px); }
 
-  /* Main */
-  .container { padding: 14px 15px; }
+  /* ───────── Main ───────── */
+  .container { padding: 18px 16px 8px; }
   .panel { display: none; }
-  .panel.active { display: block; }
+  .panel.active { display: block; animation: panelIn .42s var(--ease-out) both; }
+  .section-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 4px 10px; }
+  .section-label h2 { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 0.03em; }
+  .section-label .meta { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 15px;
-    margin-bottom: 12px;
-    box-shadow: 0 3px 10px rgba(40,50,44,0.03);
+    background: var(--card); border-radius: var(--radius); padding: 16px;
+    margin-bottom: 14px; box-shadow: var(--shadow-1); border: 1px solid rgba(255, 255, 255, 0.6);
   }
-  .box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-  .box-head h3 { font-size: 14.8px; font-weight: 700; color: var(--primary); }
-  .box-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.48; }
+  .box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+  .box-head h3 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .h-ico { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--sage-soft); color: var(--sage-deep); flex-shrink: 0; }
+  .h-ico svg.i { width: 16px; height: 16px; }
+  .h-ico.clay { background: var(--clay-soft); color: var(--clay-deep); }
+  .box-sub { font-size: 12.5px; color: var(--ink-2); margin-bottom: 12px; line-height: 1.6; }
+  .date-chip { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; background: var(--bg); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
 
-  /* Gut bar */
-  .gut-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .field-label { font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.06em; margin: 2px 2px 8px; }
+
+  /* Gut check */
+  .gut-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
   .gut-btn {
-    border: 1px solid var(--border); background: #FAF7F2; border-radius: 11px;
-    padding: 7px 3px; font-size: 11.2px; font-weight: 600; color: var(--muted); text-align: center; cursor: pointer;
+    border: 1.5px solid transparent; background: var(--bg); border-radius: 16px;
+    padding: 10px 2px 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+    display: flex; flex-direction: column; align-items: center; gap: 5px; white-space: nowrap;
+    transition: transform .3s var(--ease-spring), background .2s, border-color .2s, color .2s;
   }
-  .gut-btn .em { display: block; font-size: 15px; margin-bottom: 2px; }
-  .gut-btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
-  .gut-btn.warn.active { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .gut-btn svg { width: 28px; height: 28px; }
+  .gut-btn:active { transform: scale(.92); }
+  .gut-btn.active { background: var(--sage-mist); border-color: var(--sage); color: var(--sage-deep); animation: pop .45s var(--ease-spring); }
+  .gut-btn.warn.active { background: var(--clay-mist); border-color: var(--clay); color: var(--clay-deep); }
 
   textarea, .text-input {
-    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #D9CFC0;
-    background: #FAF7F2; font-size: 13.8px; font-family: inherit; color: var(--text); outline: none;
+    width: 100%; padding: 12px 14px; border-radius: var(--radius-s); border: 1.5px solid transparent;
+    background: var(--bg); font-size: 15px; color: var(--ink); outline: none; line-height: 1.55;
+    -webkit-appearance: none; appearance: none; transition: border-color .2s, background .2s, box-shadow .2s;
   }
-  textarea:focus, .text-input:focus { border-color: var(--primary); background: #fff; }
-  textarea { min-height: 86px; resize: vertical; margin-bottom: 10px; }
+  textarea::placeholder, .text-input::placeholder { color: #ADA392; }
+  textarea:focus, .text-input:focus { border-color: rgba(94, 125, 98, 0.55); background: var(--paper); box-shadow: 0 0 0 4px rgba(94, 125, 98, 0.10); }
+  textarea { min-height: 96px; resize: vertical; margin-bottom: 10px; display: block; }
+  .input-wrap { position: relative; margin-bottom: 12px; }
+  .input-wrap .text-input { padding-left: 40px; padding-right: 44px; }
+  .input-wrap .lead { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; display: flex; }
+  .input-wrap .trail { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 12px; font-weight: 600; pointer-events: none; }
 
-  .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .quick-prompts { display: flex; gap: 7px; margin: 0 -16px 12px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .quick-prompts::-webkit-scrollbar { display: none; }
   .qp {
-    font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
-    background: #F4EFE6; color: #4A544E; border: 1px solid #E4DBCC; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap;
+    font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px;
+    background: var(--paper); color: var(--ink-2); border: 1px solid var(--line-strong);
+    transition: transform .25s var(--ease-spring), background .2s;
   }
+  .qp svg.i { width: 14px; height: 14px; color: var(--sage); }
+  .qp:active { transform: scale(.94); background: var(--sage-mist); }
 
   .btn-row { display: flex; gap: 8px; }
-  .btn-primary {
-    flex: 1; padding: 11px; border-radius: 12px; border: none;
-    background: linear-gradient(135deg, #214B3C 0%, #2E6852 100%);
-    color: #fff; font-size: 13.8px; font-weight: 700; cursor: pointer;
+  .btn-primary, .btn-warm, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border-radius: 16px; font-weight: 700; white-space: nowrap;
+    transition: transform .25s var(--ease-spring), box-shadow .2s, background .2s;
   }
-  .btn-warm {
-    flex: 1; padding: 11px; border-radius: 12px; border: none;
-    background: var(--accent); color: #fff; font-size: 13.8px; font-weight: 700; cursor: pointer;
-  }
-  .btn-ghost {
-    padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border);
-    background: #FAF7F2; color: var(--text); font-size: 12.6px; font-weight: 600; cursor: pointer;
-  }
+  .btn-primary, .btn-warm { flex: 1; padding: 13px 12px; font-size: 14.5px; color: #fff; min-width: 0; }
+  .btn-primary { background: linear-gradient(160deg, #6C8C6F 0%, var(--sage-deep) 100%); box-shadow: 0 10px 20px -10px rgba(62, 90, 69, 0.7), inset 0 1px 0 rgba(255,255,255,0.18); }
+  .btn-warm { background: linear-gradient(160deg, #D78A63 0%, var(--clay-deep) 100%); box-shadow: 0 10px 20px -10px rgba(168, 90, 56, 0.75), inset 0 1px 0 rgba(255,255,255,0.2); }
+  .btn-ghost { padding: 12px 14px; background: var(--bg); color: var(--ink-2); font-size: 13px; font-weight: 600; border: 1px solid var(--line); }
+  .btn-ghost.sm { padding: 6px 11px; font-size: 12px; border-radius: 999px; }
+  .btn-ghost.sm svg.i { width: 14px; height: 14px; }
+  .btn-primary svg.i, .btn-warm svg.i { width: 17px; height: 17px; }
+  .btn-primary:active, .btn-warm:active, .btn-ghost:active { transform: scale(.96); }
+  .spin svg.i { animation: spin .8s linear infinite; }
 
-  /* Agent Inbox Messages */
-  .msg-card {
-    background: #F4F9F6;
-    border: 1px solid #CBE0D4;
-    border-radius: 14px;
-    padding: 12px 13px;
-    margin-bottom: 9px;
-  }
-  .msg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-  .msg-title { font-size: 13.5px; font-weight: 700; color: var(--primary); }
-  .msg-time { font-size: 11px; color: var(--muted); }
-  .msg-body { font-size: 13px; color: #2B3530; line-height: 1.55; white-space: pre-line; }
-  .msg-tip { font-size: 11.5px; color: #527364; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #CBE0D4; }
+  /* Inbox */
+  .msg-card { position: relative; padding: 2px 0 14px 18px; margin-bottom: 4px; }
+  .msg-card::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 0; width: 1.5px; background: linear-gradient(var(--sage-soft), rgba(229,235,223,0)); }
+  .msg-card::after { content: ""; position: absolute; left: 0; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2.5px solid var(--sage); }
+  .msg-card:last-child { padding-bottom: 2px; }
+  .msg-card:last-child::before { display: none; }
+  .msg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .msg-title { font-size: 14px; font-weight: 700; color: var(--sage-ink); line-height: 1.4; }
+  .msg-time { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .msg-body { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; white-space: pre-line; background: var(--sage-mist); border-radius: 4px 16px 16px 16px; padding: 11px 13px; word-break: break-word; }
+  .msg-tip { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; color: var(--sage-deep); margin-top: 8px; line-height: 1.55; }
+  .msg-tip svg.i { width: 15px; height: 15px; margin-top: 1px; color: var(--a); }
+  .empty { text-align: center; padding: 18px 10px 8px; color: var(--ink-3); font-size: 12.5px; }
+  .empty svg { width: 54px; height: 54px; margin-bottom: 6px; }
 
-  /* Pantry Selector (Tab 2) */
-  .pantry-cat { font-size: 13.5px; font-weight: 700; color: var(--primary); margin: 12px 0 8px; }
+  /* Pantry */
+  .pantry-progress { height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; margin-top: 4px; }
+  .pantry-progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #8EA98C, var(--sage)); transition: width .5s var(--ease-out); }
+  .picked-badge { display: inline-flex; align-items: baseline; gap: 2px; font-size: 12px; font-weight: 700; color: var(--clay-deep); background: var(--clay-mist); padding: 4px 10px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--ink-3); margin-bottom: 4px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .ldot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .ldot.green { background: var(--g); } .ldot.amber { background: var(--a); } .ldot.red { background: var(--r); }
+
+  .pantry-group { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
+  .pantry-group:first-child { border-top: none; margin-top: 4px; padding-top: 4px; }
+  .pantry-cat { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .pantry-cat .h-ico { width: 30px; height: 30px; }
+  .pc-t { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .pc-s { font-size: 11px; color: var(--ink-3); line-height: 1.35; }
+  .pc-n { margin-left: auto; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pantry-grid { display: flex; flex-wrap: wrap; gap: 7px; }
   .p-chip {
-    padding: 7px 11px; border-radius: 12px; border: 1px solid var(--border);
-    background: #fff; font-size: 12.8px; font-weight: 600; color: #363E39;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    transition: all 0.15s;
+    padding: 8px 12px 8px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--paper); font-size: 13px; font-weight: 600; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%; text-align: left;
+    transition: transform .3s var(--ease-spring), background .2s, border-color .2s, color .2s, box-shadow .2s;
   }
-  .p-chip .dot { font-size: 10px; }
-  .p-chip.selected {
-    background: var(--primary); border-color: var(--primary); color: #fff;
-    box-shadow: 0 3px 10px rgba(33, 75, 60, 0.2);
-  }
-  .sticky-gen {
-    position: sticky; bottom: 72px; z-index: 20;
-    background: rgba(250, 247, 242, 0.94); backdrop-filter: blur(8px);
-    padding: 10px 0 4px; margin-top: 10px;
-  }
+  .p-chip:active { transform: scale(.93); }
+  .p-chip .tick { width: 0; overflow: hidden; display: inline-flex; transition: width .25s var(--ease-out); }
+  .p-chip .tick svg.i { width: 14px; height: 14px; stroke-width: 2.4; }
+  .p-chip.selected { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; box-shadow: 0 6px 14px -8px rgba(46, 69, 53, 0.8); }
+  .p-chip.selected .tick { width: 14px; }
+  .p-chip.selected .ldot { display: none; }
+  .p-chip.just { animation: pop .45s var(--ease-spring); }
 
-  /* Menu Tab (Tab 3) */
+  .sticky-gen {
+    position: sticky; bottom: calc(var(--tabbar-h) + 22px + env(safe-area-inset-bottom)); z-index: 20;
+    margin-top: 4px; padding: 8px; border-radius: 22px;
+    background: rgba(255, 252, 247, 0.72); border: 1px solid rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+    box-shadow: var(--shadow-2);
+  }
+  .sticky-gen .btn-warm { font-size: 14px; }
+
+  /* Menu */
   .menu-banner {
-    background: #FDF1EC; border: 1px solid #F1D0C2; border-radius: 13px;
-    padding: 10px 12px; font-size: 12px; color: #8A3F2B; margin-bottom: 11px; line-height: 1.45;
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--clay-mist); border-radius: 18px; padding: 12px 14px;
+    font-size: 12.5px; color: #84492E; margin-bottom: 14px; line-height: 1.6;
   }
-  .day-strip { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
-  .day-strip::-webkit-scrollbar { display: none; }
+  .menu-banner svg.i { width: 17px; height: 17px; color: var(--clay); margin-top: 1px; }
+  .menu-banner:empty { display: none; }
+  .day-strip {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px;
+    background: var(--card); padding: 5px; border-radius: 20px; box-shadow: var(--shadow-1);
+  }
   .day-btn {
-    flex: 1; min-width: 44px; padding: 7px 3px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--card); color: var(--muted);
-    font-size: 12.2px; font-weight: 600; text-align: center; cursor: pointer;
+    padding: 8px 0 7px; border-radius: 15px; color: var(--ink-2);
+    font-size: 12px; font-weight: 600; text-align: center; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    transition: background .25s, color .25s, transform .3s var(--ease-spring);
   }
-  .day-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .day-btn b { font-family: var(--serif); font-size: 15px; font-weight: 700; line-height: 1.2; }
+  .day-btn span { font-size: 10px; color: var(--ink-3); }
+  .day-btn:active { transform: scale(.92); }
+  .day-btn.today::after { content: ""; position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--clay); }
+  .day-btn.active { background: var(--sage-deep); color: #fff; box-shadow: 0 6px 14px -8px rgba(46, 69, 53, 0.9); }
+  .day-btn.active span { color: rgba(255, 255, 255, 0.7); }
+  .day-btn.active.today::after { background: #F3C3A9; }
+
+  .day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 0 4px 12px; }
+  .day-title { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.25; }
+  .day-trick { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--sage-deep); background: var(--sage-soft); padding: 3px 9px; border-radius: 999px; margin-top: 5px; }
+  .day-trick svg.i { width: 13px; height: 13px; }
+  .day-sum { text-align: right; flex-shrink: 0; }
+  .day-sum b { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; line-height: 1.1; }
+  .day-sum small { display: block; font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 13px 14px; margin-bottom: 10px; cursor: pointer;
+    background: var(--card); border-radius: var(--radius); padding: 14px 14px 14px 16px; margin-bottom: 10px;
+    cursor: pointer; box-shadow: var(--shadow-1); border: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex; gap: 12px; position: relative; overflow: hidden;
+    transition: transform .35s var(--ease-spring), background .3s, box-shadow .3s;
+    user-select: none; -webkit-user-select: none;
   }
-  .card.checked { background: #F4F9F6; border-color: #BBD8C9; }
-  .card.workout-card { background: linear-gradient(155deg, #FFF7F1 0%, #FDEEE4 100%); border-color: #ECC7B0; }
-  .meal-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
-  .meal-tag { font-size: 11.2px; font-weight: 700; padding: 2.5px 8px; border-radius: 7px; }
-  .meal-tag.bf { background: var(--amber-light); color: var(--amber); }
-  .meal-tag.ln { background: var(--primary-light); color: var(--primary); }
-  .meal-tag.dn { background: var(--teal-light); color: var(--teal); }
-  .meal-tag.wf { background: #D06B3E; color: #fff; }
-  .tl { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
-  .tl.green { background: #E4F4EA; color: #1E6B42; }
-  .tl.amber { background: #FEF3DC; color: #A6620C; }
-  .tl.red { background: #FCE9E5; color: #B23B26; }
+  .card:active { transform: scale(.98); }
+  .card::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--line-strong); transition: background .3s; }
+  .card.t-bf::before { background: var(--a); } .card.t-ln::before { background: var(--sage); } .card.t-dn::before { background: #6F7FA0; }
+  .card.workout-card { background: linear-gradient(150deg, #FFF8F2 0%, #FBEADF 100%); }
+  .card.workout-card::before { background: var(--clay); }
+  .card.checked { background: var(--sage-mist); box-shadow: none; }
+  .card.workout-card.checked { background: #F6ECE4; }
+  .card-body { flex: 1; min-width: 0; }
+  .meal-top { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+  .meal-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+  .meal-tag svg.i { width: 15px; height: 15px; }
+  .meal-tag.bf svg { color: var(--a); } .meal-tag.ln svg { color: var(--sage); } .meal-tag.dn svg { color: #6F7FA0; }
+  .meal-tag.wf { color: var(--clay-deep); } .meal-tag.wf svg { color: var(--clay); }
+  .tl { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; padding: 2.5px 8px 2.5px 7px; border-radius: 999px; white-space: nowrap; }
+  .tl.green { background: var(--g-bg); color: #3B6E49; }
+  .tl.amber { background: var(--a-bg); color: #94661A; }
+  .tl.red { background: var(--r-bg); color: #9B3F2C; }
+  .tl .ldot { width: 6px; height: 6px; }
+  .meal-title { font-size: 14.5px; font-weight: 650; font-weight: 600; line-height: 1.5; margin-bottom: 4px; transition: color .3s; }
+  .meal-detail { font-size: 12.3px; color: var(--ink-3); line-height: 1.6; }
+  .meal-nums { display: flex; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--ink-2); font-family: var(--num); font-variant-numeric: tabular-nums; }
+  .meal-nums b { font-weight: 700; color: var(--ink); }
+  .card.checked .meal-title { color: var(--sage-ink); }
   .check-circle {
-    width: 21px; height: 21px; border-radius: 50%; border: 2px solid #C9C2B6;
-    display: inline-flex; align-items: center; justify-content: center; color: transparent; font-size: 12px; font-weight: 700;
+    width: 28px; height: 28px; border-radius: 50%; border: 1.8px solid #D3C9B8; flex-shrink: 0; margin-top: 1px;
+    display: grid; place-items: center; color: transparent; background: var(--paper);
+    transition: background .25s, border-color .25s, color .2s;
   }
-  .card.checked .check-circle { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .meal-title { font-size: 14.2px; font-weight: 600; margin-bottom: 3px; }
-  .meal-detail { font-size: 12.1px; color: var(--muted); }
+  .check-circle svg.i { width: 15px; height: 15px; stroke-width: 2.6; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .35s .05s var(--ease-out); }
+  .card.checked .check-circle { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .card.workout-card.checked .check-circle { background: var(--clay); border-color: var(--clay); }
+  .card.checked .check-circle svg.i { stroke-dashoffset: 0; }
+  .card.just .check-circle { animation: pop .5s var(--ease-spring); }
+  .card.just.checked::after {
+    content: ""; position: absolute; right: 28px; top: 28px; width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(94, 125, 98, 0.25); animation: ripple .7s var(--ease-out) forwards; pointer-events: none;
+  }
+  .menu-actions { display: flex; gap: 8px; margin-top: 6px; }
 
   /* Search */
+  .search-wrap { position: relative; margin-bottom: 10px; }
   .search-box {
-    width: 100%; padding: 11px 14px; border-radius: 13px; border: 1.5px solid #D9CFC0;
-    background: #fff; font-size: 13.8px; margin-bottom: 10px; outline: none;
+    width: 100%; padding: 14px 16px 14px 44px; border-radius: 18px; border: 1.5px solid transparent;
+    background: var(--card); font-size: 15px; outline: none; box-shadow: var(--shadow-1);
+    -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s;
   }
-  .ing-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; margin-bottom: 8px; }
-  .ing-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-  .ing-name { font-size: 13.5px; font-weight: 700; }
-  .ing-reason { font-size: 12px; color: var(--muted); }
+  .search-box::-webkit-search-decoration { -webkit-appearance: none; }
+  .search-box::placeholder { color: #ADA392; }
+  .search-box:focus { border-color: rgba(94, 125, 98, 0.5); box-shadow: 0 0 0 4px rgba(94, 125, 98, 0.10), var(--shadow-1); }
+  .search-wrap > svg.i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--ink-3); width: 19px; height: 19px; pointer-events: none; }
+  .ing-meta { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 8px; font-size: 11.5px; color: var(--ink-3); gap: 8px; }
+  .ing-list { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-1); padding: 4px 14px; overscroll-behavior: contain; }
+  .ing-card { display: flex; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .ing-card:last-child { border-bottom: none; }
+  .ing-card > .ldot { width: 9px; height: 9px; margin-top: 7px; }
+  .ing-card > .ldot.red { box-shadow: 0 0 0 3px rgba(185, 83, 62, 0.15); }
+  .ing-main { flex: 1; min-width: 0; }
+  .ing-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; gap: 8px; }
+  .ing-name { font-size: 14px; font-weight: 700; }
+  .ing-reason { font-size: 12px; color: var(--ink-3); line-height: 1.55; }
+  .ing-list .empty { padding: 22px 10px; }
 
-  .fb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
-  .fb-tag { font-size: 11.8px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #FAF7F2; color: var(--muted); cursor: pointer; }
-  .fb-tag.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .fb-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .fb-tag {
+    font-size: 12.3px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--paper); color: var(--ink-2); cursor: pointer; user-select: none; -webkit-user-select: none;
+    transition: transform .3s var(--ease-spring), background .2s, color .2s, border-color .2s;
+  }
+  .fb-tag:active { transform: scale(.93); }
+  .fb-tag.active { background: var(--clay); border-color: var(--clay); color: #fff; animation: pop .45s var(--ease-spring); }
 
+  .bind-state { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; padding: 9px 12px; border-radius: 12px; margin-bottom: 10px; }
+  .bind-state.ok { background: var(--g-bg); color: #3B6E49; }
+  .bind-state.no { background: var(--a-bg); color: #8C5F17; }
+  .bind-state svg.i { width: 16px; height: 16px; }
+  .privacy-note { display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 11px; color: var(--ink-3); margin: 6px 0 4px; }
+  .privacy-note svg.i { width: 13px; height: 13px; }
+
+  /* Toast */
   .toast {
-    position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%);
-    background: rgba(25, 45, 36, 0.94); color: #fff; padding: 10px 18px;
-    border-radius: 999px; font-size: 12.8px; font-weight: 600; z-index: 200;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s; max-width: 90%; text-align: center;
+    position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top));
+    transform: translate(-50%, -16px) scale(.96);
+    display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 32px);
+    background: rgba(43, 38, 33, 0.86); color: #FFFCF7; padding: 11px 16px 11px 12px;
+    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+    border-radius: 18px; font-size: 13px; font-weight: 600; line-height: 1.45; z-index: 200;
+    box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.4);
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .45s var(--ease-spring);
   }
-  .toast.show { opacity: 1; }
+  .toast .t-ico { width: 22px; height: 22px; border-radius: 50%; background: var(--sage); display: grid; place-items: center; flex-shrink: 0; }
+  .toast .t-ico svg.i { width: 13px; height: 13px; stroke-width: 2.6; color: #fff; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
-  /* Bottom Nav */
+  /* Floating glass tabbar */
   .tabbar {
-    position: fixed; left: 0; right: 0; bottom: 0; max-width: 520px; margin: 0 auto;
-    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-    padding: 7px 6px calc(7px + env(safe-area-inset-bottom)); z-index: 99;
+    position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+    max-width: 496px; margin: 0 auto; height: var(--tabbar-h);
+    background: rgba(255, 252, 247, 0.68);
+    -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 26px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 18px 40px -14px rgba(60, 44, 26, 0.35), 0 2px 8px rgba(60, 44, 26, 0.06);
+    display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; z-index: 99;
+  }
+  .tab-indicator {
+    position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 4);
+    border-radius: 20px; background: var(--sage-deep); box-shadow: 0 8px 18px -8px rgba(46, 69, 53, 0.85);
+    transition: transform .5s var(--ease-spring); z-index: 0;
   }
   .tab-btn {
-    background: none; border: none; display: flex; flex-direction: column; align-items: center;
-    gap: 2px; font-size: 10.8px; font-weight: 600; color: #7E8782; cursor: pointer; padding: 3px 0;
+    position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em;
+    transition: color .3s; border-radius: 20px;
   }
-  .tab-btn .ico { font-size: 18px; line-height: 1; }
-  .tab-btn.active { color: var(--primary); }
+  .tab-btn svg.i { width: 22px; height: 22px; transition: transform .45s var(--ease-spring); }
+  .tab-btn:active svg.i { transform: scale(.85); }
+  .tab-btn.active { color: #fff; }
+  .tab-btn.active svg.i { transform: translateY(-1px); }
+
+  @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(.9); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes ripple { from { transform: scale(1); opacity: 1; } to { transform: scale(40); opacity: 0; } }
+  @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 3px rgba(78, 138, 94, 0.18); } 50% { box-shadow: 0 0 0 5px rgba(78, 138, 94, 0.06); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+  @media (max-width: 350px) {
+    .greet { font-size: 22px; }
+    .gut-btn { font-size: 10.5px; }
+    .stats { gap: 8px 6px; }
+    .stat-v { font-size: 15px; }
+  }
 </style>
 </head>
 <body>
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.1 0-2.2-.2-3.1-.6L4 20l1.3-3.7C4.5 15 4 13.3 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M9.5 12.8c.2-1.9 1.5-3.2 3.6-3.4.1 2.1-1.3 3.5-3.6 3.4Zm0 0L8.5 14"/></symbol>
+      <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.6 8.2a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 10Z"/><path d="M8 10l3-5.5M16 10l-3-5.5M9 14v2.5M12 14v2.5M15 14v2.5"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9 19.5h6M8.5 8c0-1.2 1-1.4 1-2.6M12 8c0-1.2 1-1.4 1-2.6M15.5 8c0-1.2 1-1.4 1-2.6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.5-5.4 3.6-8.3.4 1.5 1.3 2.6 2.4 3.1C11.6 6.8 13 4.4 15 3c-.3 2.7 1 4.4 2.2 6.1 1 1.4 1.8 3 1.8 5.1C19 18 16.1 21 12 21Z"/><path d="M12 21c-1.6 0-2.7-1.1-2.7-2.6 0-1.6 1.4-2.4 2.2-4 .9 1.1 3.2 2.2 3.2 4 0 1.5-1.1 2.6-2.7 2.6Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6 17-3.7-7.3-7.3-3.7 17-6Z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5ZM18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14.5-14-.3 9.5-5.8 14.5-13 14.5"/><path d="M5 19c2.5-4 5.5-6.8 9-8.5"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.5 9.5a5 5 0 0 1 7 0L13 12"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="13" r="3.5"/><path d="M3 18h18M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9M3.5 13.5h2M18.5 13.5h2"/></symbol>
+      <symbol id="i-noon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
+      <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4.5 10h15v6.5a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V10ZM2.5 10h2M19.5 10h2M9 10V8.5a3 3 0 0 1 6 0V10"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1.5 1.5 0 0 0 1.5 1.5H7l9 4.5V4L7 8.5H5.5A1.5 1.5 0 0 0 4 10ZM7.5 15.5 9 20.5M19 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17h.01"/></symbol>
+      <!-- pantry -->
+      <symbol id="c-meat" viewBox="0 0 24 24"><path d="M14.5 4.5c3.5 0 5.5 2.4 5.5 5.3 0 4.5-4.6 8.2-9.4 8.2-1.4 0-2.3-.4-2.9-1l-3.2 3.2"/><path d="M7.7 17c-1.5-1.6-1.6-4.6.2-7.4 1.6-2.6 4-5.1 6.6-5.1"/><circle cx="13.5" cy="10.5" r="1.8"/></symbol>
+      <symbol id="c-seafood" viewBox="0 0 24 24"><path d="M3 12c2.5-4 6-5.5 9.5-5.5 3.8 0 6.5 2.5 8.5 5.5-2 3-4.7 5.5-8.5 5.5C9 17.5 5.5 16 3 12Zm0 0-1-3.5M3 12l-1 3.5"/><circle cx="16.5" cy="11" r=".8"/><path d="M10 9c.8 1.8.8 4.2 0 6"/></symbol>
+      <symbol id="c-veg" viewBox="0 0 24 24"><path d="M12 21c-4.4 0-7.5-3.4-7.5-8.5 0-1.7.5-3.2 1.2-4.5 1.6 1.5 3.6 2.3 6.3 2.3s4.7-.8 6.3-2.3c.7 1.3 1.2 2.8 1.2 4.5 0 5.1-3.1 8.5-7.5 8.5Z"/><path d="M12 10.3V21M12 3v4.3M9 4.5c1 .8 2 1.6 3 2.8 1-1.2 2-2 3-2.8"/></symbol>
+      <symbol id="c-carb" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7.5 12c0-2.8 2-5 4.5-5s4.5 2.2 4.5 5M9.5 9.5h.01M12 8.5h.01M14.5 9.5h.01"/></symbol>
+      <symbol id="c-snack" viewBox="0 0 24 24"><path d="M6 6.5 7.5 4h9L18 6.5M6 6.5h12M6 6.5 5 20h14L18 6.5"/><path d="M9.5 11.5c.8 1.5 4.2 1.5 5 0"/></symbol>
+    </defs>
+  </svg>
+
   <header class="hero">
     <div class="hero-top">
-      <div class="app-title">小食光 · AI 饮食助手 <span style="font-size:12px;opacity:.75;">v3.0</span></div>
-      <span class="sync-pill no" id="syncPill" onclick="goBind()">未绑定互动</span>
-    </div>
-    <div class="hero-sub">先记录每天吃了啥让 AI 学习习惯 · 买完菜勾选食材实时生成本周菜谱</div>
-    <div class="workout-toggle" id="workoutToggle" onclick="toggleWorkout()">
-      <div>
-        <div class="wt-left">🔥 今天有高强度运动？</div>
-        <div class="wt-sub" id="wtSub">关闭中 · 今日目标 2050 kcal / 90g 蛋白</div>
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3E5A45"/><path d="M14 33h36a18 18 0 0 1-36 0Z" fill="#FFFCF7"/><path d="M19 33a13 13 0 0 0 26 0" fill="#C8714B" opacity=".9"/><path d="M27 26c-2-5 1-9 5-11 2 4 2 8-1 11h-4Z" fill="#A9C2A2"/><circle cx="41" cy="22" r="3.4" fill="#E9A07D"/></svg>
+        <div class="brand-name">小食光<span class="brand-ver num">v3.1</span></div>
       </div>
-      <div class="switch"></div>
+      <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
+    </div>
+    <div class="eyebrow num" id="heroEyebrow"></div>
+    <div class="greet" id="heroGreet">你好，<em>慢慢吃</em>就好</div>
+    <div class="hero-sub">先记录每天吃了啥让 AI 学习习惯 · 买完菜勾选食材实时生成本周菜谱</div>
+
+    <div class="today-card" id="todayCard">
+      <div class="today-main">
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="34" fill="none" stroke-width="8"/><circle class="bar" id="ringBar" cx="40" cy="40" r="34" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg>
+          <div class="ring-val"><b id="ringPct">0</b><span>今日打卡</span></div>
+        </div>
+        <div class="stats">
+          <div><div class="stat-k">今日目标</div><div class="stat-v"><span id="stTarget">2050</span><small>kcal</small></div></div>
+          <div><div class="stat-k">蛋白目标</div><div class="stat-v"><span id="stProtein">90</span><small>g</small></div></div>
+          <div><div class="stat-k">已打卡热量</div><div class="stat-v"><span id="stEaten">0</span><small>kcal</small></div></div>
+          <div><div class="stat-k">已打卡蛋白</div><div class="stat-v"><span id="stProEaten">0</span><small>g</small></div></div>
+        </div>
+      </div>
+      <div class="workout-toggle" id="workoutToggle" onclick="toggleWorkout()" role="switch" aria-checked="false">
+        <div class="wt-l">
+          <div class="wt-ico"><svg class="i"><use href="#i-flame"/></svg></div>
+          <div>
+            <div class="wt-left">今天有高强度运动？</div>
+            <div class="wt-sub" id="wtSub">关闭中 · 今日目标 2050 kcal / 90g 蛋白</div>
+          </div>
+        </div>
+        <div class="switch"></div>
+      </div>
     </div>
   </header>
 
@@ -260,33 +526,42 @@
     <section class="panel active" id="panel-diary">
       <div class="box">
         <div class="box-head">
-          <h3>📝 告诉 AI 今天吃了啥 / 随时提问</h3>
-          <span style="font-size:11.5px;color:var(--muted);" id="todayDateLbl"></span>
+          <h3><span class="h-ico"><svg class="i"><use href="#i-pen"/></svg></span>告诉 AI 今天吃了啥</h3>
+          <span class="date-chip num" id="todayDateLbl"></span>
         </div>
+        <div class="field-label">今日肠胃体感</div>
         <div class="gut-opts" id="gutOpts">
-          <button class="gut-btn" data-val="很舒服" onclick="setGut('很舒服')"><span class="em">😊</span>很舒服</button>
-          <button class="gut-btn" data-val="轻微胀气" onclick="setGut('轻微胀气')"><span class="em">😐</span>轻微胀气</button>
-          <button class="gut-btn warn" data-val="胃顶着难受" onclick="setGut('胃顶着难受')"><span class="em">😣</span>胃顶难受</button>
-          <button class="gut-btn warn" data-val="肠胃不适" onclick="setGut('肠胃不适')"><span class="em">🌀</span>肠胃不适</button>
+          <button class="gut-btn" data-val="很舒服" onclick="setGut('很舒服')">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#E3EFE2" stroke="none"/><path d="M11 14c.6-1 1.8-1 2.4 0M18.6 14c.6-1 1.8-1 2.4 0M11.5 18.5c2.4 2.8 6.6 2.8 9 0"/></svg>很舒服</button>
+          <button class="gut-btn" data-val="轻微胀气" onclick="setGut('轻微胀气')">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F8EDD5" stroke="none"/><circle cx="12.2" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="19.8" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M12 19.5h8"/></svg>轻微胀气</button>
+          <button class="gut-btn warn" data-val="胃顶着难受" onclick="setGut('胃顶着难受')">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F7E3DC" stroke="none"/><path d="M10.5 12.5l2.8 1.5-2.8 1.5M21.5 12.5l-2.8 1.5 2.8 1.5M12 20.5c2.2-2 5.8-2 8 0"/></svg>胃顶难受</button>
+          <button class="gut-btn warn" data-val="肠胃不适" onclick="setGut('肠胃不适')">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F7E3DC" stroke="none"/><path d="M16 16.2c0-.8.8-1.2 1.4-.8.9.6.6 2-.4 2.4-1.5.6-3-.6-2.8-2.2.3-2 2.6-2.8 4.3-1.8 2 1.2 2 4 .4 5.4-2 1.8-5.4 1.2-6.6-1.2-1.3-2.6.2-5.8 3-6.6"/></svg>肠胃不适</button>
         </div>
         <div class="quick-prompts">
-          <span class="qp" onclick="fillDiary('今天吃了：早饭 ，午饭 ，晚饭 ，零食 ')">📋 填今日三餐模板</span>
-          <span class="qp" onclick="fillDiary('我在山姆看到一个零食，配料表是：，我能吃吗？')">🛒 问山姆零食能不能吃</span>
-          <span class="qp" onclick="fillDiary('今天练完普拉提有点饿，晚上快速吃点啥补蛋白不顶胃？')">🔥 问练后怎么补</span>
+          <button class="qp" onclick="fillDiary('今天吃了：早饭 ，午饭 ，晚饭 ，零食 ')"><svg class="i"><use href="#i-bowl"/></svg>填今日三餐模板</button>
+          <button class="qp" onclick="fillDiary('我在山姆看到一个零食，配料表是：，我能吃吗？')"><svg class="i"><use href="#i-cart"/></svg>问山姆零食能不能吃</button>
+          <button class="qp" onclick="fillDiary('今天练完普拉提有点饿，晚上快速吃点啥补蛋白不顶胃？')"><svg class="i"><use href="#i-flame"/></svg>问练后怎么补</button>
         </div>
         <textarea id="diaryInput" placeholder="直接打字告诉我你今天吃了什么（大概份量就行），或者问我任何饮食/肠胃问题，我会慢慢学习你的习惯～"></textarea>
-        <input class="text-input" id="weightInput" type="number" step="0.05" placeholder="可选：记录今天晨起体重（kg，不填也行）" style="margin-bottom:10px;" />
+        <div class="input-wrap">
+          <span class="lead"><svg class="i"><use href="#i-scale"/></svg></span>
+          <input class="text-input num" id="weightInput" type="number" inputmode="decimal" step="0.05" placeholder="可选：晨起体重（不填也行）" />
+          <span class="trail">kg</span>
+        </div>
         <div class="btn-row">
-          <button class="btn-primary" onclick="sendDiaryChat()">🚀 发给 AI 学习 &amp; 回复</button>
-          <button class="btn-ghost" onclick="copyDiary()">复制发微信</button>
+          <button class="btn-primary" id="sendBtn" onclick="sendDiaryChat()"><svg class="i"><use href="#i-send"/></svg>发给 AI 学习 &amp; 回复</button>
+          <button class="btn-ghost" onclick="copyDiary()"><svg class="i" style="width:16px;height:16px"><use href="#i-copy"/></svg>复制发微信</button>
         </div>
       </div>
 
       <!-- AI Replies Inbox -->
       <div class="box">
         <div class="box-head">
-          <h3>🤖 健康助手的回复</h3>
-          <button class="btn-ghost" style="padding:5px 10px;font-size:11.8px;" onclick="refreshInbox(true)">🔄 刷新回复</button>
+          <h3><span class="h-ico"><svg class="i"><use href="#i-sparkle"/></svg></span>健康助手的回复</h3>
+          <button class="btn-ghost sm" id="inboxRefreshBtn" onclick="refreshInbox(true)"><svg class="i"><use href="#i-refresh"/></svg>刷新回复</button>
         </div>
         <div id="inboxList"></div>
       </div>
@@ -294,90 +569,114 @@
 
     <!-- TAB 2: PANTRY PICKER -> GENERATE WEEKLY MENU -->
     <section class="panel" id="panel-pantry">
-      <div class="box" style="margin-bottom:10px;">
+      <div class="section-label"><h2>今天买了什么？</h2><span class="meta">无麸质 × Monash 低 FODMAP</span></div>
+      <div class="box" style="margin-bottom:12px;">
         <div class="box-head">
-          <h3>🥬 逛菜场/山姆买了啥？点一点</h3>
-          <span style="font-size:12px;font-weight:700;color:var(--accent);" id="pickedCount">已选 0 样</span>
+          <h3><span class="h-ico"><svg class="i"><use href="#i-basket"/></svg></span>逛菜场 / 山姆，点一点</h3>
+          <span class="picked-badge" id="pickedCount">已选 0 样</span>
         </div>
-        <div class="box-sub">下面全是为你筛好的「无麸质 × Monash 低 FODMAP」安全原材料（🟢 放心买 / 🟡 控量吃）。买完菜勾选你冰箱里有的，点底部按钮，我立刻按你买的菜生成本周「中午一锅省事」菜谱！</div>
+        <div class="box-sub">下面全是为你筛好的「无麸质 × Monash 低 FODMAP」安全原材料。买完菜勾选冰箱里有的，点底部按钮，立刻按你买的菜生成本周「中午一锅省事」菜谱。</div>
+        <div class="legend"><span><i class="ldot green"></i>放心买</span><span><i class="ldot amber"></i>控量吃</span></div>
+        <div class="pantry-progress"><i id="pantryBar"></i></div>
+      </div>
+      <div class="box">
         <div id="pantryContainer"></div>
-        <div style="margin-top:12px;">
-          <input class="text-input" id="extraIngredients" placeholder="还买了清单外的新食材或山姆零食？写在这里（比如：羊排、山药）" />
+        <div style="margin-top:16px;">
+          <div class="field-label">清单外的新食材</div>
+          <input class="text-input" id="extraIngredients" placeholder="比如：羊排、山药、某款山姆零食" />
         </div>
       </div>
       <div class="sticky-gen">
         <div class="btn-row">
-          <button class="btn-warm" onclick="requestCustomMenu()">✨ 按我买的食材，生成本周专属菜谱</button>
-          <button class="btn-ghost" onclick="clearPantry()">清空</button>
+          <button class="btn-warm" onclick="requestCustomMenu()"><svg class="i"><use href="#i-sparkle"/></svg>按我买的食材，生成本周专属菜谱</button>
+          <button class="btn-ghost" style="border-radius:16px" onclick="clearPantry()">清空</button>
         </div>
       </div>
     </section>
 
     <!-- TAB 3: DYNAMIC WEEKLY MENU -->
     <section class="panel" id="panel-menu">
-      <div class="menu-banner" id="menuSourceNote"></div>
+      <div class="menu-banner"><svg class="i"><use href="#i-info"/></svg><span id="menuSourceNote"></span></div>
       <div class="day-strip" id="dayStrip"></div>
+      <div class="day-head" id="dayHead"></div>
       <div id="workoutFuelList"></div>
       <div id="mealList"></div>
-      <div class="btn-row" style="margin-top:8px;">
-        <button class="btn-primary" onclick="syncMenuCheckin()">📤 同步今天菜谱打卡</button>
-        <button class="btn-ghost" onclick="refreshData(true)">🔄 拉取最新菜谱</button>
+      <div class="menu-actions">
+        <button class="btn-primary" onclick="syncMenuCheckin()"><svg class="i"><use href="#i-send"/></svg>同步今天菜谱打卡</button>
+        <button class="btn-ghost" id="menuRefreshBtn" onclick="refreshData(true)"><svg class="i" style="width:16px;height:16px"><use href="#i-refresh"/></svg>拉取最新</button>
       </div>
     </section>
 
     <!-- TAB 4: SEARCH & FEEDBACK & BIND -->
     <section class="panel" id="panel-tools">
-      <input class="search-box" id="ingSearch" type="search" placeholder="🔍 扫雷速查：搜 腰果、豆腐、板栗、酱油、蒜、香蕉..." oninput="renderIngredients()" />
-      <div id="ingList" style="max-height:280px;overflow-y:auto;margin-bottom:12px;"></div>
+      <div class="section-label"><h2>扫雷速查</h2><span class="meta">Monash 红黄绿灯</span></div>
+      <div class="search-wrap">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input class="search-box" id="ingSearch" type="search" enterkeyhint="search" placeholder="搜 腰果、豆腐、板栗、酱油、蒜、香蕉…" oninput="renderIngredients()" />
+      </div>
+      <div class="ing-meta"><span id="ingCount"></span><span class="legend" style="margin:0"><span><i class="ldot green"></i>放心</span><span><i class="ldot amber"></i>控量</span><span><i class="ldot red"></i>踩雷</span></span></div>
+      <div class="ing-list" id="ingList"></div>
 
       <div class="box">
-        <div class="box-head"><h3>💬 吐槽软件 / 提改版意见</h3></div>
+        <div class="box-head"><h3><span class="h-ico clay"><svg class="i"><use href="#i-megaphone"/></svg></span>吐槽软件 / 提改版意见</h3></div>
         <div class="fb-tags" id="fbTags">
           <span class="fb-tag" onclick="toggleFbTag(this)">不好用/想改界面</span>
           <span class="fb-tag" onclick="toggleFbTag(this)">菜谱太麻烦</span>
           <span class="fb-tag" onclick="toggleFbTag(this)">吃了胀气顶胃</span>
           <span class="fb-tag" onclick="toggleFbTag(this)">想加新功能</span>
         </div>
-        <textarea id="fbText" style="min-height:68px;" placeholder="哪里不顺手直接吐槽，AI 收到就帮你改版！"></textarea>
+        <textarea id="fbText" style="min-height:76px;" placeholder="哪里不顺手直接吐槽，AI 收到就帮你改版！"></textarea>
         <div class="btn-row">
-          <button class="btn-warm" onclick="submitFeedback()">📣 发送吐槽</button>
-          <button class="btn-ghost" onclick="copyFeedback()">复制发微信</button>
+          <button class="btn-warm" onclick="submitFeedback()"><svg class="i"><use href="#i-send"/></svg>发送吐槽</button>
+          <button class="btn-ghost" onclick="copyFeedback()"><svg class="i" style="width:16px;height:16px"><use href="#i-copy"/></svg>复制发微信</button>
         </div>
       </div>
 
       <div class="box">
-        <div class="box-head"><h3>⚙️ 双向互动通道设置（仅存本机）</h3></div>
+        <div class="box-head"><h3><span class="h-ico"><svg class="i"><use href="#i-link"/></svg></span>双向互动通道设置</h3></div>
+        <div class="bind-state no" id="bindState"></div>
         <div class="box-sub">粘贴 Orca 自动化卡片上 Copy URL 得到的 Webhook 地址，保存后即可实现「发消息 → AI 自动回复 &amp; 自动更新菜谱」。</div>
-        <input class="text-input" id="webhookInput" type="url" placeholder="粘贴 Orca Webhook URL..." style="margin-bottom:8px;" />
+        <input class="text-input" id="webhookInput" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="粘贴 Orca Webhook URL…" style="margin-bottom:10px;font-size:14px;" />
         <div class="btn-row">
           <button class="btn-primary" onclick="saveWebhook()">保存通道</button>
           <button class="btn-ghost" onclick="clearWebhook()">解绑</button>
         </div>
+        <div class="privacy-note" style="margin-top:12px"><svg class="i"><use href="#i-lock"/></svg>地址仅保存在本机浏览器，不会上传</div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="t-ico"><svg class="i"><use href="#i-check"/></svg></span><span id="toastTxt"></span></div>
 
   <nav class="tabbar">
-    <button class="tab-btn active" onclick="switchTab('diary', this)"><span class="ico">💬</span><span>饮食互动</span></button>
-    <button class="tab-btn" onclick="switchTab('pantry', this)"><span class="ico">🥬</span><span>买菜生谱</span></button>
-    <button class="tab-btn" onclick="switchTab('menu', this)"><span class="ico">🍱</span><span>本周菜谱</span></button>
-    <button class="tab-btn" onclick="switchTab('tools', this)"><span class="ico">🔍</span><span>扫雷吐槽</span></button>
+    <i class="tab-indicator" id="tabIndicator"></i>
+    <button class="tab-btn active" onclick="switchTab('diary', this)"><svg class="i"><use href="#i-chat"/></svg><span>饮食互动</span></button>
+    <button class="tab-btn" onclick="switchTab('pantry', this)"><svg class="i"><use href="#i-basket"/></svg><span>买菜生谱</span></button>
+    <button class="tab-btn" onclick="switchTab('menu', this)"><svg class="i"><use href="#i-bowl"/></svg><span>本周菜谱</span></button>
+    <button class="tab-btn" onclick="switchTab('tools', this)"><svg class="i"><use href="#i-search"/></svg><span>扫雷吐槽</span></button>
   </nav>
 
 <script>
-const TODAY_KEY = new Date().toISOString().slice(0, 10);
+// 使用本地日期（而非 UTC），避免国内早上 8 点前日期错位
+function localDateKey(d) {
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+const TODAY_KEY = localDateKey(new Date());
 const STATE_KEY = 'xiaoshiguang_v3_' + TODAY_KEY;
 const PANTRY_KEY = 'xiaoshiguang_pantry';
 const WEBHOOK_KEY = 'meal_plan_webhook_url';
+const TODAY_IDX = new Date().getDay();
+const TAB_ORDER = ['diary', 'pantry', 'menu', 'tools'];
 
 let APP_DATA = null;
 let INBOX_DATA = null;
-let selectedDay = new Date().getDay();
+let selectedDay = TODAY_IDX;
 let state = loadJSON(STATE_KEY, { workout: false, gut: '', checked: {} });
+if (!state.checked) state.checked = {};
 let pickedPantry = new Set(loadJSON(PANTRY_KEY, []));
 let selectedFbTags = new Set();
+let justToggled = null;
 
 // Magic link auto-bind: #sync=<webhook_url>
 (function checkMagicBind() {
@@ -388,7 +687,7 @@ let selectedFbTags = new Set();
       if (url.startsWith('http')) {
         localStorage.setItem(WEBHOOK_KEY, url);
         history.replaceState(null, '', window.location.pathname + window.location.search);
-        setTimeout(() => showToast('✅ 已自动绑定 AI 双向互动通道！'), 350);
+        setTimeout(() => showToast('已自动绑定 AI 双向互动通道！'), 350);
       }
     }
   } catch (e) {}
@@ -401,37 +700,67 @@ function saveState() { try { localStorage.setItem(STATE_KEY, JSON.stringify(stat
 function savePantry() { try { localStorage.setItem(PANTRY_KEY, JSON.stringify(Array.from(pickedPantry))); } catch (e) {} }
 function getWebhook() { try { return localStorage.getItem(WEBHOOK_KEY) || ''; } catch (e) { return ''; } }
 
+// ── 展示层小工具 ──
+let EMOJI_RE = null;
+try { EMOJI_RE = new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\u{FE0F}\\u{200D}\\u{20E3}]', 'gu'); } catch (e) { EMOJI_RE = null; }
+function clean(s) { s = s == null ? '' : String(s); return EMOJI_RE ? s.replace(EMOJI_RE, '').replace(/^\s+/, '').replace(/ {2,}/g, ' ') : s; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function ico(id, extra) { return `<svg class="i"${extra ? ' ' + extra : ''}><use href="#${id}"/></svg>`; }
+function haptic() { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
+function targets() {
+  const t = (APP_DATA && APP_DATA.targets) || {};
+  return { rest: t.restKcal || 2050, workout: t.workoutKcal || 2320, protein: t.protein || 90 };
+}
+
 function showToast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
+  document.getElementById('toastTxt').textContent = clean(msg);
   el.classList.add('show');
   clearTimeout(window._tt);
   window._tt = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
+function moveIndicator(idx) {
+  const ind = document.getElementById('tabIndicator');
+  if (ind) ind.style.transform = 'translateX(' + (idx * 100) + '%)';
+}
 function switchTab(name, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-' + name).classList.add('active');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  moveIndicator(Math.max(0, TAB_ORDER.indexOf(name)));
+  haptic();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function goBind() {
   switchTab('tools', document.querySelectorAll('.tab-btn')[3]);
-  document.getElementById('webhookInput').focus();
+  setTimeout(() => {
+    const el = document.getElementById('webhookInput');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
+  }, 60);
 }
 
-function toggleWorkout() { state.workout = !state.workout; saveState(); renderAll(); }
-function setGut(val) { state.gut = (state.gut === val ? '' : val); saveState(); renderAll(); }
+function toggleWorkout() { state.workout = !state.workout; saveState(); haptic(); renderAll(); }
+function setGut(val) { state.gut = (state.gut === val ? '' : val); saveState(); haptic(); renderAll(); }
 function fillDiary(txt) { const el = document.getElementById('diaryInput'); el.value = txt; el.focus(); }
-function selectDay(idx) { selectedDay = idx; renderMenu(); }
-function toggleCheck(id) { state.checked[id] = !state.checked[id]; saveState(); renderMenu(); }
+function selectDay(idx) { selectedDay = idx; haptic(); renderMenu(); }
+function toggleCheck(id) {
+  state.checked[id] = !state.checked[id];
+  saveState(); haptic();
+  justToggled = id;
+  renderMenu(); renderToday();
+  justToggled = null;
+}
 
 function togglePantry(name) {
   if (pickedPantry.has(name)) pickedPantry.delete(name);
   else pickedPantry.add(name);
-  savePantry();
+  savePantry(); haptic();
+  justToggled = name;
   renderPantry();
+  justToggled = null;
 }
 function clearPantry() { pickedPantry.clear(); savePantry(); renderPantry(); showToast('已清空勾选'); }
 
@@ -439,6 +768,7 @@ function toggleFbTag(el) {
   const t = el.textContent.trim();
   if (selectedFbTags.has(t)) { selectedFbTags.delete(t); el.classList.remove('active'); }
   else { selectedFbTags.add(t); el.classList.add('active'); }
+  haptic();
 }
 
 function saveWebhook() {
@@ -446,7 +776,7 @@ function saveWebhook() {
   if (!v.startsWith('http')) { showToast('请粘贴有效的 Webhook 网址'); return; }
   localStorage.setItem(WEBHOOK_KEY, v);
   renderSyncStatus();
-  showToast('✅ 通道已保存，现在可以和 AI 互动啦！');
+  showToast('通道已保存，现在可以和 AI 互动啦！');
 }
 function clearWebhook() {
   localStorage.removeItem(WEBHOOK_KEY);
@@ -475,6 +805,13 @@ function scheduleAutoRefresh() {
   setTimeout(() => { refreshInbox(false); refreshData(false); }, 35000);
 }
 
+// 按钮发送中的轻量 loading 态（不改变业务逻辑）
+async function withBusy(btn, fn) {
+  if (btn && btn.dataset.busy) return;
+  if (btn) { btn.dataset.busy = '1'; btn.style.opacity = '.75'; }
+  try { return await fn(); } finally { if (btn) { delete btn.dataset.busy; btn.style.opacity = ''; } }
+}
+
 async function sendDiaryChat() {
   const text = (document.getElementById('diaryInput').value || '').trim();
   const weight = (document.getElementById('weightInput').value || '').trim();
@@ -487,10 +824,11 @@ async function sendDiaryChat() {
     morningWeightKg: weight || null,
     message: text || '（仅记录了肠胃体感/体重）'
   };
-  const res = await postWebhook(payload);
+  const res = await withBusy(document.getElementById('sendBtn'), () => postWebhook(payload));
+  if (!res) return;
   if (res.ok) {
     document.getElementById('diaryInput').value = '';
-    showToast('✅ 已发给 AI！约 30 秒后点「刷新回复」看分析');
+    showToast('已发给 AI！约 30 秒后点「刷新回复」看分析');
     scheduleAutoRefresh();
   } else if (res.reason === 'no_url') {
     showToast('请先在「扫雷吐槽」页绑定回传通道，或点复制发微信');
@@ -513,7 +851,7 @@ async function requestCustomMenu() {
   };
   const res = await postWebhook(payload);
   if (res.ok) {
-    showToast('✨ 已发给 AI 定制本周菜谱！约 40 秒后去「本周菜谱」刷新查看');
+    showToast('已发给 AI 定制本周菜谱！约 40 秒后去「本周菜谱」刷新查看');
     scheduleAutoRefresh();
   } else if (res.reason === 'no_url') {
     showToast('请先绑定通道，我就能直接把定制菜谱推到你手机上！');
@@ -525,6 +863,7 @@ async function requestCustomMenu() {
 }
 
 async function syncMenuCheckin() {
+  if (!APP_DATA) { showToast('菜谱还在加载中，稍等一下～'); return; }
   const dayObj = APP_DATA.days.find(x => x.dayIndex === selectedDay);
   const mealsDone = dayObj.meals.filter(m => state.checked[m.id]).map(m => `${m.tag}: ${m.title}`);
   const payload = {
@@ -536,7 +875,7 @@ async function syncMenuCheckin() {
     mealsChecked: mealsDone
   };
   const res = await postWebhook(payload);
-  if (res.ok) { showToast('✅ 今日菜谱打卡已同步！'); scheduleAutoRefresh(); }
+  if (res.ok) { showToast('今日菜谱打卡已同步！'); scheduleAutoRefresh(); }
   else { showToast('请先绑定互动通道'); goBind(); }
 }
 
@@ -549,12 +888,26 @@ async function submitFeedback() {
     document.getElementById('fbText').value = '';
     selectedFbTags.clear();
     document.querySelectorAll('.fb-tag').forEach(el => el.classList.remove('active'));
-    showToast('✅ 吐槽已收到！AI 会马上针对性改版');
+    showToast('吐槽已收到！AI 会马上针对性改版');
     scheduleAutoRefresh();
   } else { showToast('请先绑定互动通道或点“复制发微信”'); }
 }
 
-function copyText(t) { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); }
+function copyText(t) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(() => legacyCopy(t)); }
+    else legacyCopy(t);
+  } catch (e) { legacyCopy(t); }
+}
+// 微信内置浏览器有时不支持 Clipboard API，回退到 execCommand
+function legacyCopy(t) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    document.execCommand('copy'); document.body.removeChild(ta);
+  } catch (e) {}
+}
 function copyDiary() {
   const text = (document.getElementById('diaryInput').value || '').trim();
   copyText(`📅 ${TODAY_KEY} ${state.workout ? '🔥运动日' : ''}\n🌿 肠胃：${state.gut || '未填'}\n🍽️ 今日饮食/问题：${text}`);
@@ -569,118 +922,207 @@ function copyFeedback() {
 function renderSyncStatus() {
   const url = getWebhook();
   const pill = document.getElementById('syncPill');
+  const txt = document.getElementById('syncPillTxt');
+  const bs = document.getElementById('bindState');
   if (url) {
     pill.className = 'sync-pill ok';
-    pill.textContent = '✅ 已连 AI 互动';
+    txt.textContent = '已连 AI 互动';
     document.getElementById('webhookInput').value = url;
+    bs.className = 'bind-state ok';
+    bs.innerHTML = ico('i-check') + '已绑定，消息会直接送达 AI 助手';
   } else {
     pill.className = 'sync-pill no';
-    pill.textContent = '⚙️ 点此绑定互动';
+    txt.textContent = '点此绑定互动';
+    bs.className = 'bind-state no';
+    bs.innerHTML = ico('i-alert') + '尚未绑定，发送功能暂不可用（仍可复制发微信）';
   }
 }
 
+function renderHero() {
+  const now = new Date();
+  const h = now.getHours();
+  const wk = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][now.getDay()];
+  document.getElementById('heroEyebrow').textContent = wk + ' · ' + (now.getMonth() + 1) + '.' + String(now.getDate()).padStart(2, '0');
+  const g = h < 5 ? ['夜深了，', '早点休息'] : h < 11 ? ['早安，', '温柔地开始'] : h < 14 ? ['午安，', '七分饱刚好'] : h < 18 ? ['下午好，', '记得加个餐'] : ['晚上好，', '慢慢吃就好'];
+  document.getElementById('heroGreet').innerHTML = g[0] + '<em>' + g[1] + '</em>';
+}
+
+function renderToday() {
+  const t = targets();
+  const target = state.workout ? t.workout : t.rest;
+  let total = 0, done = 0, kcal = 0, pro = 0;
+  if (APP_DATA && APP_DATA.days) {
+    const d = APP_DATA.days.find(x => x.dayIndex === TODAY_IDX);
+    const items = (d ? d.meals : []).concat(state.workout ? (APP_DATA.workoutFuel || []) : []);
+    items.forEach(m => {
+      total++;
+      if (state.checked[m.id]) { done++; kcal += +m.kcal || 0; pro += +m.protein || 0; }
+    });
+  }
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const C = 213.6;
+  document.getElementById('ringBar').style.strokeDashoffset = String(C - C * pct / 100);
+  document.getElementById('ringPct').textContent = done + '/' + total;
+  document.getElementById('stTarget').textContent = target;
+  document.getElementById('stProtein').textContent = t.protein;
+  document.getElementById('stEaten').textContent = kcal;
+  document.getElementById('stProEaten').textContent = pro;
+  document.getElementById('todayCard').classList.toggle('workout', !!state.workout);
+}
+
+const CAT_ICON = { meat: 'c-meat', seafood: 'c-seafood', veg: 'c-veg', carb: 'c-carb', snack: 'c-snack' };
+function splitTitle(title) {
+  const t = clean(title);
+  const m = t.match(/^(.*?)[（(](.*)[）)]\s*$/);
+  return m ? [m[1].trim(), m[2].trim()] : [t, ''];
+}
 function renderPantry() {
   if (!APP_DATA || !APP_DATA.pantryOptions) return;
-  document.getElementById('pickedCount').textContent = '已选 ' + pickedPantry.size + ' 样';
-  document.getElementById('pantryContainer').innerHTML = APP_DATA.pantryOptions.map(g => `
-    <div class="pantry-cat">${g.title}</div>
+  const all = APP_DATA.pantryOptions.reduce((n, g) => n + g.items.length, 0);
+  document.getElementById('pickedCount').innerHTML = '已选 <span class="num">' + pickedPantry.size + '</span> 样';
+  document.getElementById('pantryBar').style.width = (all ? Math.min(100, pickedPantry.size / all * 100) : 0) + '%';
+  document.getElementById('pantryContainer').innerHTML = APP_DATA.pantryOptions.map(g => {
+    const [t, s] = splitTitle(g.title);
+    const n = g.items.filter(it => pickedPantry.has(it.name)).length;
+    return `<div class="pantry-group">
+    <div class="pantry-cat">
+      <span class="h-ico${g.cat === 'snack' ? ' clay' : ''}">${ico(CAT_ICON[g.cat] || 'i-leaf')}</span>
+      <div style="min-width:0"><div class="pc-t">${esc(t)}</div>${s ? `<div class="pc-s">${esc(s)}</div>` : ''}</div>
+      <span class="pc-n num">${n}/${g.items.length}</span>
+    </div>
     <div class="pantry-grid">
       ${g.items.map(it => {
         const sel = pickedPantry.has(it.name);
-        return `<button class="p-chip ${sel ? 'selected' : ''}" onclick="togglePantry('${it.name}')">
-          <span class="dot">${it.light === 'green' ? '🟢' : '🟡'}</span>${it.name}
+        return `<button class="p-chip ${sel ? 'selected' : ''}${justToggled === it.name ? ' just' : ''}" data-name="${esc(it.name)}" onclick="togglePantry(this.dataset.name)" title="${esc(it.note || '')}">
+          <i class="ldot ${it.light === 'green' ? 'green' : 'amber'}"></i><span class="tick">${ico('i-check')}</span>${esc(it.name)}
         </button>`;
       }).join('')}
-    </div>`).join('');
+    </div></div>`;
+  }).join('');
+}
+
+const MEAL_ICON = { bf: 'i-sun', ln: 'i-noon', dn: 'i-moon' };
+function lightDot(l) { return `<i class="ldot ${l === 'green' ? 'green' : l === 'red' ? 'red' : 'amber'}"></i>`; }
+function mealCard(m, opts) {
+  const ck = !!state.checked[m.id];
+  const wf = opts && opts.wf;
+  const nums = (m.kcal || m.protein) ? `<div class="meal-nums">${m.kcal ? `<span><b>${m.kcal}</b> kcal</span>` : ''}${m.protein ? `<span>蛋白 <b>${m.protein}</b> g</span>` : ''}</div>` : '';
+  const top = wf
+    ? `<span class="meal-tag wf">${ico('i-flame')}${clean(m.timing)}</span>`
+    : `<span class="meal-tag ${m.type}">${ico(MEAL_ICON[m.type] || 'i-bowl')}${clean(m.tag)}</span><span class="tl ${m.fodmap}">${lightDot(m.fodmap)}${clean(m.fodmapTip)}</span>`;
+  return `<div class="card ${wf ? 'workout-card' : 't-' + m.type} ${ck ? 'checked' : ''}${justToggled === m.id ? ' just' : ''}" data-id="${esc(m.id)}" onclick="toggleCheck(this.dataset.id)" role="checkbox" aria-checked="${ck}">
+      <div class="card-body">
+        <div class="meal-top">${top}</div>
+        <div class="meal-title">${clean(m.title)}</div>
+        <div class="meal-detail">${clean(wf ? m.note : m.detail)}</div>
+        ${nums}
+      </div>
+      <span class="check-circle">${ico('i-check')}</span>
+    </div>`;
 }
 
 function renderMenu() {
   if (!APP_DATA) return;
-  document.getElementById('menuSourceNote').textContent = APP_DATA.menuSourceNote || '';
+  document.getElementById('menuSourceNote').textContent = clean(APP_DATA.menuSourceNote || '');
+  document.querySelector('.menu-banner').style.display = APP_DATA.menuSourceNote ? '' : 'none';
   const order = [1, 2, 3, 4, 5, 6, 0];
-  document.getElementById('dayStrip').innerHTML = order.map(idx => {
+  const now = new Date();
+  const mondayOffset = (now.getDay() + 6) % 7;
+  document.getElementById('dayStrip').innerHTML = order.map((idx, i) => {
     const d = APP_DATA.days.find(x => x.dayIndex === idx);
-    return `<button class="day-btn ${idx === selectedDay ? 'active' : ''}" onclick="selectDay(${idx})">${d.short}</button>`;
+    if (!d) return '';
+    const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + i);
+    const s = String(d.short || '').replace(/^周/, '');
+    return `<button class="day-btn ${idx === selectedDay ? 'active' : ''} ${idx === TODAY_IDX ? 'today' : ''}" onclick="selectDay(${idx})"><span>周</span><b>${s}</b><span class="num">${dt.getDate()}</span></button>`;
   }).join('');
 
   const dayObj = APP_DATA.days.find(x => x.dayIndex === selectedDay);
-  const wfEl = document.getElementById('workoutFuelList');
-  wfEl.innerHTML = state.workout ? APP_DATA.workoutFuel.map(w => {
-    const ck = !!state.checked[w.id];
-    return `<div class="card workout-card ${ck ? 'checked' : ''}" onclick="toggleCheck('${w.id}')">
-      <div class="meal-top"><span class="meal-tag wf">🔥 ${w.timing}</span><span class="check-circle">✓</span></div>
-      <div class="meal-title">${w.title}</div>
-      <div class="meal-detail">${w.note}</div>
-    </div>`;
-  }).join('') : '';
+  if (!dayObj) return;
+  const items = dayObj.meals.concat(state.workout ? (APP_DATA.workoutFuel || []) : []);
+  const kcal = items.reduce((s, m) => s + (+m.kcal || 0), 0);
+  const pro = items.reduce((s, m) => s + (+m.protein || 0), 0);
+  document.getElementById('dayHead').innerHTML = `
+    <div style="min-width:0">
+      <div class="day-title">${esc(dayObj.label)}${selectedDay === TODAY_IDX ? ' · 今天' : ''}</div>
+      ${dayObj.trick ? `<span class="day-trick">${ico('i-pot')}${esc(clean(dayObj.trick))}</span>` : ''}
+    </div>
+    ${kcal ? `<div class="day-sum"><b>${kcal}</b><small>kcal · 蛋白 ${pro}g</small></div>` : ''}`;
 
-  document.getElementById('mealList').innerHTML = dayObj.meals.map(m => {
-    const ck = !!state.checked[m.id];
-    return `<div class="card ${ck ? 'checked' : ''}" onclick="toggleCheck('${m.id}')">
-      <div class="meal-top">
-        <div><span class="meal-tag ${m.type}">${m.tag}</span> <span class="tl ${m.fodmap}">${m.fodmap === 'green' ? '🟢' : '🟡'} ${m.fodmapTip}</span></div>
-        <span class="check-circle">✓</span>
-      </div>
-      <div class="meal-title">${m.title}</div>
-      <div class="meal-detail">${m.detail}</div>
-    </div>`;
-  }).join('');
+  const wfEl = document.getElementById('workoutFuelList');
+  wfEl.innerHTML = state.workout ? (APP_DATA.workoutFuel || []).map(w => mealCard(w, { wf: true })).join('') : '';
+  document.getElementById('mealList').innerHTML = dayObj.meals.map(m => mealCard(m)).join('');
 }
 
 function renderIngredients() {
   if (!APP_DATA) return;
   const q = (document.getElementById('ingSearch').value || '').trim().toLowerCase();
   const list = APP_DATA.ingredientIndex.filter(it => !q || it.name.toLowerCase().includes(q) || it.reason.toLowerCase().includes(q));
-  const mapLabel = { green: '🟢 放心吃', amber: '🟡 控量吃', red: '🔴 严禁踩雷' };
-  document.getElementById('ingList').innerHTML = list.map(it => `
+  const mapLabel = { green: '放心吃', amber: '控量吃', red: '严禁踩雷' };
+  document.getElementById('ingCount').innerHTML = q ? `找到 <b class="num">${list.length}</b> 条` : `共收录 <b class="num">${list.length}</b> 种常见食材`;
+  document.getElementById('ingList').innerHTML = list.length ? list.map(it => `
     <div class="ing-card">
-      <div class="ing-top"><span class="ing-name">${it.name}</span><span class="tl ${it.status}">${mapLabel[it.status]}</span></div>
-      <div class="ing-reason">${it.reason}</div>
-    </div>`).join('');
+      ${lightDot(it.status)}
+      <div class="ing-main">
+        <div class="ing-top"><span class="ing-name">${esc(it.name)}</span><span class="tl ${it.status}">${mapLabel[it.status] || ''}</span></div>
+        <div class="ing-reason">${esc(it.reason)}</div>
+      </div>
+    </div>`).join('') : `<div class="empty">没找到「${esc(q)}」<br/>可以去「饮食互动」直接问 AI 能不能吃</div>`;
 }
 
 function renderInbox() {
   const el = document.getElementById('inboxList');
   if (!INBOX_DATA || !INBOX_DATA.messages || !INBOX_DATA.messages.length) {
-    el.innerHTML = '<div class="box-sub">暂无回复，发一条今天的饮食记录试试吧！</div>';
+    el.innerHTML = `<div class="empty"><svg viewBox="0 0 64 64" fill="none" stroke="#B9AE9C" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="32" r="26" fill="#F0F3EB" stroke="none"/><path d="M20 34h24a12 12 0 0 1-24 0Z" fill="#FFFCF7"/><path d="M28 27c-1-3 .5-5.5 3-7 1.5 2.5 1.5 5-.5 7"/></svg><div>暂无回复，发一条今天的饮食记录试试吧！</div></div>`;
     return;
   }
   el.innerHTML = INBOX_DATA.messages.map(m => `
     <div class="msg-card">
-      <div class="msg-top"><span class="msg-title">${m.title}</span><span class="msg-time">${m.time}</span></div>
-      <div class="msg-body">${m.body}</div>
-      ${m.tip ? `<div class="msg-tip">💡 ${m.tip}</div>` : ''}
+      <div class="msg-top"><span class="msg-title">${clean(m.title)}</span><span class="msg-time">${m.time || ''}</span></div>
+      <div class="msg-body">${clean(m.body)}</div>
+      ${m.tip ? `<div class="msg-tip">${ico('i-bulb')}<span>${clean(m.tip)}</span></div>` : ''}
     </div>`).join('');
 }
 
 function renderAll() {
   document.getElementById('todayDateLbl').textContent = TODAY_KEY;
+  renderHero();
   renderSyncStatus();
   document.querySelectorAll('.gut-btn').forEach(b => b.classList.toggle('active', b.dataset.val === state.gut));
   const wt = document.getElementById('workoutToggle');
   wt.classList.toggle('active', state.workout);
+  wt.setAttribute('aria-checked', String(!!state.workout));
+  const t = targets();
   document.getElementById('wtSub').textContent = state.workout
-    ? '已开启 · 运动日目标 2320 kcal（+270 kcal 护肌补给）'
-    : '关闭中 · 休息日目标 2050 kcal / 90g 蛋白';
+    ? `已开启 · 运动日目标 ${t.workout} kcal（+${t.workout - t.rest} kcal 护肌补给）`
+    : `关闭中 · 休息日目标 ${t.rest} kcal / ${t.protein}g 蛋白`;
+  renderToday();
   renderPantry();
   renderMenu();
   renderIngredients();
   renderInbox();
 }
 
+function setSpin(id, on) { const b = document.getElementById(id); if (b) b.classList.toggle('spin', on); }
 function refreshData(manual) {
+  if (manual) setSpin('menuRefreshBtn', true);
   fetch('./data.json?t=' + Date.now()).then(r => r.json()).then(d => {
     APP_DATA = d; renderAll();
-    if (manual) showToast('✅ 已拉取最新菜谱与食材库');
-  });
+    if (manual) showToast('已拉取最新菜谱与食材库');
+  }).catch(() => { if (manual) showToast('网络开小差了，稍后再试'); })
+    .finally(() => setSpin('menuRefreshBtn', false));
 }
 function refreshInbox(manual) {
+  if (manual) setSpin('inboxRefreshBtn', true);
   fetch('./agent_inbox.json?t=' + Date.now()).then(r => r.json()).then(d => {
     INBOX_DATA = d; renderInbox();
-    if (manual) showToast('✅ 已刷新 AI 最新回复');
-  });
+    if (manual) showToast('已刷新 AI 最新回复');
+  }).catch(() => { if (manual) showToast('网络开小差了，稍后再试'); })
+    .finally(() => setSpin('inboxRefreshBtn', false));
 }
 
+renderHero();
+renderSyncStatus();
+renderInbox();
 refreshData(false);
 refreshInbox(false);
 </script>

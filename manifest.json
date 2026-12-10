@@ -4,8 +4,8 @@
   "description": "无麸质 × Monash 低 FODMAP 夫妻一锅省事食谱与山姆零食计算器",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FAF7F2",
-  "theme_color": "#214B3C",
+  "background_color": "#F5EFE4",
+  "theme_color": "#F5EFE4",
   "icons": [
     {
       "src": "./icon.svg",

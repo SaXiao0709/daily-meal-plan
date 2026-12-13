@@ -521,10 +521,10 @@
     -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
     border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 26px;
     box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 18px 40px -14px rgba(60, 44, 26, 0.35), 0 2px 8px rgba(60, 44, 26, 0.06);
-    display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; z-index: 99;
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; z-index: 99;
   }
   .tab-indicator {
-    position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 4);
+    position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5);
     border-radius: 20px; background: var(--sage-deep); box-shadow: 0 8px 18px -8px rgba(46, 69, 53, 0.85);
     transition: transform .5s var(--ease-spring); z-index: 0;
   }
@@ -537,6 +537,12 @@
   .tab-btn:active svg.i { transform: scale(.85); }
   .tab-btn.active { color: #fff; }
   .tab-btn.active svg.i { transform: translateY(-1px); }
+  .tab-btn > span { white-space: nowrap; }
+  /* v3.4 · 「玩一会」入口：只打开全屏小游戏，不切换面板 */
+  .tab-btn.tab-play { color: var(--clay-deep); }
+  .tab-btn.tab-play svg.i { color: var(--clay); }
+  .tab-btn.tab-play.loading svg.i { animation: playPulse .8s ease-in-out infinite alternate; }
+  @keyframes playPulse { from { transform: scale(.88); opacity: .6; } to { transform: scale(1.06); opacity: 1; } }
 
   /* ───────── v3.2 · 余杭天气 × 水豚噜噜 ───────── */
   .weather-card {
@@ -705,6 +711,7 @@
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+      <symbol id="i-shelf" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M3.5 12h17"/><circle cx="8" cy="8.6" r="1.6"/><circle cx="12" cy="8.6" r="1.6"/><circle cx="16" cy="8.6" r="1.6"/><path d="M7 17.2h2M11 17.2h2"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
       <symbol id="lulu-orange" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8" fill="#F29A4A"/><path d="M12 6.5c1.2-2.6 3.6-3.3 6-2.6-1.2 2.4-3.6 3.3-6 2.6Z" fill="#7FA06F"/><path d="M12 6.5V4.8" stroke="#6E5A40" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="9" cy="11.5" rx="2" ry="1.3" fill="#FFF" opacity=".45"/></symbol>
       <!-- pantry -->
@@ -721,7 +728,7 @@
     <div class="hero-top">
       <div class="brand">
         <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="" width="30" height="30" draggable="false" />
-        <div class="brand-name">小食光<span class="brand-ver num">v3.3</span></div>
+        <div class="brand-name">小食光<span class="brand-ver num">v3.4</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
@@ -928,6 +935,7 @@
     <button class="tab-btn" onclick="switchTab('pantry', this)"><svg class="i"><use href="#i-basket"/></svg><span>买菜生谱</span></button>
     <button class="tab-btn" onclick="switchTab('menu', this)"><svg class="i"><use href="#i-bowl"/></svg><span>本周菜谱</span></button>
     <button class="tab-btn" onclick="switchTab('tools', this)"><svg class="i"><use href="#i-search"/></svg><span>扫雷吐槽</span></button>
+    <button class="tab-btn tab-play" id="tabPlay" type="button" onclick="openShelfGame()" aria-label="玩一会：货架消消乐"><svg class="i"><use href="#i-shelf"/></svg><span>玩一会</span></button>
   </nav>
 
 <script>
@@ -1063,6 +1071,36 @@ function switchTab(name, btn) {
   moveIndicator(Math.max(0, TAB_ORDER.indexOf(name)));
   haptic();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+// ───────── v3.4 · 货架消消乐（懒加载 game/ 目录，首页不受影响） ─────────
+let shelfGameLoading = null;
+function loadShelfGame() {
+  if (window.ShelfGame) return Promise.resolve(window.ShelfGame);
+  if (shelfGameLoading) return shelfGameLoading;
+  shelfGameLoading = new Promise((resolve, reject) => {
+    const v = '?v=3.4';
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
+    document.head.appendChild(css);
+    const js = document.createElement('script');
+    js.src = './game/shelf.js' + v; js.async = true;
+    js.onload = () => window.ShelfGame ? resolve(window.ShelfGame) : reject(new Error('init'));
+    js.onerror = () => reject(new Error('load'));
+    document.head.appendChild(js);
+  }).catch(e => { shelfGameLoading = null; throw e; });
+  return shelfGameLoading;
+}
+function openShelfGame() {
+  const btn = document.getElementById('tabPlay');
+  haptic();
+  if (btn) btn.classList.add('loading');
+  loadShelfGame().then(g => {
+    if (btn) btn.classList.remove('loading');
+    g.open({ gallery: () => luluAll() });
+  }).catch(() => {
+    if (btn) btn.classList.remove('loading');
+    showToast('小游戏没加载出来，联网后再试一次～');
+  });
 }
 function goBind() {
   switchTab('tools', document.querySelectorAll('.tab-btn')[3]);

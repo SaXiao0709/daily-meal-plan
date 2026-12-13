@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-13",
   "sunny": [
     {
       "file": "./assets/lulu/lulu_01.jpg",
@@ -44,6 +44,18 @@
     {
       "file": "./assets/lulu/lulu_11.jpg",
       "caption": "泳池仰泳晒太阳的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_24.jpg",
+      "caption": "草地上欢呼奔跑的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_25.jpg",
+      "caption": "捧着向日葵比耶的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_26.jpg",
+      "caption": "海边椰树荡秋千的噜噜"
     }
   ],
   "cozy": [
@@ -94,6 +106,14 @@
     {
       "file": "./assets/lulu/lulu_23.jpg",
       "caption": "夕阳下慢悠悠散步的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_27.jpg",
+      "caption": "戴眼罩穿睡衣打瞌睡的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_28.jpg",
+      "caption": "窝在软沙发吃西瓜的宅家噜噜"
     }
   ]
 }

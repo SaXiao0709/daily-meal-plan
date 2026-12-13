@@ -6,13 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="小食光助手" />
+<meta name="apple-mobile-web-app-title" content="天使云小世界" />
 <meta name="theme-color" content="#F5EFE4" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./assets/icon-lulu.png" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-<title>小食光 · AI 饮食助手</title>
+<title>天使云的小世界</title>
 <style>
   :root {
     color-scheme: light;
@@ -728,7 +728,7 @@
     <div class="hero-top">
       <div class="brand">
         <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="" width="30" height="30" draggable="false" />
-        <div class="brand-name">小食光<span class="brand-ver num">v3.4</span></div>
+        <div class="brand-name">天使云的小世界<span class="brand-ver num">v3.5</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
@@ -1072,13 +1072,13 @@ function switchTab(name, btn) {
   haptic();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-// ───────── v3.4 · 货架消消乐（懒加载 game/ 目录，首页不受影响） ─────────
+// ───────── v3.4/v3.5 · 货架消消乐（懒加载 game/ 目录，首页不受影响） ─────────
 let shelfGameLoading = null;
 function loadShelfGame() {
   if (window.ShelfGame) return Promise.resolve(window.ShelfGame);
   if (shelfGameLoading) return shelfGameLoading;
   shelfGameLoading = new Promise((resolve, reject) => {
-    const v = '?v=3.4';
+    const v = '?v=3.5';
     const css = document.createElement('link');
     css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
     document.head.appendChild(css);
@@ -1557,7 +1557,7 @@ function copyDiary() {
 }
 function copyFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
-  copyText(`【小食光吐槽】(${Array.from(selectedFbTags).join('/')}) ${text}`);
+  copyText(`【天使云的小世界吐槽】(${Array.from(selectedFbTags).join('/')}) ${text}`);
   showToast('已复制吐槽内容');
 }
 

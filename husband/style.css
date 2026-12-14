@@ -1,0 +1,80 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --sage: #3e5a45; --leaf: #5e7d62; --mist: #edf2e8;
+  --clay: #a35232; --muted: #786d60; --line: #ece5da;
+  --serif: "Songti SC", "STSong", serif;
+  color: #332d27; background: #f5efe4;
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body, h1, h2, p { margin: 0 }
+main { max-width: 580px; margin: auto; padding: max(16px, env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom)); overflow-wrap: anywhere }
+header, .row, .choice { display: flex; align-items: center; gap: 9px }
+header { color: var(--sage); margin: 0 2px }
+header img { border-radius: 12px }
+header small { font-size: 11px }
+small, p, .muted { color: var(--muted); font-size: 13px }
+h1, h2, header strong { font-family: var(--serif) }
+h1 { font-size: 28px; line-height: 1.35; color: var(--sage) }
+h2 { font-size: 20px; color: var(--sage) }
+.row { justify-content: space-between; flex-wrap: wrap }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer; border: none; background: transparent; padding: 0; touch-action: manipulation }
+button:active { opacity: .75 }
+button:focus-visible, input:focus { outline: 2px solid var(--leaf); outline-offset: 2px }
+#forget { margin-left: auto; font-size: 13px; min-height: 44px }
+section, form {
+  border-radius: 23px; padding: 19px; margin-top: 14px;
+  background: #fffdf9; box-shadow: 0 6px 18px -10px #613f2529, 0 1px 2px #613f250a;
+}
+#gate { min-height: 80vh; min-height: 80svh; display: grid; place-items: center }
+form { width: min(100%, 390px); text-align: center; padding: 30px 24px }
+.sprig { width: 108px; margin-bottom: 10px }
+form p { margin: 6px 0 25px }
+label { display: block; text-align: left; font-size: 14px; font-weight: 600 }
+#phrase { display: block; width: 100%; border: 1px solid #ddd3c4; border-radius: 13px; padding: 13px; margin: 7px 0; background: #fffaf2; font-size: 16px }
+.choice { font-weight: 400; min-height: 44px; margin-bottom: 11px }
+#remember { margin: 0; width: 18px; height: 18px; accent-color: var(--sage) }
+#enter { display: block; width: 100%; padding: 14px; border-radius: 16px; background: var(--sage); color: white; font-weight: 600; font-size: 16px }
+#enter:disabled { opacity: .6 }
+#error { margin: 14px 0; font-size: 14px; color: var(--clay) }
+.intro { margin: 22px 4px 17px }
+.intro p { margin-top: 5px }
+section > .row:first-child { margin-bottom: 12px }
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px }
+.meter { background: #f7f3ea; border-radius: 15px; padding: 12px }
+.meter b { font-size: 24px; line-height: 1.3 }
+.meter small { display: block }
+.bar { background: #e8dfd2; border-radius: 5px; height: 6px; margin: 9px 0 5px; overflow: hidden }
+.bar svg { display: block; width: 100%; height: 100% }
+.good { color: #45744a }
+.near { color: #966400 }
+.low { color: #af4933 }
+.days { display: grid; grid-template-columns: 1fr 1.35fr 1.1fr 1fr; font-size: 14px; text-align: right; padding: 8px 0; border-top: 1px solid var(--line) }
+.days > :first-child { text-align: left }
+.days.title { font-size: 12px; color: var(--muted) }
+.days b::before { content: "●"; font-size: 8px; margin-right: 4px; vertical-align: 2px }
+.legend { font-size: 12px; margin-top: 8px; line-height: 1.7 }
+.chart { width: 100%; display: block; margin: 8px 0 }
+.chart text { font: 11px -apple-system, sans-serif; fill: #746a5e }
+.heat { display: grid; grid-template-columns: 1.4fr repeat(5,1fr); align-items: center; gap: 4px; width: 100%; text-align: center; font-size: 13px; min-height: 40px; padding: 4px; border-radius: 10px }
+.heat span { line-height: 28px; border-radius: 7px }
+.heat[aria-pressed="true"] { outline: 1px solid var(--leaf); background: var(--mist) }
+.heat .zero { background: #f1ede6 }
+.heat .one { color: #77391e; background: #f4ccb0 }
+.heat .many { background: #aa5330; color: white }
+#detail { border-radius: 14px; padding: 13px; margin: 12px 0; background: var(--mist); font-size: 14px }
+#detail div { margin-top: 6px }
+.item { border-top: 1px solid var(--line); padding: 9px 0; font-size: 14px }
+.item:last-child { padding-bottom: 0 }
+.item b { color: var(--clay) }
+.copy { white-space: pre-wrap; font-size: 14px }
+.warning { background: #fff4eb }
+.warning h2 { color: var(--clay) }
+@media (max-width: 365px) {
+  main { padding-inline: 10px }
+  section { padding: 14px }
+  .meter { padding: 9px }
+  header { gap: 6px }
+}

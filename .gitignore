@@ -1,0 +1,5 @@
+# Local secrets and health data, including accidental copies
+keys.json
+agent_inbox.json
+health_log.jsonl
+tianshiyun/

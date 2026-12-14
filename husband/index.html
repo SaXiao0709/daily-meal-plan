@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F5EFE4">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>天使云的小世界 · 健康手记</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="apple-touch-icon" href="../assets/icon-lulu.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../unlock.js"></script>
+  <script defer src="board.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../assets/icon-lulu.png" alt="" width="34" height="34">
+      <strong>天使云的小世界</strong>
+      <small>v3.7</small>
+      <button type="button" hidden id="forget">退出并忘记</button>
+    </header>
+    <div id="gate">
+      <form id="login">
+        <svg class="sprig" viewBox="0 0 128 88" aria-hidden="true">
+          <path d="M68 78Q18 81 9 37Q59 35 68 78" fill="#a7b895"/>
+          <path d="M64 77Q64 24 119 22Q112 72 64 77" fill="#66876b"/>
+          <path d="M64 79Q57 53 39 28M64 79Q75 58 98 39M64 79L30 51" fill="none" stroke="#45664d" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="23" r="14" fill="#cf7950"/><circle cx="62" cy="34" r="10" fill="#e9a06c"/>
+        </svg>
+        <h1>她的健康手记</h1>
+        <p>记录每天的饮食、体感和小变化</p>
+        <label for="phrase">访问口令</label>
+        <input id="phrase" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required placeholder="输入口令以解锁">
+        <label class="choice"><input type="checkbox" id="remember">在这台设备上记住</label>
+        <button id="enter">解锁手记</button>
+        <div id="error" role="alert"></div>
+        <small>只在本机解密，请在私人设备上使用。</small>
+      </form>
+    </div>
+    <div id="board" hidden></div>
+  </main>
+</body>
+</html>

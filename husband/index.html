@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#F5EFE4">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>天使云的小世界 · 健康手记</title>
   <link rel="icon" href="../icon.svg">
   <link rel="apple-touch-icon" href="../assets/icon-lulu.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="../unlock.js"></script>
-  <script defer src="board.js"></script>
+  <script type="module" src="board.js"></script>
 </head>
 <body>
   <main>
     <header>
       <img src="../assets/icon-lulu.png" alt="" width="34" height="34">
       <strong>天使云的小世界</strong>
-      <small>v3.7</small>
+      <small>v3.8</small>
       <button type="button" hidden id="forget">退出并忘记</button>
     </header>
     <div id="gate">

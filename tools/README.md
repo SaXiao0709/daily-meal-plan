@@ -31,3 +31,19 @@ git fetch origin && git rebase origin/main && git push origin HEAD:main
 - weeklySummary 和 weekend 直接写在带日期的行上，取最后提供的值，建议使用文字，null 可清空。只写入计划分享的信息，勿包含真实姓名。
 - 预警在生成时按北京时间计算。最近 7 天内出现连续两天热量低于 1500 千卡（部分日和缺失日除外），或最新晨重比 7 天前下降超过 0.5 公斤时提醒。胀气增多暂按最近 7 天至少 3 次、比前 7 天至少增加 2 次且达到两倍计算，前 7 天需有体感记录。
 - 看板首次生成时随机生成 PBKDF2 盐，之后沿用以支持设备记忆，每次加密重新生成 IV。共享设备请勿勾选记住，退出时选择“退出并忘记”。
+
+## 周末清单 · 每周三、周五
+
+1. 同步远端后，按北京时间核实周六、周日与活动官网最新场次。按展期、季节活动、单日演出分别写条目，不连续的场次拆成不同 ID。没有可靠日期或来源时只留常驻景点。不要将出发地址、定位、真实姓名、健康记录、心愿或车牌写进公开文件。车程按正常路况估算，不含停车及接驳。
+2. 更新根目录 `weekend.json`。顶层为 `{updated, spots: []}`，日期均为 YYYY-MM-DD。每条需要稳定唯一的 `id`（小写字母、数字、短横线）、`name`、`type`（event、hiking、scenic、indoor）、`km`、`minutes`、`ring`（按 ≤15、≤60、≤120 分钟分别填 15、60、120）、`highlight`、`toilet`、`easyToilet`（布尔）、`rest`（撤退点）、`effort`（轻松、适中、费力）、`snack`、`warm`（可随时进室内）、`inside`（活动主要在室内）。需要先确认开放的去处加 `verify: true`，只在全部清单中展示。活动加 `start, end, schedule, source`，含首尾当天，来源用 HTTPS，周末不在日期范围内的自动隐藏。徒步加 `hike: {km, up, time, surface, slip, route}`，距离和爬升是数字，单位公里和米，其余为描述。徒步参数是按折返点估算的规划值，勿当作 GPS 实测。
+3. 本机 `~/.local/share/tianshiyun/weekend_detail.json` 是以 id 为键的对象。每条的八个非空文本字段为 `navigation, parking, ticket, departure, crowds, facilities, meal, planB`。写清停车预算和票务核实渠道，点餐要确认配料与交叉接触。可选的同目录 `weekend_wishes.json` 是心愿数组，也接受 `{ "wishes": [] }`。由接收端将 `postWebhook` 的 `{ type: "weekend_wish", date, spotId, spotName, note }` 按 date + spotId 去重后写入，date 为所选出游日期，note 缺省空字符串。丈夫版只置顶今天及以后的愿望。保持本地文件权限 600。接收端落盘与通知由外部自动化负责。
+4. 每次健康或周末更新都执行以下命令。校验失败请先补齐对应字段，不要用空清单覆盖。周末体感提示只使用近七天完整日热量记录和明确胀气记录。妻子端的“少走一点”只影响本次浏览，不发送体感信息。天气按余杭区域预报，30 分钟缓存，同周末 24 小时内可降级显示旧预报，按日选择、逐小时寻找日间连续两小时少雨时段。
+
+```sh
+node --test tests/*.test.mjs
+node tools/build_husband.mjs
+git add -- weekend.json husband/data.enc.json
+git diff --cached --stat
+```
+
+确认公开内容和密文后再按上方授权发布流程操作。首批活动核对来源见各活动 source。其他参考包括[良渚博物院参观须知](https://www.lzmuseum.cn/ZuiXinGongGao/2024934396935.html)、[浙博预约](https://zjpc.zjmuseum.com.cn/museum/)、[杭野动物介绍](https://hzsp.com/itemlist/index.shtml)、[杭野停车与自驾](https://www.hzsp.com/itemlist/guide.shtml)、[下沙奥莱动物展区游记](https://travelnews.qunar.com/qa_strategy/hangzhou-xiasha-outlets-ice-ocean-world-kid-travel-guide)、[Open-Meteo 预报字段](https://open-meteo.com/en/docs)、[Monash 食物清单](https://monashfodmap.com/documents/192/3-step_FODMAP_Diet_2025_A4_info_sheet.pdf)、[外食配料与交叉接触](https://celiac.org/dining-and-social-eating/)。动物是否展出以当日园方确认为准。

@@ -13,6 +13,8 @@
 <link rel="apple-touch-icon" href="./assets/icon-lulu.png" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <title>天使云的小世界</title>
+<link rel="stylesheet" href="./weekend.css">
+<script type="module" src="./outings.mjs"></script>
 <style>
   :root {
     color-scheme: light;
@@ -728,7 +730,7 @@
     <div class="hero-top">
       <div class="brand">
         <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="" width="30" height="30" draggable="false" />
-        <div class="brand-name">天使云的小世界<span class="brand-ver num">v3.7</span></div>
+        <div class="brand-name">天使云的小世界<span class="brand-ver num">v3.8</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
@@ -748,6 +750,16 @@
         <div class="lulu-hint num" id="luluHint" onclick="tapLulu()">今日噜噜 · 点我换一张</div>
       </div>
     </div>
+
+    <button id="tripEntry" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 72 56" aria-hidden="true"><circle cx="48" cy="17" r="12" fill="#f0ac55"/>
+        <path d="M0 45Q20 6 45 37T72 40V56H0" fill="#a4be90"/>
+        <path d="M0 50Q20 53 44 35T72 30V56H0" fill="#648761"/>
+        <path d="M27 56Q61 43 43 36Q65 42 43 56" fill="#ffe6ba"/>
+        <path d="M7 15q4 -1 6 3q2 -5 7 -5M21 8q3 0 4 2q1 -3 5 -3" stroke="#466347" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span><strong>周末去哪</strong><small id="tripHint">噜噜的周末提案 · 三个小去处</small></span><b aria-hidden="true">›</b>
+    </button>
 
     <div class="today-card" id="todayCard">
       <div class="today-main">
@@ -938,6 +950,18 @@
     <button class="tab-btn tab-play" id="tabPlay" type="button" onclick="openShelfGame()" aria-label="玩一会：货架消消乐"><svg class="i"><use href="#i-shelf"/></svg><span>玩一会</span></button>
   </nav>
 
+<dialog id="trips" aria-labelledby="tripTitle">
+  <div class="tripHead"><button id="tripClose" aria-label="返回首页">‹ 返回</button><h2 id="tripTitle">周末去哪</h2><span></span></div>
+  <div class="tripBody">
+    <div id="tripDays"></div>
+    <p id="tripAdvice" aria-live="polite"></p>
+    <button id="tripRest" aria-pressed="false">今天想少走一点</button>
+    <div class="tripActions"><strong id="tripMode">为你精选</strong><button id="tripNext">换一批 ↻</button><button id="tripAll">看全部 4 类</button></div>
+    <div id="tripTypes" hidden></div>
+    <div id="tripList" aria-live="polite">正在准备周末提案…</div>
+    <p id="tripFoot"></p>
+  </div>
+</dialog>
 <script src="./unlock.js"></script>
 <script>
 // 使用本地日期（而非 UTC），避免国内早上 8 点前日期错位

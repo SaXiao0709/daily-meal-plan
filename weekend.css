@@ -1,0 +1,46 @@
+#tripEntry {
+  width:100%; display:flex; align-items:center; gap:14px; text-align:left; color:var(--sage-ink);
+  background:linear-gradient(110deg,#f1f4e7,#e7efdd); box-shadow:var(--shadow-1);
+  border-radius:20px; margin:0 0 12px; padding:9px 16px 9px 10px;
+}
+#tripEntry svg { width:66px; border-radius:14px; background:#fff7df; flex:none }
+#tripEntry strong { font:700 18px var(--serif) }
+#tripEntry small { display:block; margin-top:3px; font-size:12px; color:var(--sage-deep) }
+#tripEntry b { margin-left:auto; font-size:25px; font-weight:400 }
+body:has(#trips[open]) { overflow:hidden }
+#trips {
+  width:min(100%,520px); height:100dvh; max-width:100%; max-height:100%; margin:auto; border:0;
+  background:var(--bg); color:var(--ink); overscroll-behavior:contain; overflow-wrap:anywhere;
+}
+#trips::backdrop { background:#27261e70 }
+#trips button { font-size:13px; min-height:40px; color:var(--sage-deep); font-weight:600 }
+#trips button:active { opacity:.7 }
+#trips button[hidden], #tripTypes[hidden] { display:none }
+.tripHead { position:sticky; top:0; z-index:1; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; background:#f5efe4f7; padding:calc(7px + var(--safe-t)) 18px 7px }
+.tripHead h2, .trip h3 { color:var(--sage-ink); font:700 21px/1.4 var(--serif) }
+#tripClose { justify-self:start; font-size:15px }
+.tripBody { padding:4px 16px calc(30px + var(--safe-b)) }
+#tripDays { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+#tripDays button { padding:10px 2px; background:var(--card); border-radius:16px }
+#tripDays small { display:block; margin-top:4px; font-size:12px; font-weight:400 }
+#tripDays :disabled { opacity:.48 }
+#tripAdvice { margin:12px 2px 8px; color:var(--clay-deep) }
+#tripRest,#tripTypes button { border-radius:22px; padding:0 11px; background:var(--paper) }
+#tripRest::before { content:"○ "; }
+#tripRest[aria-pressed=true]::before { content:"✓ "; }
+#trips button[aria-pressed=true] { color:white; background:var(--sage-deep) }
+.tripActions,.tripMeta,#tripTypes,.tripTags { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+.tripActions { margin:10px 2px 6px; gap:16px }
+.tripActions strong { margin-right:auto; font-size:16px }
+#tripTypes { margin-bottom:12px }
+#tripTypes button { padding:0 9px; font-size:12px }
+.trip { background:var(--card); border-radius:22px; padding:16px; margin-bottom:14px; box-shadow:var(--shadow-1) }
+.tripMeta { justify-content:space-between; font-size:12px; color:var(--ink-2) }
+.tripMeta b { color:var(--clay-deep); letter-spacing:1px }
+.trip h3 { margin:8px 0 3px; font-size:20px }
+.trip p { color:var(--ink-2) }
+.tripTags { margin-top:10px }
+.tripTags span { padding:4px 7px; background:var(--sage-mist); border-radius:8px; font-size:12px; color:var(--sage-deep) }
+.trip .tripDate,.trip .tripSnack { color:var(--clay-deep); font-size:12px; margin-top:8px }
+.tripNote,#tripFoot { margin-top:7px; font-size:12px; color:var(--ink-2) }
+#trips .wish { width:100%; padding:8px; min-height:44px; border-radius:15px; margin-top:13px; font-size:15px; background:var(--clay-mist); color:var(--clay-deep) }

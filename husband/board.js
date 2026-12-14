@@ -1,4 +1,4 @@
-'use strict';
+import { kinds, drive, forecast, mode, advice, preferred, rank, summary, weekendDates, windowFor, strenuous } from '../weekend.mjs';
 const $ = id => document.getElementById(id);
 const storageKey = 'tianshiyun.husband.aes';
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c =>
@@ -106,6 +106,88 @@ function optional(value, fallback) {
   const text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
   return '<div class="copy">' + escapeText(text) + '</div>';
 }
+function guide(s, day) {
+  const d = s.detail, h = s.hike;
+  const rows = [
+    ['导航', d.navigation], ['停车', d.parking], ['门票与预约', d.ticket],
+    ['出发', d.departure], ['避峰', d.crowds], ['洗手间与休息', d.facilities],
+    ['无麸质 × 低 FODMAP 点餐', d.meal], ['随车补给 · 约 300 千卡', s.snack + '。核对无麸质标识，按耐受分次吃，熟蛋用冷藏包。'],
+    ['Plan B', d.planB]
+  ];
+  if (h) rows.splice(0,0, ['徒步估算', `${h.route}。约 ${h.km} km，爬升 ${h.up} m，${h.time}，${h.surface}。雨后湿滑风险${h.slip}`]);
+  const warnings = [s.verify && '先核开放', strenuous(s) && '体力门槛高', h && mode(day) === 'wet' && '雨天不走', s.end && day.date > s.end && '活动已结束'].filter(Boolean);
+  return `<details class="guide">
+    <summary><b>${escapeText(s.name)}</b><small>${kinds[s.type]} · ${escapeText(drive(s))}</small>
+    <small>${escapeText(s.effort)} · 洗手间${escapeText(s.toilet)}</small>
+    ${warnings.length ? '<small class="low">' + warnings.join(' · ') + '</small>' : ''}</summary>
+    <p>${escapeText(s.highlight)}</p>
+    ${s.start ? `<p>${escapeText(s.start)} 至 ${escapeText(s.end)} · ${escapeText(s.schedule)}
+      <a href="${escapeText(s.source)}" target="_blank" rel="noopener noreferrer">查活动来源</a></p>` : ''}
+    <dl>${rows.map(([k,v]) => `<dt>${k}</dt><dd>${escapeText(v)}</dd>`).join('')}</dl>
+    </details>`;
+}
+
+function weekendBlock(w, asOf) {
+  if (!w?.spots) return section('周末游玩', '', optional(w, '等待清单更新'));
+  const options = Object.entries(kinds).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+  return section('伴侣周末出游作战室', '清单 ' + short(w.updated), `
+    <div id="wishes" class="weekNote"></div>
+    <div class="weekNote"><strong>体感提醒 · 截至 ${short(asOf)}</strong>${w.notes.map(n => '<p>' + escapeText(n) + '</p>').join('')}
+      ${w.memo ? optional(w.memo, '') : ''}</div>
+    <div id="weekDays" class="row"></div>
+    <p id="weekWeather" aria-live="polite"></p>
+    <div class="weekFilters">
+      <select id="ring" aria-label="自驾圈层"><option value="">所有车程</option><option value="15">15 分钟内</option><option value="60">15 分钟至 1 小时</option><option value="120">1 至 2 小时</option></select>
+      <select id="kind" aria-label="游玩类型"><option value="">所有类型</option>${options}</select>
+    </div>
+    <p id="weekCount" aria-live="polite"></p><div id="guides"></div>
+    <p class="legend">路线为短线规划估算，车程不含换乘。出发前核对目的地天气、限行、开放和票价，导航超过两小时就换近线。停车预留为预算。</p>
+  `, 'weekend');
+}
+
+function initWeekend(w) {
+  if (!w?.spots) return;
+  const host = $('guides');
+  let days = weekendDates().map((date,i) => ({date, label:i ? '周日' : '周六'}));
+  let day = preferred(days), status = '预报读取中', chosen = false;
+  const byId = new Map(w.spots.map(s => [s.id,s]));
+  const wishes = w.wishes.filter(v => v.date >= today());
+  $('wishes').innerHTML = '<strong>💛 她想去</strong>' + (wishes.map(v => {
+    const s = byId.get(v.spotId);
+    return `<div>${escapeText(v.date)} · ${escapeText(s?.name || v.spotName || v.spotId)}
+      ${v.note ? '<p>' + escapeText(v.note) + '</p>' : ''}${s ? guide(s, {date:v.date}) : '<p>已移出当前清单，先核实开放情况。</p>'}</div>`;
+  }).join('') || '<p>还没有同步到接下来的出游心愿。</p>');
+  function draw() {
+    const recommended = preferred(days);
+    $('weekDays').innerHTML = days.map((d,i) => `<button data-slot="${i}" aria-pressed="${day === d}" ${d.date < today() ? 'disabled' : ''}>
+      <b>${d.label} · ${short(d.date)}</b><small>${summary(d)}</small><small>${windowFor(d)}</small></button>`).join('');
+    $('weekWeather').textContent = '余杭 · Open-Meteo · ' + status + '。' + (recommended.code != null ? '建议' + recommended.label + '。' : '') + advice[mode(day)];
+    const spots = rank(w.spots, day, w.rest).filter(s => (!$('ring').value || s.ring === +$('ring').value) &&
+      (!$('kind').value || s.type === $('kind').value));
+    $('weekCount').textContent = day.label + '可选 ' + spots.length + ' 条 · 全库 ' + w.spots.length + ' 条';
+    const open = new Set([...host.querySelectorAll('details[open]')].map(el => el.dataset.id));
+    host.innerHTML = spots.map(s => guide(s,day)).join('') || '<p>当天没有匹配的去处，试试其他条件。</p>';
+    [...host.children].forEach((el,i) => {
+      if (!spots[i]) return;
+      el.dataset.id = spots[i].id;
+      el.open = open.has(spots[i].id);
+    });
+  }
+  $('ring').onchange = $('kind').onchange = draw;
+  $('weekDays').onclick = e => {
+    const btn = e.target.closest('button');
+    if (btn) { chosen = true; day = days[btn.dataset.slot]; draw(); }
+  };
+  draw();
+  forecast().then(f => {
+    if (!host.isConnected) return;
+    days = f.days;
+    status = f.status;
+    day = (chosen && days.find(d => d.date === day.date)) || preferred(days);
+    draw();
+  });
+}
+
 function render(data) {
   const end = today();
   const days = data.days.filter(day => day.date <= end);
@@ -120,7 +202,7 @@ function render(data) {
   const exercise = active.map(d => `<div class="row item"><strong>${short(d.date)}</strong><span>练前 · ${snack(d.preSnack)}</span><span>练后 · ${snack(d.postSnack)}</span></div>`).join('');
   const triggers = data.triggers.map(([name, n]) => `<div class="row item"><span>${escapeText(name)}</span><b>${n} 次</b></div>`).join('');
   const alerts = data.alerts.map(text => '<div class="item">' + escapeText(text) + '</div>').join('');
-  $('board').innerHTML = `<div class="intro"><h1>她的健康手记</h1><p>${short(end)} 今天 · ${days.length ? '最近记录 ' + short(days.at(-1).date) : '等待第一条记录'}</p></div>`
+  $('board').innerHTML = `<div class="intro"><h1>她的健康手记</h1>${data.weekend?.spots ? '<button id="jumpWeekend">查看周末出游攻略 ↓</button>' : ''}<p>${short(end)} 今天 · ${days.length ? '最近记录 ' + short(days.at(-1).date) : '等待第一条记录'}</p></div>`
     + nutrition(week)
     + section('预警列表', '更新于 ' + short(data.asOf), alerts || '<p>已有记录中暂无预警</p>', alerts ? 'warning' : '')
     + weight(days, fortnight)
@@ -128,7 +210,9 @@ function render(data) {
     + section('疑似诱因', '全部记录 · 仅供观察', triggers || '<p>暂无</p>')
     + section('运动与加餐', '近 7 天有运动记录 ' + active.length + ' 天', exercise || '<p>暂无运动记录</p>')
     + section('每周小结', '', optional(data.weeklySummary, '暂无'))
-    + section('周末游玩', '', optional(data.weekend, '即将上线'));
+    + weekendBlock(data.weekend, data.asOf);
+  initWeekend(data.weekend);
+  if ($('jumpWeekend')) $('jumpWeekend').onclick = () => document.querySelector('.weekend').scrollIntoView();
   $('board').onclick = event => {
     const button = event.target.closest('button[data-day]');
     if (!button) return;

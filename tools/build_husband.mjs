@@ -3,6 +3,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cli, localDir, root, readKeys, parse, publish } from './crypto.mjs';
 
+import { kinds } from '../weekend.mjs';
+
 const dayMs = 86400000;
 const offset = (date, n) => new Date(Date.parse(date) + n * dayMs).toISOString().slice(0, 10);
 const today = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
@@ -102,12 +104,58 @@ export function summarize(text, asOf = today()) {
     weeklySummary, weekend, alerts: alertsFor(days, asOf) };
 }
 
+export function buildWeekend(data, catalog, details, input = []) {
+  const wishes = Array.isArray(input) ? input : input?.wishes;
+  if (!Array.isArray(wishes) || wishes.some(w => typeof w?.spotId !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(w.date) || !Number.isFinite(Date.parse(w.date)) || offset(w.date,0) !== w.date)) {
+    throw Error('周末心愿需要包含 spotId 和有效日期的数组');
+  }
+  const fields = ['navigation','parking','ticket','departure','crowds','facilities','meal','planB'];
+  const ids = new Set();
+  const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && offset(d,0) === d;
+  if (!validDate(catalog.updated) || !catalog.spots?.length) throw Error('周末清单缺少有效更新时间或去处');
+  const spots = catalog.spots.map((s,i) => {
+    if (!/^[a-z0-9-]+$/.test(s.id || '') || ids.has(s.id) || !Object.hasOwn(kinds,s.type) ||
+        ![s.name,s.highlight,s.toilet,s.rest,s.effort,s.snack].every(v => typeof v === 'string' && v.trim()) ||
+        ![s.km,s.minutes].every(v => Number.isFinite(v) && v > 0) || s.minutes > 120 ||
+        s.ring !== (s.minutes <= 15 ? 15 : s.minutes <= 60 ? 60 : 120) ||
+        (s.type === 'event' && (!validDate(s.start) || !validDate(s.end) || s.start > s.end || !s.schedule || !/^https:\/\//.test(s.source))) ||
+        (s.type === 'hiking' && (!s.hike?.route || !Number.isFinite(s.hike.km) || !Number.isFinite(s.hike.up) ||
+          !s.hike.time || !s.hike.surface || !s.hike.slip))) throw Error('周末清单第 ' + (i+1) + ' 条字段有误或 ID 重复');
+    ids.add(s.id);
+    const detail = details[s.id];
+    if (!fields.every(k => typeof detail?.[k] === 'string' && detail[k].trim())) throw Error(s.id + ' 缺少完整本地攻略');
+    return { ...s, detail };
+  });
+  const week = data.days.filter(d => d.date >= offset(data.asOf,-6) && d.date <= data.asOf);
+  const low = week.filter(d => !d.partial && d.kcal != null && d.kcal < 1500).length;
+  const bloat = week.flatMap(d => d.gutLogs).filter(l => l.unwell && /胀/.test(l.feeling)).length;
+  const notes = [];
+  if (low) notes.push('近 7 天有 ' + low + ' 天完整记录低于 1500 千卡，周末不安排高强度爬山，优先平路休闲。');
+  if (bloat) notes.push('近 7 天记录胀气 ' + bloat + ' 次，优先选洗手间方便、能随时返回的路线。');
+  if (!notes.length) notes.push('先问今天的体感，再定行程。未记录的日子不作判断。');
+  return { updated: catalog.updated, spots, notes, rest: !!(low || bloat), memo: data.weekend,
+    wishes: wishes.map(({ date, spotId, spotName, note }) => ({ date, spotId, spotName, note }))
+      .sort((a,b) => b.date.localeCompare(a.date)) };
+}
+
+async function readWeekend(data) {
+  const read = async path => parse(await readFile(path, 'utf8'), path);
+  const wishes = await read(join(localDir, 'weekend_wishes.json')).catch(err => {
+    if (err.code === 'ENOENT') return [];
+    throw err;
+  });
+  return buildWeekend(data, await read(join(root, 'weekend.json')),
+    await read(join(localDir, 'weekend_detail.json')), wishes);
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await cli(`node tools/build_husband.mjs  汇总 ~/.local/share/tianshiyun/health_log.jsonl 并加密至 husband/data.enc.json。
 同日 kcal / protein 按增量相加，晨重和布尔字段取当日最后一次填写。部分日填 partial:true，补全后填 false。
-加餐用 preSnack / postSnack 布尔值。weeklySummary / weekend 取最后提供的值，用 null 清空。`, async () => {
+加餐用 preSnack / postSnack 布尔值。weeklySummary / weekend 备注取最后提供的值，用 null 清空。需要 weekend.json 和本机 weekend_detail.json，可选 weekend_wishes.json。`, async () => {
     const path = join(root, 'husband/data.enc.json');
     const data = summarize(await readFile(join(localDir, 'health_log.jsonl'), 'utf8'));
+    data.weekend = await readWeekend(data);
     // One random salt per dashboard keeps a remembered derived key valid across rebuilds.
     // AES-GCM still uses a fresh 96-bit IV for every publication.
     let salt;

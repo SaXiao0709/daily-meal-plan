@@ -18,5 +18,36 @@ const privateData = (() => {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.ct));
     return JSON.parse(new TextDecoder().decode(plain));
   }
-  return { derive, open };
+  // Prefer fragment links. A query is already visible to the host on first navigation.
+  function inboxLink(url) {
+    const hash = new URLSearchParams(url.hash.slice(1).replace(/\+/g, '%2B'));
+    const query = new URLSearchParams(url.search.slice(1).replace(/\+/g, '%2B'));
+    const key = hash.get('k') ?? query.get('k');
+    let sync = '';
+    try {
+      const channel = new URL(hash.get('sync') || query.get('sync'));
+      if (channel.protocol === 'https:' && !channel.username && !channel.password) sync = channel.href;
+    } catch {}
+    for (const [part, params] of [['hash', hash], ['search', query]]) {
+      if (!params.has('k') && !params.has('sync')) continue;
+      params.delete('k');
+      params.delete('sync');
+      url[part] = params.toString();
+    }
+    return { key, sync };
+  }
+  function parsePaste(text) {
+    const value = text.trim();
+    if (/^[\w-]{43}$/.test(value)) return { key: value, sync: '' };
+    // Keep the channel and key from the same link, even in a forwarded conversation.
+    for (const token of value.match(/(?:https?:\/\/|[?#])[^\s<>"'\u3000-\u9fff，！？；：（）【】“”‘’…]+/gi) || []) {
+      try {
+        const url = new URL(token.replace(/&amp;/g, '&').replace(/[.,!;)\]]+$/, ''), 'https://localhost/');
+        const link = inboxLink(url);
+        if (/^[\w-]{43}$/.test(link.key)) return link;
+      } catch {}
+    }
+    return null;
+  }
+  return { derive, open, inboxLink, parsePaste };
 })();

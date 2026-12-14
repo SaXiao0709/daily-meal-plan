@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -227,6 +228,24 @@
   .spin svg.i { animation: spin .8s linear infinite; }
 
   /* Inbox */
+  .unlock-card, .reply-wait, .gut-send {
+    background: var(--sage-mist); border-radius: 16px; padding: 14px;
+    font-size: 13px; line-height: 1.65; color: var(--sage-ink); overflow-wrap: anywhere;
+  }
+  .unlock-card .text-input { margin: 12px 0 9px; background: var(--card); font-size: 16px; }
+  .unlock-card button { width: 100%; }
+  .unlock-note { color: var(--clay-deep); font-size: 12.5px; }
+  .unlock-note:not(:empty) { margin-top: 9px; }
+  .reply-wait:not([hidden]), .gut-send:not([hidden]) { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .gut-send { scroll-margin-bottom: calc(var(--tabbar-h) + var(--safe-b) + 32px); padding: 10px 12px; justify-content: space-between; font-size: 12px; }
+  .gut-send button { flex: none; border-radius: 12px; font-size: 12.5px; padding: 11px 10px; }
+  .reply-wait { background: var(--clay-mist); color: var(--ink-2); }
+  .reply-wait img { border-radius: 50%; flex: none; align-self: flex-start; margin-top: 3px; }
+  .reply-wait.writing img { animation: breathe 2s ease-in-out infinite; }
+  .reply-wait strong { display: block; font-size: 14px; color: var(--clay-deep); }
+  .reply-wait small { display: block; margin-top: 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .msg-card.fresh .msg-body { animation: replyIn 1.8s var(--ease-out); }
+  @keyframes replyIn { from { opacity: .55; background: var(--clay-mist); transform: translateY(5px); } }
   .msg-card { position: relative; padding: 2px 0 14px 18px; margin-bottom: 4px; }
   .msg-card::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 0; width: 1.5px; background: linear-gradient(var(--sage-soft), rgba(229,235,223,0)); }
   .msg-card::after { content: ""; position: absolute; left: 0; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2.5px solid var(--sage); }
@@ -730,7 +749,7 @@
     <div class="hero-top">
       <div class="brand">
         <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="" width="30" height="30" draggable="false" />
-        <div class="brand-name">天使云的小世界<span class="brand-ver num">v3.8</span></div>
+        <div class="brand-name">天使云的小世界<span class="brand-ver num">v3.8.1</span></div>
       </div>
       <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
     </div>
@@ -808,6 +827,10 @@
         </div>
         <div class="gut-tl-head"><span class="field-label">今日肠胃时间轴</span><span class="num" id="gutTlCount"></span></div>
         <div class="gut-tl" id="gutTimeline"></div>
+        <div class="gut-send" id="gutSend" hidden>
+          <span id="gutSendText"></span>
+          <button class="btn-primary" onclick="sendDiaryChat()">立即发给 AI →</button>
+        </div>
         <div class="quick-prompts">
           <button class="qp" onclick="fillDiary('今天吃了：早饭 ，午饭 ，晚饭 ，零食 ')"><svg class="i"><use href="#i-bowl"/></svg>填今日三餐模板</button>
           <button class="qp" onclick="fillDiary('我在山姆看到一个零食，配料表是：，我能吃吗？')"><svg class="i"><use href="#i-cart"/></svg>问山姆零食能不能吃</button>
@@ -839,7 +862,23 @@
           <h3><span class="h-ico"><svg class="i"><use href="#i-sparkle"/></svg></span>健康助手的回复</h3>
           <button class="btn-ghost sm" id="inboxRefreshBtn" onclick="refreshInbox(true)"><svg class="i"><use href="#i-refresh"/></svg>刷新回复</button>
         </div>
-        <div id="inboxList"></div>
+        <div id="inboxList">
+          <div class="reply-wait" id="replyWait" hidden>
+            <img src="./assets/lulu/lulu_12.jpg" width="40" height="40" alt="" />
+            <div>
+              <strong id="waitTitle" role="status"></strong>
+              <span id="waitHint"></span>
+              <small><span id="sentSummary"></span><span id="waitTime"></span></small>
+            </div>
+          </div>
+          <div class="unlock-card" id="unlockCard" hidden>
+            为保护你的饮食与健康隐私，回复已加密保护。只需把老公发你的专属链接（或整段微信消息）粘贴到下方点一次解锁，这台设备就会永久记住啦～
+            <input class="text-input" id="unlockInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="专属链接、微信消息或解锁密钥" placeholder="长按粘贴链接、微信消息或密钥" />
+            <button class="btn-primary" id="unlockBtn" onclick="pasteUnlock()">🔓 粘贴并立即解锁</button>
+            <div class="unlock-note" id="unlockNote" role="status"></div>
+          </div>
+          <div id="inboxMessages"></div>
+        </div>
       </div>
     </section>
 
@@ -962,7 +1001,7 @@
     <p id="tripFoot"></p>
   </div>
 </dialog>
-<script src="./unlock.js"></script>
+<script src="./unlock.js?v=3.8.1"></script>
 <script>
 // 使用本地日期（而非 UTC），避免国内早上 8 点前日期错位
 function localDateKey(d) {
@@ -1033,35 +1072,51 @@ let selectedFbTags = new Set();
 let justToggled = null;
 let justAddedCatalog = null;
 
-// Both credentials travel in the fragment, never in a request query.
 let inboxKey = '';
+try { inboxKey = localStorage.getItem('inboxKey') || ''; } catch {}
+let pendingLink = null;
 let inboxStatus = '';
+const badLink = '没识别到正确的解锁链接/密钥，请检查是否复制完整';
 function checkMagicBind() {
-  const params = new URLSearchParams(location.hash.slice(1).replace(/\+/g, '%2B'));
-  if (params.has('k') || params.has('sync')) {
-    history.replaceState(null, '', location.pathname + location.search);
-  }
-  const url = (params.get('sync') || '').trim();
-  if (/^https?:\/\//i.test(url)) {
-    try {
-      localStorage.setItem(WEBHOOK_KEY, url);
-      setTimeout(() => showToast('已自动绑定 AI 双向互动通道！'), 350);
-    } catch {}
-  }
-  const key = params.get('k');
-  if (/^[\w-]{43}$/.test(key)) {
-    inboxKey = key;
-    INBOX_DATA = null;
-    inboxStatus = '';
-    try { localStorage.setItem('inboxKey', key); } catch {}
-  } else {
-    try { inboxKey = localStorage.getItem('inboxKey') || ''; } catch {}
+  const url = new URL(location.href);
+  const link = privateData.inboxLink(url);
+  if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+  if (link.key !== null) {
+    if (/^[\w-]{43}$/.test(link.key)) pendingLink = link;
+    else inboxStatus = badLink;
+  } else if (link.sync) {
+    // A channel-only link has no key to authenticate it. Let the user verify it first.
+    goBind();
+    document.getElementById('webhookInput').value = link.sync;
+    showToast('请核对通道地址，确认后点「保存通道」');
   }
 }
-checkMagicBind();
+async function pasteUnlock() {
+  const input = document.getElementById('unlockInput');
+  const btn = document.getElementById('unlockBtn');
+  btn.disabled = true;
+  try {
+    let text = input.value.trim();
+    input.value = '';
+    if (!text && navigator.clipboard?.readText) {
+      try { text = await navigator.clipboard.readText(); } catch {}
+    }
+    const link = privateData.parsePaste(text);
+    if (!link) {
+      inboxStatus = text ? badLink : '请长按输入框粘贴专属链接，再点解锁～';
+      renderInbox();
+      input.focus();
+      return;
+    }
+    input.blur();
+    pendingLink = link;
+    inboxStatus = '正在解锁助手回复…';
+    renderInbox();
+    await refreshInbox(false);
+  } finally { btn.disabled = false; }
+}
 window.addEventListener('hashchange', () => {
   checkMagicBind();
-  renderInbox();
   refreshInbox(false);
 });
 
@@ -1090,7 +1145,7 @@ function targets() {
 
 function showToast(msg) {
   const el = document.getElementById('toast');
-  document.getElementById('toastTxt').textContent = clean(msg);
+  document.getElementById('toastTxt').textContent = msg;
   el.classList.add('show');
   clearTimeout(window._tt);
   window._tt = setTimeout(() => el.classList.remove('show'), 2800);
@@ -1484,8 +1539,84 @@ async function postWebhook(payload) {
   return { ok: false, reason: 'http' };
 }
 
-function scheduleAutoRefresh() {
-  setTimeout(() => { refreshInbox(false); refreshData(false); }, 35000);
+let replyWait = null;
+const replyCard = document.getElementById('replyWait');
+function menuStamp(data) {
+  return data && JSON.stringify([data.lastUpdated, data.days]);
+}
+function sentSummary(payload) {
+  if (payload.type === 'generate_menu') return '定制菜谱 · ' + payload.boughtIngredients.length + ' 种食材';
+  if (payload.type === 'checkin') return '菜谱打卡 · ' + payload.mealsChecked.length + ' 餐';
+  if (payload.type === 'feedback') return '吐槽 · ' + payload.message;
+  const feeling = GUT_SHORT[payload.gutFeeling] || payload.gutFeeling;
+  return [payload.gutLogs.length ? feeling : '', payload.hasImage ? '照片' : '',
+    payload.morningWeightKg ? '晨起体重' : '', payload.message].filter(Boolean).join(' · ');
+}
+async function sendForReply(payload) {
+  const wait = {
+    prevTopMsgId: INBOX_DATA?.messages[0]?.id,
+    prevLastReplyAt: INBOX_DATA?.lastReplyAt,
+    hasInbox: !!INBOX_DATA,
+    menu: payload.type === 'generate_menu',
+    prevMenu: payload.type === 'generate_menu' ? menuStamp(APP_DATA) : null
+  };
+  // An isolated PWA may be bound but locked. Capture the ciphertext before sending
+  // so unlocking during the wait can distinguish an old reply from a new one.
+  if (!INBOX_DATA && getWebhook()) {
+    wait.baseline = readLatest('agent_inbox.enc.json').catch(() => null);
+  }
+  const res = await postWebhook(payload);
+  if (!res.ok) return res;
+  clearInterval(replyWait?.timer);
+  replyWait = wait;
+  wait.started = Date.now();
+  wait.pollNumber = 0;
+  replyCard.hidden = false;
+  replyCard.classList.add('writing');
+  replyCard.querySelector('img').src = document.getElementById('luluImg').src;
+  document.getElementById('waitTitle').textContent = res.opaque ? '消息已提交，正在等噜噜回复…' : '噜噜已收到，正在认真写回复…';
+  document.getElementById('waitHint').textContent = '分析和加密推送通常需 45–90 秒，回复会自动显示。';
+  const summary = Array.from(sentSummary(payload).replace(/\s+/g, ' '));
+  document.getElementById('sentSummary').textContent = hhmm(new Date()) + ' · ' + summary.slice(0, 22).join('') + (summary.length > 22 ? '…' : '');
+  if (!document.getElementById('panel-diary').classList.contains('active')) {
+    switchTab('diary', document.querySelector('.tab-btn'));
+  }
+  // Wait for the photo preview and quick-send bar to collapse before positioning the card.
+  requestAnimationFrame(() => {
+    if (wait === replyWait) replyCard.closest('.box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  tickReply();
+  wait.timer = setInterval(tickReply, 1000);
+  return res;
+}
+function tickReply() {
+  const wait = replyWait;
+  if (!wait || wait.expired) return;
+  const now = Date.now();
+  const seconds = Math.floor((now - wait.started) / 1000);
+  if (seconds >= 180) {
+    clearInterval(wait.timer);
+    wait.expired = true;
+    replyCard.classList.remove('writing');
+    document.getElementById('waitTitle').textContent = '还在等噜噜的回复';
+    document.getElementById('waitHint').textContent = '云端页面可能还在打包路上，稍等半分钟点右上角「刷新回复」即可看到～';
+    document.getElementById('waitTime').textContent = '';
+    return;
+  }
+  document.getElementById('waitTime').textContent = ' · 已等待 ' + seconds + 's';
+  const pollNumber = Math.floor(seconds / 8);
+  if (pollNumber <= wait.pollNumber) return;
+  wait.pollNumber = pollNumber;
+  refreshInbox(false, wait);
+  if (wait.menu) refreshData(false, wait);
+}
+function finishReply(menuOnly = false) {
+  if (!replyWait) return;
+  clearInterval(replyWait.timer);
+  replyWait = null;
+  replyCard.hidden = true;
+  document.getElementById('sentSummary').textContent = '';
+  showToast(menuOnly ? '✨ 专属菜谱更新啦，去「本周菜谱」看看吧！' : '✨ 健康助手给你回消息啦！');
 }
 
 // 按钮发送中的轻量 loading 态（不改变业务逻辑）
@@ -1510,13 +1641,14 @@ async function sendDiaryChat() {
     hasImage: !!diaryImage
   };
   if (diaryImage) payload.imageBase64 = diaryImage.dataUrl;
-  const res = await withBusy(document.getElementById('sendBtn'), () => postWebhook(payload));
+  const sentGutId = gutSendId;
+  const res = await withBusy(document.getElementById('sendBtn'), () => sendForReply(payload));
   if (!res) return;
   if (res.ok) {
-    document.getElementById('diaryInput').value = '';
-    if (diaryImage) { diaryImage = null; renderPhoto(); }
-    showToast('已发给 AI！约 30 秒后点「刷新回复」看分析');
-    scheduleAutoRefresh();
+    const input = document.getElementById('diaryInput');
+    if (input.value.trim() === text) input.value = '';
+    if (diaryImage && diaryImage.dataUrl === payload.imageBase64) { diaryImage = null; renderPhoto(); }
+    if (gutSendId === sentGutId) { gutSendId = null; renderGutSend(); }
   } else if (res.reason === 'no_url') {
     showToast('请先在「扫雷吐槽」页绑定回传通道，或点复制发微信');
     goBind();
@@ -1538,12 +1670,9 @@ async function requestCustomMenu() {
     boughtIngredients: list,
     extraIngredients: extra
   };
-  const res = await withBusy(document.getElementById('genMenuBtn'), () => postWebhook(payload));
-  if (!res) return;
-  if (res.ok) {
-    showToast('已发给 AI 定制本周菜谱！约 40 秒后去「本周菜谱」刷新查看');
-    scheduleAutoRefresh();
-  } else if (res.reason === 'no_url') {
+  const res = await withBusy(document.getElementById('genMenuBtn'), () => sendForReply(payload));
+  if (!res || res.ok) return;
+  if (res.reason === 'no_url') {
     showToast('请先绑定通道，我就能直接把定制菜谱推到你手机上！');
     goBind();
   } else {
@@ -1565,23 +1694,22 @@ async function syncMenuCheckin() {
     gutLogs: gutLogsPayload(),
     mealsChecked: mealsDone
   };
-  const res = await postWebhook(payload);
-  if (res.ok) { showToast('今日菜谱打卡已同步！'); scheduleAutoRefresh(); }
-  else { showToast('请先绑定互动通道'); goBind(); }
+  const res = await sendForReply(payload);
+  if (res.reason === 'no_url') { showToast('请先绑定互动通道'); goBind(); }
+  else if (!res.ok) showToast('打卡发送失败，请稍后再试');
 }
 
 async function submitFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
   const tags = Array.from(selectedFbTags);
   if (!text && !tags.length) { showToast('先选标签或写两句吐槽吧～'); return; }
-  const res = await postWebhook({ type: 'feedback', date: TODAY_KEY, appVersion: '3.2.2', tags, message: text || tags.join('、') });
+  const res = await sendForReply({ type: 'feedback', date: TODAY_KEY, appVersion: '3.8.1', tags, message: text || tags.join('、') });
   if (res.ok) {
     document.getElementById('fbText').value = '';
     selectedFbTags.clear();
     document.querySelectorAll('.fb-tag').forEach(el => el.classList.remove('active'));
-    showToast('吐槽已收到！AI 会马上针对性改版');
-    scheduleAutoRefresh();
-  } else { showToast('请先绑定互动通道或点“复制发微信”'); }
+  } else if (res.reason === 'no_url') { showToast('请先绑定互动通道或点“复制发微信”'); goBind(); }
+  else showToast('吐槽发送失败，请稍后再试');
 }
 
 function copyText(t) {
@@ -1614,6 +1742,13 @@ function copyFeedback() {
 const GUT_TONE = { '很舒服': 'green', '轻微胀气': 'amber', '胃顶着难受': 'red', '肠胃不适': 'red' };
 const GUT_SHORT = { '胃顶着难受': '胃顶难受' };
 let gutEditingId = null;
+let gutSendId = null;
+function renderGutSend() {
+  const log = state.gutLogs.find(item => item.id === gutSendId);
+  document.getElementById('gutSend').hidden = !log;
+  if (log) document.getElementById('gutSendText').textContent =
+    '已记下 ' + log.time + ' ' + (GUT_SHORT[log.feeling] || log.feeling) + '，要现在发给 AI 看看吗？';
+}
 function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function sortedGutLogs() { return state.gutLogs.slice().sort((a, b) => String(a.time).localeCompare(String(b.time))); }
 function syncLatestGut() { const l = sortedGutLogs(); state.gut = l.length ? l[l.length - 1].feeling : ''; }
@@ -1621,10 +1756,10 @@ function addGut(val, btn) {
   const log = { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), time: hhmm(new Date()), feeling: val, note: '' };
   state.gutLogs.push(log);
   syncLatestGut(); saveState(); haptic();
-  gutEditingId = log.id;
+  gutSendId = gutEditingId = log.id;
   renderGut();
   if (btn) { btn.classList.remove('just'); void btn.offsetWidth; btn.classList.add('just'); }
-  showToast('已记下 ' + log.time + ' ' + (GUT_SHORT[val] || val) + '，可补一句备注');
+  document.getElementById('gutSend').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function toggleGutEdit(id) { gutEditingId = gutEditingId === id ? null : id; haptic(); renderGut(); }
 function updateGutLog(id, field, value) {
@@ -1632,7 +1767,7 @@ function updateGutLog(id, field, value) {
   if (!l) return;
   if (field === 'time') { if (!/^\d{2}:\d{2}$/.test(value)) return; l.time = value; }
   else l.note = String(value || '').slice(0, 40);
-  syncLatestGut(); saveState();
+  syncLatestGut(); saveState(); renderGutSend();
 }
 function deleteGutLog(id) {
   state.gutLogs = state.gutLogs.filter(x => x.id !== id);
@@ -1647,6 +1782,7 @@ function gutLogsText() {
 }
 function gutLogsPayload() { return sortedGutLogs().map(x => ({ id: x.id, time: x.time, feeling: x.feeling, note: x.note || '' })); }
 function renderGut() {
+  renderGutSend();
   const logs = sortedGutLogs();
   const counts = {};
   logs.forEach(l => { counts[l.feeling] = (counts[l.feeling] || 0) + 1; });
@@ -2153,19 +2289,21 @@ function renderIngredients() {
     </div>`).join('') : `<div class="empty">没找到「${esc(q)}」<br/>可以去「饮食互动」直接问 AI 能不能吃</div>`;
 }
 
-function renderInbox() {
-  const el = document.getElementById('inboxList');
+function renderInbox(fresh = false) {
+  const el = document.getElementById('inboxMessages');
+  const unlocking = !INBOX_DATA && (pendingLink || inboxKey) && !inboxStatus;
+  document.getElementById('unlockCard').hidden = !!(INBOX_DATA || unlocking);
+  document.getElementById('unlockNote').textContent = inboxStatus;
   if (!INBOX_DATA) {
-    const msg = inboxKey ? inboxStatus || '正在解锁助手回复…' : '请用专属链接打开一次，解锁助手回复';
-    el.innerHTML = '<div class="empty">' + esc(msg) + '</div>';
+    el.innerHTML = unlocking ? '<div class="empty">正在解锁助手回复…</div>' : '';
     return;
   }
   if (!INBOX_DATA.messages.length) {
     el.innerHTML = `<div class="empty"><svg viewBox="0 0 64 64" fill="none" stroke="#B9AE9C" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="32" r="26" fill="#F0F3EB" stroke="none"/><path d="M20 34h24a12 12 0 0 1-24 0Z" fill="#FFFCF7"/><path d="M28 27c-1-3 .5-5.5 3-7 1.5 2.5 1.5 5-.5 7"/></svg><div>暂无回复，发一条今天的饮食记录试试吧！</div></div>`;
     return;
   }
-  el.innerHTML = INBOX_DATA.messages.map(m => `
-    <div class="msg-card">
+  el.innerHTML = INBOX_DATA.messages.map((m, i) => `
+    <div class="msg-card${fresh && i === 0 ? ' fresh' : ''}">
       <div class="msg-top"><span class="msg-title">${esc(clean(m.title))}</span><span class="msg-time">${esc(m.time)}</span></div>
       <div class="msg-body">${esc(clean(m.body))}</div>
       ${m.tip ? `<div class="msg-tip">${ico('i-bulb')}<span>${esc(clean(m.tip))}</span></div>` : ''}
@@ -2188,49 +2326,121 @@ function renderAll() {
   renderPantry();
   renderMenu();
   renderIngredients();
-  renderInbox();
 }
 
 function setSpin(id, on) { const b = document.getElementById(id); if (b) b.classList.toggle('spin', on); }
-function refreshData(manual) {
+// Bound each request to one poll interval. Ignore stale responses after a retry or another send.
+async function readLatest(path) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch('./' + path + '?t=' + Date.now(), { cache: 'no-store', signal: controller.signal });
+    if (!response.ok) throw new Error('fetch');
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+// Menu and inbox may arrive in either order for one send. Apply both, unless superseded.
+function outdatedPoll(poll) {
+  return poll && (poll.expired || (replyWait && poll !== replyWait));
+}
+let menuRequest = 0;
+async function refreshData(manual, poll) {
+  const request = ++menuRequest;
   if (manual) setSpin('menuRefreshBtn', true);
-  fetch('./data.json?t=' + Date.now()).then(r => r.json()).then(d => {
-    APP_DATA = d;
+  try {
+    const data = await readLatest('data.json');
+    if (request !== menuRequest || outdatedPoll(poll)) return;
+    if (!Array.isArray(data.days)) throw new Error('menu');
+    const stamp = menuStamp(data);
+    if (poll && stamp === menuStamp(APP_DATA)) return;
+    APP_DATA = data;
     initPantryCatalog(false);
     renderAll();
-    if (manual) showToast('已拉取最新菜谱与食材库');
-  }).catch(() => { if (manual) showToast('网络开小差了，稍后再试'); })
-    .finally(() => setSpin('menuRefreshBtn', false));
-}
-async function refreshInbox(manual) {
-  const key = inboxKey;
-  if (!key) return renderInbox();
-  if (manual) setSpin('inboxRefreshBtn', true);
-  try {
-    const response = await fetch('./agent_inbox.enc.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!response.ok) throw new Error('fetch');
-    const data = await privateData.open(await response.json(), key, 'raw');
-    if (key !== inboxKey) return;
-    if (!Array.isArray(data.messages)) throw new Error('messages');
-    INBOX_DATA = data;
-    renderInbox();
-    if (manual) showToast('已刷新 AI 最新回复');
+    if (replyWait?.menu && replyWait.prevMenu && stamp !== replyWait.prevMenu) finishReply(true);
+    else if (manual) showToast('已拉取最新菜谱与食材库');
+    if (replyWait?.menu) replyWait.prevMenu = stamp;
   } catch {
-    if (key !== inboxKey) return;
-    inboxStatus = '暂时无法解锁，请刷新重试或重新打开专属链接';
+    if (manual) showToast('网络开小差了，稍后再试');
+  } finally { if (manual) setSpin('menuRefreshBtn', false); }
+}
+function rememberLink(link) {
+  pendingLink = null;
+  inboxKey = link.key;
+  document.getElementById('unlockInput').value = '';
+  try {
+    localStorage.setItem('inboxKey', link.key);
+    if (link.sync) localStorage.setItem(WEBHOOK_KEY, link.sync);
+  } catch {
+    showToast('本次已解锁，浏览器未能保存，请保留专属链接');
+    return;
+  }
+  renderSyncStatus();
+  showToast('✅ 已解锁！收到 AI 的最新回复啦');
+}
+let inboxRequest = 0;
+async function refreshInbox(manual, poll) {
+  if (manual && replyWait?.menu) refreshData(false);
+  const link = pendingLink;
+  const key = link?.key || inboxKey;
+  if (!key && !poll) {
     renderInbox();
-    if (manual) showToast(inboxStatus);
-  } finally { setSpin('inboxRefreshBtn', false); }
+    if (manual) document.getElementById('unlockInput').focus();
+    return;
+  }
+  const request = ++inboxRequest;
+  if (manual) setSpin('inboxRefreshBtn', true);
+  let box;
+  try {
+    box = await readLatest('agent_inbox.enc.json');
+    if (request !== inboxRequest || outdatedPoll(poll)) return;
+    if (!key) {
+      if (poll && !(await poll.baseline)) poll.baseline = box;
+      return;
+    }
+    const data = await privateData.open(box, key, 'raw');
+    if (!Array.isArray(data.messages)) throw new Error('messages');
+    const wait = poll || replyWait;
+    if (wait && !wait.hasInbox) {
+      const baseline = await wait.baseline;
+      const previous = baseline && await privateData.open(baseline, key, 'raw').catch(() => null);
+      if (request !== inboxRequest) return;
+      wait.hasInbox = true;
+      wait.prevTopMsgId = (previous || data).messages[0]?.id;
+      wait.prevLastReplyAt = (previous || data).lastReplyAt;
+    }
+    if (request !== inboxRequest || outdatedPoll(poll)) return;
+    const fresh = wait && (data.messages[0]?.id !== wait.prevTopMsgId || data.lastReplyAt !== wait.prevLastReplyAt);
+    inboxStatus = '';
+    if (link) rememberLink(link);
+    if (poll && !link && INBOX_DATA && !fresh) return;
+    INBOX_DATA = data;
+    renderInbox(fresh);
+    if (fresh && wait === replyWait) finishReply();
+    else if (manual && !link) showToast('已刷新 AI 最新回复');
+  } catch {
+    if (request !== inboxRequest || (poll && (poll.expired || poll !== replyWait))) return;
+    if (box) {
+      pendingLink = null;
+      INBOX_DATA = null;
+      inboxStatus = badLink;
+    } else {
+      inboxStatus = '暂时连不上回复，稍后点「刷新回复」再试～';
+    }
+    if (!INBOX_DATA) renderInbox();
+    if (manual || link) showToast(inboxStatus);
+  } finally { if (manual) setSpin('inboxRefreshBtn', false); }
 }
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
+  tickReply();
   const c = loadJSON(WEATHER_KEY, null);
   if (!c || Date.now() - c.ts >= WEATHER_TTL) loadWeather();
 });
 initPantryCatalog(false);
 renderHero();
 renderSyncStatus();
+checkMagicBind();
 renderGut();
 renderPantry();
 renderInbox();

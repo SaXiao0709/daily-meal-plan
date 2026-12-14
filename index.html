@@ -1090,13 +1090,13 @@ function switchTab(name, btn) {
   haptic();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-// ───────── v3.4/v3.5 · 货架消消乐（懒加载 game/ 目录，首页不受影响） ─────────
+// ───────── v3.6 · 货架消消乐（懒加载 game/ 目录，首页不受影响） ─────────
 let shelfGameLoading = null;
 function loadShelfGame() {
   if (window.ShelfGame) return Promise.resolve(window.ShelfGame);
   if (shelfGameLoading) return shelfGameLoading;
   shelfGameLoading = new Promise((resolve, reject) => {
-    const v = '?v=3.5';
+    const v = '?v=3.6';
     const css = document.createElement('link');
     css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
     document.head.appendChild(css);
@@ -1108,15 +1108,22 @@ function loadShelfGame() {
   }).catch(e => { shelfGameLoading = null; throw e; });
   return shelfGameLoading;
 }
+let shelfAudio = null;
 function openShelfGame() {
+  // iOS 要求在点击事件内解锁，不能等懒加载完成后再创建。
+  try {
+    shelfAudio ||= new (window.AudioContext || window.webkitAudioContext)();
+    shelfAudio.resume().catch(() => {});
+  } catch (e) {}
   const btn = document.getElementById('tabPlay');
   haptic();
   if (btn) btn.classList.add('loading');
   loadShelfGame().then(g => {
     if (btn) btn.classList.remove('loading');
-    g.open({ gallery: () => luluAll() });
+    g.open({ audio: shelfAudio, gallery: () => luluAll() });
   }).catch(() => {
     if (btn) btn.classList.remove('loading');
+    if (shelfAudio) shelfAudio.suspend().catch(() => {});
     showToast('小游戏没加载出来，联网后再试一次～');
   });
 }

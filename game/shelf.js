@@ -1,4 +1,4 @@
-/* 天使云的小世界 v3.5 · 货架消消乐（原创、无广告、可离线）
+/* 天使云的小世界 v3.6 · 货架消消乐（原创、无广告、可离线）
  * 玩法：把前排商品挪到别的格子，同一格前排凑齐 3 个相同就消除，后排随即前移。
  * 100 关：关卡由带种子的生成器生成；每关的种子都已在开发时用内置求解器离线验证可解
  * （见 game/tools/verify_levels.js），手机上只按种子摆货，不再现算。
@@ -18,43 +18,39 @@
   const LEVEL_SEEDS = /*SEEDS*/[[112665,20],[15855,20],[547419,22],[1393170,25],[877444,23],[47531,24],[55450,27],[272827,29],[176017,25],[1231226,38],[191855,32],[95045,29],[521880,30],[1367631,29],[1270821,32],[1174011,32],[1077201,37],[1399307,35],[150478,38],[1100958,47],[1423064,39],[1640441,42],[1438902,41],[2703569,41],[3444591,42],[1253201,44],[318559,43],[1059581,45],[229668,47],[1703793,61],[769151,50],[2033818,49],[366073,49],[583450,52],[5932548,52],[2484410,54],[921394,56],[5851576,56],[2193980,58],[22938241,70],[1895631,61],[542073,59],[1492553,63],[1605201,62],[4754990,64],[1935226,63],[8331614,64],[1322690,69],[1016422,68],[8250642,88],[2184279,69],[13084014,73],[2933220,70],[9329608,74],[1587581,73],[1909687,80],[6630411,79],[7476162,83],[2561818,85],[83001609,93],[4358049,83],[2166659,84],[3536055,83],[4381806,86],[10254549,94],[78022131,92],[5452853,95],[6612791,91],[5468691,95],[49672248,107],[44757904,93],[4445158,93],[3405787,95],[2994790,108],[13161422,96],[5314666,107],[36950743,105],[6273065,101],[19895754,108],[163591861,130],[25566958,108],[47986883,110],[48099531,113],[18364414,116],[3081899,112],[77028492,116],[221667160,127],[145327638,114],[10654063,124],[56638013,135],[57483764,121],[81684082,130],[71742746,132],[87460015,128],[7978623,129],[19506732,128],[17524800,132],[3917949,135],[5496803,139],[4247974,153]]/*END*/;
 
   // ───────── 低 FODMAP 安心食材（g：长得像的分到同组，同一关只出现一个） ─────────
-  const SVG_WALNUT = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="21" rx="14" ry="13" fill="#A9774A"/><path d="M20 8.5v25M12 14c3 2 3 5 0 7s-3 5 0 7M28 14c-3 2-3 5 0 7s3 5 0 7" fill="none" stroke="#7A5232" stroke-width="2" stroke-linecap="round"/><ellipse cx="14" cy="15" rx="3" ry="2" fill="#C9986A" opacity=".7"/></svg>';
-  const SVG_MACA = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13" fill="#EED9B0"/><circle cx="20" cy="21" r="13" fill="none" stroke="#C9A877" stroke-width="2"/><circle cx="15" cy="16" r="4" fill="#FFF6E2" opacity=".9"/><path d="M26 27c-1.5 1.5-3.5 2.2-6 2.2" stroke="#C9A877" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
-  const SVG_ZUC = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8.6 30.4c-2.4-2.4-1.6-5.6 1.4-8.2L24.6 9.8c2.8-2.3 6-2.4 7.6-.6 1.7 1.9 1 4.9-1.6 7.2L17 29.6c-2.8 2.4-6.2 2.9-8.4.8Z" fill="#4F7F34"/><path d="M12.5 25.8 27.5 13" fill="none" stroke="#8DBB5E" stroke-width="2" stroke-linecap="round"/><path d="M31.6 9.4c1-1.6 2.3-2.5 3.8-2.8" fill="none" stroke="#7A6A3A" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="29" r="2.4" fill="#E7C55C"/></svg>';
-  const SVG_TOFU = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15.5 20 9l13 6.5v12L20 34 7 27.5Z" fill="#EFE3C4"/><path d="M7 15.5 20 9l13 6.5L20 22Z" fill="#FFF9EA"/><path d="M20 22v12M7 15.5 20 22l13-6.5" fill="none" stroke="#CDB88A" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="26" r="1.3" fill="#D9C79C"/><circle cx="26.5" cy="27" r="1.3" fill="#D9C79C"/></svg>';
   const FOODS = [
-    { name: '草莓', e: '🍓', bg: '#FBE3E1', tip: '低 FODMAP 水果，一次一小把（约 5 颗）刚刚好' },
-    { name: '蓝莓', e: '🫐', bg: '#E2E6F4', g: 'berry', tip: '低 FODMAP，一小碗当加餐很合适' },
-    { name: '橙子', e: '🍊', bg: '#FCE8D2', g: 'citrus', tip: '一次 1 个中等大小，属于安心水果' },
-    { name: '猕猴桃', e: '🥝', bg: '#E6EFD6', tip: '一次 1～2 个小的，还能帮肠道动一动' },
-    { name: '偏青香蕉', e: '🍌', bg: '#FBF1C9', tip: '挑偏硬带点青的，熟透的反而不友好' },
-    { name: '菠萝', e: '🍍', bg: '#F8EDC8', tip: '一小碗是安全量，饭后来几块很清爽' },
-    { name: '鸡蛋', e: '🥚', bg: '#F6EFE3', tip: '优质蛋白，几乎不含 FODMAP' },
-    { name: '米饭团', e: '🍙', bg: '#EEF0EA', g: 'rice', tip: '米饭天然无麸质，馅料避开洋葱就好' },
-    { name: '米饼', e: '🍘', bg: '#F3E4CF', tip: '原味米饼是安心零食，留意配料别有小麦' },
-    { name: '土豆', e: '🥔', bg: '#EFE2CC', tip: '土豆不含 FODMAP，蒸煮烤都友好' },
-    { name: '胡萝卜', e: '🥕', bg: '#FBE1CF', tip: '生熟都是低 FODMAP，放心吃' },
-    { name: '虾', e: '🦐', bg: '#FBE0D8', tip: '海鲜蛋白本身不含 FODMAP，别用蒜蓉就行' },
-    { name: '鱼', e: '🐟', bg: '#DDEBF1', tip: '清蒸鱼很友好，调味用葱绿代替葱白' },
-    { name: '花生', e: '🥜', bg: '#F1E3CC', g: 'nut', tip: '低 FODMAP 坚果，一小把（约 30 颗）' },
-    { name: '黄瓜', e: '🥒', bg: '#E1EEDC', g: 'cuke', tip: '清爽低 FODMAP，凉拌少放蒜' },
-    { name: '核桃', svg: SVG_WALNUT, bg: '#EEE1D2', g: 'nut', tip: '一次约 10 个半边核桃仁是安心量' },
-    { name: '夏威夷果', svg: SVG_MACA, bg: '#F5ECDA', tip: '一次 20 颗以内，香香脆脆' },
-    { name: '硬奶酪', e: '🧀', bg: '#FBF0C8', tip: '切达这类硬奶酪乳糖很低' },
-    { name: '葡萄', e: '🍇', bg: '#ECE0F1', g: 'berry', tip: '一小串（约 1 杯）是安心量' },
-    { name: '哈密瓜', e: '🍈', bg: '#E9F2D8', tip: '一小碗（约 120 克）刚好，别一次吃太多' },
-    { name: '西葫芦', svg: SVG_ZUC, bg: '#E3EEDA', g: 'cuke', tip: '清炒西葫芦很友好，一顿小半根就够' },
-    { name: '菠菜', e: '🥬', bg: '#DFEEDD', tip: '嫩菠菜低 FODMAP，焯一下拌着吃' },
-    { name: '鸡腿', e: '🍗', bg: '#F6E2CC', g: 'meat', tip: '肉类本身不含 FODMAP，腌料别放蒜粉洋葱粉' },
-    { name: '牛肉', e: '🥩', bg: '#F7DCD8', g: 'meat', tip: '牛肉不含 FODMAP，清炖或煎都可以' },
-    { name: '老豆腐', svg: SVG_TOFU, bg: '#F2EEE2', tip: '老豆腐（北豆腐）是低 FODMAP，嫩豆腐要少吃' },
-    { name: '米饭', e: '🍚', bg: '#EDF0F2', g: 'rice', tip: '白米饭是安心主食，一碗刚刚好' },
-    { name: '米粉', e: '🍜', bg: '#F5EAD6', tip: '选纯米做的米粉，汤底别放洋葱蒜' },
-    { name: '番茄', e: '🍅', bg: '#FADCD7', tip: '番茄低 FODMAP，炒蛋煮汤都行' },
-    { name: '螃蟹', e: '🦀', bg: '#FBDCD3', tip: '蟹肉不含 FODMAP，蘸姜醋比蒜蓉更友好' },
-    { name: '茄子', e: '🍆', bg: '#E6DEF0', tip: '一小碗茄子是安心量，少油更舒服' },
-    { name: '甜椒', e: '🫑', bg: '#DDEDD5', tip: '甜椒适量吃没问题，红椒半个刚好' },
-    { name: '柠檬', e: '🍋', bg: '#FBF3C4', g: 'citrus', tip: '挤点柠檬汁调味，代替蒜和洋葱提香' }
+    { name: '草莓', tip: '低 FODMAP 水果，一次一小把（约 5 颗）刚刚好' },
+    { name: '蓝莓', g: 'berry', tip: '低 FODMAP，一小碗当加餐很合适' },
+    { name: '橙子', g: 'citrus', tip: '一次 1 个中等大小，属于安心水果' },
+    { name: '猕猴桃', tip: '一次 1～2 个小的，还能帮肠道动一动' },
+    { name: '偏青香蕉', tip: '挑偏硬带点青的，熟透的反而不友好' },
+    { name: '菠萝', tip: '一小碗是安全量，饭后来几块很清爽' },
+    { name: '鸡蛋', tip: '优质蛋白，几乎不含 FODMAP' },
+    { name: '米饭团', g: 'rice', tip: '米饭天然无麸质，馅料避开洋葱就好' },
+    { name: '米饼', tip: '原味米饼是安心零食，留意配料别有小麦' },
+    { name: '土豆', tip: '土豆不含 FODMAP，蒸煮烤都友好' },
+    { name: '胡萝卜', tip: '生熟都是低 FODMAP，放心吃' },
+    { name: '虾', tip: '海鲜蛋白本身不含 FODMAP，别用蒜蓉就行' },
+    { name: '鱼', tip: '清蒸鱼很友好，调味用葱绿代替葱白' },
+    { name: '花生', g: 'nut', tip: '低 FODMAP 坚果，一小把（约 30 颗）' },
+    { name: '黄瓜', g: 'cuke', tip: '清爽低 FODMAP，凉拌少放蒜' },
+    { name: '核桃', g: 'nut', tip: '一次约 10 个半边核桃仁是安心量' },
+    { name: '夏威夷果', tip: '一次 20 颗以内，香香脆脆' },
+    { name: '硬奶酪', tip: '切达这类硬奶酪乳糖很低' },
+    { name: '葡萄', g: 'berry', tip: '一小串（约 1 杯）是安心量' },
+    { name: '哈密瓜', tip: '一小碗（约 120 克）刚好，别一次吃太多' },
+    { name: '西葫芦', g: 'cuke', tip: '清炒西葫芦很友好，一顿小半根就够' },
+    { name: '菠菜', tip: '嫩菠菜低 FODMAP，焯一下拌着吃' },
+    { name: '鸡腿', g: 'meat', tip: '肉类本身不含 FODMAP，腌料别放蒜粉洋葱粉' },
+    { name: '牛肉', g: 'meat', tip: '牛肉不含 FODMAP，清炖或煎都可以' },
+    { name: '老豆腐', tip: '老豆腐（北豆腐）是低 FODMAP，嫩豆腐要少吃' },
+    { name: '米饭', g: 'rice', tip: '白米饭是安心主食，一碗刚刚好' },
+    { name: '米粉', tip: '选纯米做的米粉，汤底别放洋葱蒜' },
+    { name: '番茄', tip: '番茄低 FODMAP，炒蛋煮汤都行' },
+    { name: '螃蟹', tip: '蟹肉不含 FODMAP，蘸姜醋比蒜蓉更友好' },
+    { name: '茄子', tip: '一小碗茄子是安心量，少油更舒服' },
+    { name: '甜椒', tip: '甜椒适量吃没问题，红椒半个刚好' },
+    { name: '柠檬', g: 'citrus', tip: '挤点柠檬汁调味，代替蒜和洋葱提香' }
   ];
   const CHEERS = [
     '噜噜给你鼓掌，货架整整齐齐！',
@@ -413,32 +409,85 @@
   function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch (e) {} }
 
   // ───────── 声音与震动 ─────────
-  let actx = null;
-  function tone(freqs, dur, type, vol) {
-    if (DB.muted) return;
+  // 声音设置独立于关卡存档。首页入口的点击事件同步解锁 iOS 音频。
+  const SOUND_KEY = 'shelf_audio_v36';
+  let sound = { music: true, effects: true };
+  try {
+    const saved = JSON.parse(localStorage.getItem(SOUND_KEY));
+    if (saved) sound = { music: saved.music !== false, effects: saved.effects !== false };
+  } catch (e) {}
+  let ctx, musicBus, fxBus, beat = 0, nextBeat = 0, scheduler = 0;
+  // 原创八小节，112 BPM。旋律为八分音符，0 留空，和弦用短拨弦分解。
+  const tune = [
+    [76,0,79,81,0,79,76,0], [74,0,71,74,79,0,0,0],
+    [72,76,0,79,81,0,84,0], [81,0,79,76,74,0,0,0],
+    [76,0,79,81,0,84,83,0], [81,0,76,0,72,0,74,76],
+    [77,0,81,0,79,77,74,0], [72,0,0,67,72,0,0,0]
+  ];
+  const chords = [[48,64,55,67],[43,62,50,59],[45,60,52,64],[41,60,48,65],
+                  [48,64,55,67],[45,64,52,60],[43,65,50,59],[48,64,55,67]];
+  function note(bus, hz, t, length, volume, type = 'sine') {
+    const osc = ctx.createOscillator(), env = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = hz;
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(volume, t + .009);
+    env.gain.exponentialRampToValueAtTime(.0001, t + length);
+    osc.connect(env); env.connect(bus);
+    osc.start(t); osc.stop(t + length + .01);
+  }
+  function schedule() {
+    const hz = n => 440 * 2 ** ((n - 69) / 12);
+    nextBeat = Math.max(nextBeat, ctx.currentTime + .01);
+    while (nextBeat < ctx.currentTime + .16) {
+      const bar = Math.floor(beat / 8), i = beat % 8, n = tune[bar][i];
+      if (n) {
+        note(musicBus, hz(n), nextBeat, .53, .045);
+        note(musicBus, hz(n) * 3.01, nextBeat, .09, .007);
+      }
+      if (i % 2 === 0) note(musicBus, hz(chords[bar][i/2]), nextBeat, .43, .034, 'triangle');
+      beat = (beat + 1) % 64;
+      nextBeat += 30 / 112;
+    }
+  }
+  function syncSound(active = isOpen() && !document.hidden) {
+    if (!ctx) return;
+    fxBus.gain.value = active && sound.effects ? 1 : 0;
+    if (!active || !sound.music) {
+      clearInterval(scheduler); scheduler = 0;
+      musicBus.gain.value = 0;
+    } else if (!scheduler) {
+      musicBus.gain.value = 1;
+      nextBeat = ctx.currentTime + .03;
+      schedule();
+      scheduler = setInterval(schedule, 80);
+    }
+    if (!active || (!sound.music && !sound.effects)) ctx.suspend().catch(() => {});
+    else if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  }
+  function unlockAudio(context) {
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
-      const t0 = actx.currentTime;
-      freqs.forEach((f, i) => {
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = type || 'sine'; o.frequency.value = f;
-        const st = t0 + i * 0.07;
-        g.gain.setValueAtTime(0.0001, st);
-        g.gain.exponentialRampToValueAtTime(vol || 0.08, st + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
-        o.connect(g); g.connect(actx.destination);
-        o.start(st); o.stop(st + dur + 0.02);
-      });
-    } catch (e) {}
+      if (!ctx) {
+        ctx = context || new (window.AudioContext || window.webkitAudioContext)();
+        musicBus = ctx.createGain(); musicBus.connect(ctx.destination);
+        fxBus = ctx.createGain(); fxBus.connect(ctx.destination);
+      }
+      syncSound();
+    } catch (e) {} // 不支持音频时仍可正常游戏
+  }
+  function tone(freqs, dur, type, vol) {
+    if (!ctx || !sound.effects || !isOpen() || document.hidden) return;
+    freqs.forEach((f,i) => note(fxBus, f, ctx.currentTime + i * .078, dur, vol, type));
   }
   const sfx = {
-    pick: () => tone([660], 0.09, 'triangle', 0.05),
-    drop: () => tone([440], 0.1, 'triangle', 0.05),
-    clear: () => tone([784, 988, 1175], 0.18, 'sine', 0.07),
-    win: () => tone([523, 659, 784, 1047], 0.35, 'sine', 0.08),
-    tick: () => tone([520], 0.06, 'sine', 0.025),
-    bell: () => tone([659, 523], 0.3, 'sine', 0.05)
+    pick: () => tone([660], .12, 'triangle', .065),
+    drop: () => tone([392], .13, 'triangle', .065),
+    clear: () => tone([784, 988, 1175], .22, 'sine', .075),
+    combo: () => tone([988, 1175, 1568, 1976], .25, 'sine', .065),
+    prop: () => tone([440, 660, 880], .2, 'triangle', .065),
+    win: () => tone([523, 659, 784, 1047, 1319, 1568], .46, 'sine', .08),
+    tick: () => tone([880], .09, 'sine', .055),
+    bell: () => tone([659, 523], .3, 'sine', .05)
   };
   function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 
@@ -450,7 +499,72 @@
   let drag = null;
   const $ = sel => root.querySelector(sel);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  function foodHTML(t) { const f = FOODS[t]; return f.svg ? `<span class="sg-svg">${f.svg}</span>` : `<span class="sg-emo">${f.e}</span>`; }
+  // 原创食材图集。只建一次轮廓和渐变，货架、拖动影像及奖励卡共用。
+  function artwork() {
+    const colors = {
+      red: 'ff9573 f5393b b81039', orange: 'ffdb57 ff9525 e54619', yellow: 'fffba0 ffda27 e98c12',
+      lime: 'e2ff66 9ed832 499429', leaf: '96f453 45ba46 0b783b', pine: '7aebad 18a778 096052',
+      blue: 'abf6ff 3fbcf5 2761ca', berry: '96caff 5c77e8 3a2b91', plum: 'efa9ff a64cf2 6226ac',
+      white: 'ffffff fffbe9 e7c5a6', beige: 'ffefa2 f7bb63 c67739', nut: 'ffc581 c57b43 874019',
+      pink: 'ffbbaa ff7657 e84434', dark: '67758e 344567 222843', gold: 'fff9ad ffc331 f99018'
+    };
+    const gradients = Object.entries(colors).map(([id, stops]) =>
+      `<radialGradient id="sg-${id}" cx="34%" cy="25%" r="79%">${stops.split(' ').map((v,i) => `<stop offset="${[0,.59,1][i]}" stop-color="#${v}"/>`).join('')}</radialGradient>`
+    ).join('');
+    const fill = c => c.startsWith('#') ? c : `url(#sg-${c})`;
+    const path = (c,d) => `<path fill="${fill(c)}" d="${d}"/>`;
+    const line = (c,d,w=2) => `<path fill="none" stroke="${c}" stroke-width="${w}" d="${d}"/>`;
+    const dot = (c,x,y,r,h=r) => `<ellipse fill="${fill(c)}" cx="${x}" cy="${y}" rx="${r}" ry="${h}"/>`;
+    const shine = (x,y) => `<g opacity=".82" stroke="none" transform="translate(${x} ${y}) rotate(38)">${dot('#fff',0,0,2.5,4.5)}${dot('#fff',1,7,1.4)}</g>`;
+    const leaves = path('leaf','M31 19Q18 26 10 17L22 13 19 6 31 11Q31 1 37 3L36 11 48 7 44 14 55 17Q47 24 36 19L30 26Z');
+    const pips = (c,pts,r=1.5) => `<g stroke="none">${pts.map(([x,y])=>dot(c,x,y,r)).join('')}</g>`;
+    const bowl = c => path(c,'M5 32H59Q58 50 42 56L40 60H24L22 56Q6 50 5 32Z') +
+      line('#fff','M8 37Q32 42 56 37M20 51Q32 56 44 51',3);
+    const grain = path('white','M7 32Q6 24 12 23Q11 15 19 15Q22 9 28 11Q33 5 40 12Q48 11 49 19Q57 20 57 32Q31 39 7 32Z') +
+      line('#ebc592','M16 26l3-2M27 19l2 2M38 16l3 2M43 27l3-2M29 29l3-2',2.4);
+    const stick = (c,w) => path(c,`M${32-w} 15Q32 -3 ${32+w} 15V51Q32 67 ${32-w} 51Z`);
+    const bunch = (c,pts,r) => pts.map(([x,y])=>dot(c,x,y,r)+shine(x-4,y-4)).join('');
+    const drawings = {
+      '草莓': path('red','M7 28Q7 10 32 12T57 28Q55 45 37 58Q32 62 26 58Q9 46 7 28Z')+leaves+shine(16,26)+pips('#ffef84',[[25,31],[39,28],[49,31],[19,38],[32,40],[43,39],[32,51]],1.9),
+      '蓝莓': path('leaf','M35 22Q35 3 55 4Q54 22 35 22Z')+bunch('berry',[[29,22],[19,42],[44,40]],16)+path('#30306a','M48 31L50 36 55 38 50 41 48 46 45 41 39 38 45 36Z'),
+      '橙子': dot('orange',32,35,27,25)+path('leaf','M31 15Q35 0 54 7Q49 19 31 15Z')+shine(17,23)+pips('#ed7611',[[45,40],[41,48],[50,45]]),
+      '猕猴桃': dot('nut',32,33,28)+dot('lime',30,32,24)+dot('white',30,32,8,10)+pips('#463526',Array.from({length:12},(_,i)=>[30+14*Math.sin(i*Math.PI/6),32+15*Math.cos(i*Math.PI/6)]),1.7)+shine(14,22),
+      '偏青香蕉': path('lime','M45 5L54 5Q51 44 14 55L4 48Q37 42 45 5Z')+path('yellow','M45 14L54 14Q65 60 15 58L7 53 8 47Q42 48 45 14Z')+line('#fffbc0','M19 51Q42 50 49 28',3)+dot('nut',8,50,3),
+      '菠萝': path('leaf','M23 28L10 9 25 16 31 2 38 15 54 7 41 29Z')+dot('gold',32,40,20,21)+line('#d58719','M16 28L43 55M13 41L32 60M26 21L50 45M48 28L21 55M51 41L32 60M38 21L14 45')+shine(20,30),
+      '鸡蛋': path('white','M32 4C53 4 70 60 32 60S11 4 32 4Z')+dot('gold',32,38,15)+shine(25,32),
+      '米饭团': path('white','M5 45L22 13Q32 -1 42 13L59 45Q64 58 49 59H15Q0 58 5 45Z')+path('dark','M21 59V35H43V59Z')+line('#a0c39a','M26 41H38M26 47H38')+pips('#d4a05e',[[21,28],[32,18],[37,25]],2),
+      '米饼': dot('beige',32,33,27)+dot('yellow',32,30,23)+pips('#b17528',[[20,22],[33,16],[43,25],[28,28],[18,36],[49,36]],2)+path('pine','M20 57V37H44V57Q32 63 20 57Z'),
+      '土豆': path('beige','M9 31C15 13 46 -1 56 18Q68 40 42 53T9 31Z')+pips('#ac6333',[[20,39],[30,45],[49,32],[40,18],[32,29]],2)+shine(22,25),
+      '胡萝卜': path('leaf','M36 21L34 4Q44 1 43 13Q56 -4 55 11L50 16Q66 12 60 22L44 29Z')+path('orange','M6 55Q17 17 30 15Q49 14 51 32Q50 46 11 60Q4 62 6 55Z')+line('#da6022','M17 33L24 38M33 49L29 44M39 21L43 26',3)+shine(27,24),
+      '虾': path('pink','M31 48Q63 40 30 27Q20 23 17 34Q3 34 5 21C10 -3 57 5 58 32Q59 57 31 56Z')+path('orange','M33 51Q21 31 11 41L19 49 10 55Q16 65 33 54Z')+line('#fff4ce','M31 10L28 25M49 17L40 29M55 34L45 35M49 49L41 43',3.6)+dot('dark',15,20,3.4)+shine(21,14),
+      '鱼': path('blue','M47 25L60 15 59 48 47 40Q23 63 4 33Q21 3 47 25Z')+path('berry','M20 18Q31 0 41 19ZM25 37L38 29 36 42Z')+dot('#fff',17,30,6)+dot('dark',16,30,3.3)+line('#c0ffff','M23 24Q30 31 24 39'),
+      '花生': path('beige','M9 35C18 29 24 34 26 20C31 -6 73 9 54 31C45 41 41 32 35 49C27 73 -6 52 9 35Z')+line('#b06b32','M32 18L48 33M42 13L53 23M30 29L45 14M39 33L54 19M13 39L28 54M23 36L32 45M11 46L20 37M18 54L31 41')+shine(34,14),
+      '黄瓜': `<g transform="rotate(36 32 32)">${stick('leaf',13)}${line('#caff76','M26 16V47M34 11L35 51',3)}${pips('#107840',[[39,18],[27,32],[40,45]],2)}</g>`,
+      '核桃': path('nut','M32 8C14 2 5 21 8 32Q3 56 32 60Q60 57 56 32Q59 4 32 8Z')+line('#723921','M32 9V57M18 18Q28 23 17 31T20 48M45 19Q35 27 47 33T43 49',4)+shine(21,14),
+      '夏威夷果': dot('nut',32,33,27)+path('white','M8 28Q35 39 49 13Q63 30 47 46Q15 65 8 28Z')+dot('beige',30,30,17)+shine(22,22),
+      '硬奶酪': path('yellow','M5 31L42 9Q59 16 59 27V50L6 56Z')+path('orange','M5 31L59 27V50L6 56Z')+pips('#c45918',[[18,41],[37,47],[48,36]],4)+dot('#f7aa0d',38,21,5,3),
+      '葡萄': path('leaf','M31 17Q29 2 50 4L47 16 58 20 38 24Z')+line('#76523c','M31 20L22 5',4)+bunch('plum',[[32,51],[22,38],[42,38],[13,23],[32,24],[51,23]],10),
+      '哈密瓜': dot('leaf',32,35,26)+line('#cbf98b','M12 19L46 55M6 34L29 59M30 10L56 37M51 18L16 54M57 34L32 59M34 10L8 37',3)+line('#527b28','M32 13V6M21 5L42 6',5)+shine(18,22),
+      '西葫芦': `<g transform="rotate(30 32 32)">${stick('pine',13)}${line('#a5eb69','M29 15L26 46',3)}${dot('lime',32,49,13,10)}${dot('white',32,49,8,6)}</g>`,
+      '菠菜': path('leaf','M27 58Q-4 36 9 22L17 23Q12 4 31 6Q47 6 44 22Q67 10 56 39L35 57Z')+line('#e5ff96','M31 19L32 58M14 30L32 49 49 29',4)+shine(23,14),
+      '鸡腿': path('white','M14 39L26 47 19 56Q14 66 9 57Q-3 54 7 46Z')+path('nut','M11 37C18 20 20 7 39 6Q61 4 59 28C57 44 41 45 26 52Q15 52 11 37Z')+dot('orange',36,23,13,10)+shine(29,18),
+      '牛肉': path('red','M10 26C24 -4 67 11 58 42Q51 64 33 53L14 51Q0 44 10 26Z')+line('#ffd6b7','M12 34Q26 9 46 19Q62 34 49 45Q37 55 31 29L14 41',4)+dot('white',42,32,6),
+      '老豆腐': path('white','M6 18L34 6 58 19V46L32 58 6 46Z')+path('#ffefbe','M6 18L32 30V58L6 46Z')+path('beige','M32 30L58 19V46L32 58Z')+pips('#b2794a',[[14,33],[19,42],[46,37]],2),
+      '米饭': grain+bowl('blue')+path('white','M32 41L35 45 40 46 35 49 32 53 29 49 24 46 29 45Z'),
+      '米粉': line('#864119','M30 30L45 4M40 29L57 7',4)+dot('white',32,32,27,8)+line('#f5ae23','M11 32Q11 16 22 23T37 25T52 32M18 32Q27 20 33 31T46 29',4)+pips('#479933',[[12,26],[27,18],[43,27]],3)+bowl('red')+line('#fff1a0','M19 42V47M26 43V48M33 43V48M40 43V48M47 42V47',3),
+      '番茄': path('red','M32 15C67 5 69 60 34 59C-2 63 -6 4 32 15Z')+leaves+shine(14,27),
+      '螃蟹': line('#c6382c','M22 41L7 40 4 45M19 47L10 49 8 54M44 42L57 40 60 45M45 47L54 49 56 54',4)+path('red','M14 32Q-3 28 6 10L14 20 20 10Q29 21 14 32ZM50 32Q67 28 58 10L50 20 44 10Q35 21 50 32Z')+dot('red',32,42,21,15)+[24,40].map(x=>dot('#fff',x,29,7)+dot('dark',x,30,3.4)).join('')+line('#681626','M25 43Q32 51 39 43',3)+pips('#ffac83',[[18,40],[46,40]],3),
+      '茄子': path('plum','M41 11Q58 12 55 29Q45 66 15 57Q-7 39 26 28Z')+path('leaf','M30 18L40 10 48 10 53 2 57 6 53 15 59 27 46 21 38 25 39 18Z')+shine(18,39),
+      '甜椒': path('leaf','M32 15L38 3 44 6 39 18Z')+path('lime','M32 16Q53 6 57 27Q55 62 37 56Q31 63 25 56Q8 60 7 25Q12 7 32 16Z')+line('#62a22e','M23 22Q17 34 25 54M40 22Q47 32 37 54',3)+shine(15,23),
+      '柠檬': path('yellow','M11 31Q17 11 42 10Q50 2 54 15Q68 38 40 53Q30 58 20 55Q7 63 9 49Q3 42 11 31Z')+path('leaf','M42 12Q29 -2 14 10Q23 21 42 12Z')+shine(21,25)+pips('#f59816',[[45,34],[41,43],[37,39]])
+    };
+    return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${gradients}
+      ${FOODS.map((f,i)=>`<symbol id="sg-food-${i}" viewBox="0 0 64 64"><g stroke="#673122" stroke-opacity=".58" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${drawings[f.name]}</g></symbol>`).join('')}
+      <symbol id="sg-star" viewBox="0 0 64 64"><path fill="url(#sg-gold)" stroke="#c46c17" stroke-width="3" d="M28 7Q32 0 36 7L43 20 57 22Q64 23 59 30L48 40 51 55Q52 62 44 58L32 51 19 58Q12 61 13 54L16 40 5 30Q0 23 8 22L22 20Z"/>${line('#fffac1','M12 27L26 25 32 12',4)}</symbol>
+    </defs></svg>`;
+  }
+  const star = '<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#sg-star"/></svg>';
+  function foodHTML(t) { return `<svg class="sg-svg" aria-hidden="true" viewBox="0 0 64 64"><use href="#sg-food-${t}"/></svg>`; }
   const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const fmtUsed = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const usedTotal = u => (u.undo | 0) + (u.shuffle | 0) + (u.slot | 0) + (u.time | 0);
@@ -472,35 +586,69 @@
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', '货架消消乐');
     root.innerHTML = `
+      ${artwork()}
+      <div class="sg-sky" aria-hidden="true">
+        <svg viewBox="0 0 400 690" preserveAspectRatio="none">
+          <path fill="#fffdeb" d="M0 104Q27 87 43 111Q81 93 92 126Q111 123 122 144H0ZM400 230Q369 200 338 235Q315 222 305 250Q276 239 263 267H400Z"/>
+          <path fill="#a9dc77" d="M0 457Q106 377 226 490Q342 396 400 427V690H0Z"/>
+          <path fill="#78c886" d="M0 505Q64 456 139 494Q254 413 400 537V690H0Z"/>
+          <path fill="#5eb594" d="M0 540Q115 472 240 541Q338 499 400 514V690H0Z"/>
+          <path fill="#ffe3ab" d="M0 600Q178 572 400 600V690H0Z"/>
+        </svg>
+      </div>
       <header class="sg-head">
-        <button class="sg-back" type="button" data-act="close" aria-label="返回天使云的小世界"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>返回</span></button>
-        <div class="sg-title"><b id="sgLevel">第 1 关</b><small id="sgSub">货架消消乐</small></div>
-        <div class="sg-head-r">
-          <button class="sg-ico" type="button" data-act="mute" id="sgMute" aria-label="音效开关"></button>
-          <button class="sg-ico" type="button" data-act="levels" aria-label="选关"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button>
-        </div>
+        <button class="sg-ico" type="button" data-act="close" aria-label="返回天使云的小世界"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button class="sg-ico" type="button" data-act="levels" aria-label="选关"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+        <div class="sg-title"><b id="sgLevel"></b><small id="sgSub"></small></div>
+        <button class="sg-ico" type="button" data-act="restart" aria-label="重开本关">${ICON.restart}</button>
+        <button class="sg-ico" type="button" data-act="settings" aria-label="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.5 5.5 7 7m10 10 1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg></button>
       </header>
       <div class="sg-stat">
-        <span class="sg-pill sg-timer" id="sgTimer" role="timer" aria-live="off">${ICON.clock}<b id="sgTime">0:00</b></span>
-        <span class="sg-pill">步数 <b id="sgMoves">0</b></span>
-        <div class="sg-prog"><i id="sgProg"></i></div>
-        <span class="sg-pill">剩 <b id="sgLeft">0</b></span>
+        <span class="sg-timer" id="sgTimer" role="timer" aria-live="off">${ICON.clock}<b id="sgTime">0:00</b></span>
+        <div class="sg-meter">
+          <div class="sg-prog"><i id="sgProg"></i>${[1,2,3].map(i=>`<span style="left:${i*32}%">${star}</span>`).join('')}</div>
+          <div class="sg-count"><span>剩余 <b id="sgLeft">0</b> 件</span><span><b id="sgMoves">0</b> 步</span></div>
+        </div>
       </div>
-      <div class="sg-tip" id="sgTip"></div>
       <div class="sg-board" id="sgBoard"></div>
+      <div class="sg-guide">
+        <svg aria-hidden="true" viewBox="0 0 80 70">
+          <g stroke="#783f2a" stroke-width="3" stroke-linecap="round">
+            <circle fill="#ac6439" cx="18" cy="19" r="8"/><circle fill="#ac6439" cx="61" cy="19" r="8"/>
+            <path fill="#e7a15c" d="M9 41Q10 9 40 10T71 41Q79 64 40 64T9 41Z"/>
+            <path fill="#ffda9b" stroke="none" d="M20 48Q20 35 40 35T60 48Q60 60 40 60T20 48Z"/>
+            <path d="M21 33h5m28 0h5M38 42h4M40 42v6m-7 2q3 3 7-2 4 5 7 2" fill="none"/>
+            <path stroke="#f47853" stroke-width="5" d="M17 41h5m36 0h5"/>
+            <path fill="#71b341" d="M39 13Q22 14 23 3Q36 0 39 13Q42 0 55 3Q54 14 39 13Z"/>
+          </g>
+        </svg>
+        <div class="sg-tip" id="sgTip"></div>
+      </div>
       <footer class="sg-tools">
         <button type="button" data-act="undo">${ICON.undo}<span>撤销</span><em id="sgUndo">0</em></button>
         <button type="button" data-act="shuffle">${ICON.shuffle}<span>洗牌</span><em id="sgShuffle">0</em></button>
         <button type="button" data-act="slot">${ICON.slot}<span>加空格</span><em id="sgSlot">0</em></button>
         <button type="button" data-act="addtime" class="sg-addtime">${ICON.time}<span>加时</span><em>∞</em></button>
-        <button type="button" data-act="restart">${ICON.restart}<span>重开</span></button>
       </footer>
+      <div class="sg-modal" id="sgSettings" hidden>
+        <div class="sg-card sg-settings">
+          <h3>声音设置</h3>
+          <button role="switch" type="button" data-act="music" aria-label="音乐">音乐<b></b></button>
+          <button role="switch" type="button" data-act="effects" aria-label="音效">音效<b></b></button>
+          <button type="button" class="sg-btn" data-act="resume">继续游戏</button>
+          <p class="sg-small">货架消消乐 v3.6</p>
+        </div>
+      </div>
+      <div id="sgFx" aria-hidden="true"></div>
       <div class="sg-modal" id="sgWin" hidden></div>
       <div class="sg-modal" id="sgTimeUp" hidden></div>
       <div class="sg-modal" id="sgLevels" hidden></div>
       <div class="sg-ghost" id="sgGhost" hidden></div>`;
     document.body.appendChild(root);
     root.addEventListener('click', onClick);
+    root.addEventListener('pointerdown', () => {
+      if (!ctx || ctx.state !== 'running') unlockAudio();
+    }, true);
     const board = $('#sgBoard');
     board.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove, { passive: false });
@@ -510,11 +658,12 @@
     board.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
     board.addEventListener('contextmenu', e => e.preventDefault());
     // 切到后台 / 锁屏 / 切走标签页：暂停计时；回来继续
-    document.addEventListener('visibilitychange', () => { if (document.hidden && S) { timerStop(); saveProgress(); } else syncTimer(); });
-    window.addEventListener('pagehide', () => { if (S) { timerStop(); saveProgress(); } });
+    document.addEventListener('visibilitychange', () => { syncSound(); if (document.hidden && S) { timerStop(); saveProgress(); } else syncTimer(); });
+    window.addEventListener('pageshow', () => { syncSound(); syncTimer(); });
+    window.addEventListener('pagehide', () => { syncSound(false); if (S) { timerStop(); saveProgress(); } });
   }
   const isOpen = () => !!(root && root.classList.contains('open'));
-  const anyModal = () => !!root && ['#sgWin', '#sgTimeUp', '#sgLevels'].some(id => !$(id).hidden);
+  const anyModal = () => !!root && ['#sgWin', '#sgTimeUp', '#sgLevels', '#sgSettings'].some(id => !$(id).hidden);
 
   // ───────── 计时 ─────────
   let running = false, lastT = 0, tickId = 0, lastSave = 0, lastWarnSec = -1;
@@ -578,6 +727,7 @@
   }
   function addTime() {
     if (!S || S.won) return;
+    sfx.prop();
     S.limit = Math.max(S.limit, S.elapsed) + ADD_TIME_SEC * 1000;
     S.used.time = (S.used.time | 0) + 1;
     S.timeUp = false;
@@ -593,6 +743,8 @@
   // ───────── 关卡开始 / 存档 ─────────
   function startLevel(n, fresh) {
     timerStop();
+    $('#sgFx').replaceChildren();
+    lastClear = -Infinity;
     n = Math.max(1, Math.min(LEVEL_COUNT, n | 0));
     DB.cur = n;
     const sv = DB.save;
@@ -617,8 +769,8 @@
     let msg = '';
     if (n === 1 && !DB.stars[1]) msg = DB.migratedFrom && DB.unlocked > 1
       ? `新版 100 关难度重新设计了～ 旧版进度已折算，第 1～${DB.unlocked} 关都可以直接玩`
-      : '点一下商品再点空位，或者直接拖过去～ 同一格凑齐 3 个就消除，后排会补上来';
-    else if (P.boss && !DB.stars[n]) msg = '小 Boss 关：层数更深、空位更紧，时间也多给了一些';
+      : '点选或拖到空位，同格凑齐 3 个就消除！';
+    else if (P.boss && !DB.stars[n]) msg = '挑战关！货架更深，时间也更充裕。';
     tip(msg);
     if (remaining() <= 0) { S.elapsed = S.limit; timeUp(); } else syncTimer();
   }
@@ -630,29 +782,23 @@
   }
   function tip(msg) {
     const el = $('#sgTip');
-    el.textContent = msg || '';
-    el.classList.toggle('show', !!msg);
+    el.textContent = msg || '凑齐 3 个相同食材，后排就会补上来。';
   }
 
   function layout() {
     const board = $('#sgBoard');
     const n = S.slots.length;
-    const W = board.clientWidth - 4, H = board.clientHeight - 4;
-    const dense = n > 9;
-    const gap = dense ? 7 : 10, pad = dense ? 12 : 16, vpad = dense ? 18 : 22;
-    // 选一个让格子最大的列数（手指好点、不拥挤）
-    let cols = 1, cell = 0;
-    for (let c = 1; c <= Math.min(4, n); c++) {
-      const rows = Math.ceil(n / c);
-      const byW = (W - (c - 1) * gap - c * pad) / (3 * c);
-      const byH = (H - (rows - 1) * gap - rows * vpad) / (rows * 1.42);
-      const v = Math.min(68, Math.floor(Math.min(byW, byH)));
-      if (v > cell + 1) { cell = v; cols = c; }
-    }
-    cell = Math.max(26, cell);
-    board.classList.toggle('dense', dense);
-    board.style.setProperty('--cell', cell + 'px');
-    board.style.setProperty('--cols', cols);
+    const W = board.clientWidth - 4, H = board.clientHeight;
+    // 末行居中。货架按实际可用高度等分，提示、选中和飞星均不参与格子定位。
+    const gap = H < 410 ? 6 : 10;
+    const cols = n <= 10 && H / Math.ceil(n/2) >= 86 ? 2 : W > H * 1.3 ? 4 : 3;
+    const rows = Math.ceil(n / cols);
+    const width = Math.floor((W - gap * (cols-1)) / cols);
+    const height = Math.min(Math.floor((H - gap * (rows-1)) / rows), Math.round(width * .77));
+    board.style.setProperty('--gap', gap + 'px');
+    board.style.setProperty('--shelf-w', width + 'px');
+    board.style.setProperty('--shelf-h', height + 'px');
+    board.style.setProperty('--cell', Math.min((width-12)/3, (height-12)/1.45) + 'px');
   }
 
   function renderProps() {
@@ -671,28 +817,74 @@
     $('#sgMoves').textContent = S.moves;
     const left = itemCount(S.slots);
     $('#sgLeft').textContent = left;
-    $('#sgProg').style.width = (S.total ? (100 * (S.total - left) / S.total) : 0) + '%';
+    const cleared = S.total - left;
+    $('#sgProg').style.width = (S.total ? 100 * cleared / S.total : 0) + '%';
+    root.querySelectorAll('.sg-prog span').forEach((el, i) => el.classList.toggle('on', cleared * 3 >= S.total * (i + 1)));
     renderProps();
     renderTimer();
-    $('#sgMute').innerHTML = DB.muted
-      ? '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>'
-      : '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
     const board = $('#sgBoard');
     board.innerHTML = S.slots.map((s, a) => {
       const back = s.layers[1];
       const more = s.layers.length - 1;
       const front = s.layers[0].map((t, ai) => {
         const sel = selected && selected.a === a && selected.ai === ai;
-        return `<div class="sg-cell${t == null ? ' empty' : ''}" data-a="${a}" data-ai="${ai}">${t == null ? '' : `<div class="sg-item${sel ? ' sel' : ''}" style="--bg:${FOODS[t].bg}" data-a="${a}" data-ai="${ai}" aria-label="${esc(FOODS[t].name)}">${foodHTML(t)}</div>`}</div>`;
+        return `<div class="sg-cell${t == null ? ' empty' : ''}" data-a="${a}" data-ai="${ai}">${t == null ? '' : `<div class="sg-item${sel ? ' sel' : ''}" data-a="${a}" data-ai="${ai}" aria-label="${esc(FOODS[t].name)}">${foodHTML(t)}</div>`}</div>`;
       }).join('');
       const backRow = back ? back.map(t => `<div class="sg-bk">${t == null ? '' : foodHTML(t)}</div>`).join('') : '';
       return `<div class="sg-slot${s.temp ? ' temp' : ''}${first ? ' in' : ''}" data-a="${a}" style="--d:${Math.min(a, 16) * 22}ms">
-        <div class="sg-back-row${back ? '' : ' none'}">${backRow}</div>
+        <div class="sg-back-row">${backRow}</div>
         ${more > 0 ? `<span class="sg-more">+${more}</span>` : ''}
         <div class="sg-front">${front}</div>
       </div>`;
     }).join('');
     layout();
+  }
+
+  // 动效在独立图层播放，货架重绘不会中断飞星或改变落点。
+  let combo = 0, lastClear = -Infinity;
+  function effect(name, x, y, dx, dy, content = '', delay = 0) {
+    const el = document.createElement('i');
+    el.className = name;
+    el.style.cssText = `left:${x}px;top:${y}px;--dx:${dx}px;--dy:${dy}px;animation-delay:${delay}ms`;
+    el.innerHTML = content;
+    $('#sgFx').appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  }
+  function sparkle(slot) {
+    const t = now();
+    combo = t - lastClear < 4000 ? combo + 1 : 1;
+    lastClear = t;
+    if (combo > 1) sfx.combo(); else sfx.clear();
+    const rect = $(`.sg-slot[data-a="${slot}"] .sg-front`).getBoundingClientRect();
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    const meter = $('.sg-prog').getBoundingClientRect();
+    effect('sg-flash', x, y, 0, 0);
+    for (let i=0; i<12; i++) {
+      const angle = Math.PI*i/6;
+      const d = (i%2 ? .4 : .62)*rect.width;
+      effect('sg-spark', x, y, d*Math.cos(angle), d*Math.sin(angle));
+    }
+    for (let i=-1; i<=1; i++) {
+      const start = x+i*rect.width/3;
+      effect('sg-fly', start, y, meter.left + meter.width*(.64+i*.32)-start, meter.top-y, star, (i+1)*68);
+    }
+    if (combo > 1) {
+      const label = combo === 2 ? 'Good!' : combo === 3 ? 'Great!' : 'Excellent!';
+      effect('sg-combo', Math.max(90,Math.min(innerWidth-90,x)), y-28, 0, -48, label);
+    }
+  }
+  function celebrate() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i=0; i<50; i++) {
+      effect('sg-ribbon', Math.random()*innerWidth, -20, Math.random()*150-75, innerHeight+50, '', Math.random()*750);
+    }
+  }
+  function renderSettings() {
+    for (const key of ['music','effects']) {
+      const button = $(`[data-act="${key}"]`);
+      button.setAttribute('aria-checked', String(sound[key]));
+      button.querySelector('b').textContent = sound[key] ? '开' : '关';
+    }
   }
 
   function snapshot() {
@@ -714,21 +906,23 @@
     sfx.drop();
     const tripleAt = S.slots.map((s, i) => isTriple(s.layers[0]) ? i : -1).filter(i => i >= 0);
     render(false);
-    const landed = root.querySelector(`.sg-item[data-a="${b}"][data-ai="${bi}"]`);
-    if (landed) landed.classList.add('land');
     if (tripleAt.length) {
       busy = true;
       tripleAt.forEach(i => root.querySelectorAll(`.sg-slot[data-a="${i}"] .sg-front .sg-item`).forEach(el => el.classList.add('pop')));
-      sfx.clear(); buzz(15);
+      tripleAt.forEach(sparkle); buzz(15);
       setTimeout(() => { busy = false; finishSettle(tripleAt.length); }, 300);
-    } else finishSettle();
+    } else {
+      finishSettle();
+      const landed = $(`.sg-item[data-a="${b}"][data-ai="${bi}"]`);
+      if (landed) landed.classList.add('land');
+    }
     return true;
   }
   function finishSettle(animated) {
     const r = settle(S.slots);
     render(false);
     r.revealed.forEach(i => { const el = root.querySelector(`.sg-slot[data-a="${i}"] .sg-front`); if (el) el.classList.add('reveal'); });
-    if (r.cleared.length > (animated || 0)) { sfx.clear(); buzz(12); }   // 后排露出来直接凑成三连
+    if (r.cleared.length > (animated || 0)) { r.cleared.slice(animated || 0).forEach(sparkle); buzz(12); }   // 后排露出来直接凑成三连
     if (isWon(S.slots)) { win(); return; }
     saveProgress();
     if (!S.slots.some(s => emptyIdx(s) >= 0)) tip('货架摆满啦～可以撤销一步、洗牌、加个空格，或者重开，不着急');
@@ -775,7 +969,7 @@
     const m = $('#sgWin');
     const recTxt = !prev ? '' : newTime && newProps ? '新纪录：更快，道具也更少！' : newTime ? '新纪录：比上次更快！' : newProps ? '新纪录：道具用得更少！' : `本关最佳 ${fmtUsed(rec.t)} · 最少道具 ${rec.p} 个`;
     m.innerHTML = `<div class="sg-card sg-wincard">
-      <div class="sg-stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}" style="--d:${i * 120}ms">★</span>`).join('')}</div>
+      <div class="sg-stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}" style="--d:${i * 200}ms">${star}</span>`).join('')}</div>
       <h3>第 ${n} 关 完成${n === LEVEL_COUNT ? ' · 全部通关！' : ''}</h3>
       <div class="sg-sum" id="sgSum">
         <div><b>${fmtUsed(elapsed)}</b><small>用时${elapsed > S.base ? '' : ' · 限时内'}</small></div>
@@ -794,6 +988,7 @@
       <p class="sg-small">星星按用时和道具数算，用了道具也照样过关～</p>
     </div>`;
     showModal(m);
+    celebrate();
     if (!pic) loadGallery().then(p => { if (p && !m.hidden) { const box = m.querySelector('.sg-lulu'); if (box && !box.innerHTML) box.innerHTML = `<img id="sgLuluImg" src="${esc(p.file)}" alt="${esc(p.caption || '水豚噜噜')}" />`; } });
   }
   let galleryCache = null;
@@ -827,7 +1022,7 @@
       const b = DB.best[i];
       const boss = i % 10 === 0;
       html += `<button type="button" class="sg-lv${lock ? ' lock' : ''}${boss ? ' boss' : ''}${S && S.level === i ? ' cur' : ''}" ${lock ? 'disabled' : `data-act="go" data-n="${i}"`} aria-label="第 ${i} 关${boss ? ' 小 Boss' : ''}">
-        ${boss ? '<i>Boss</i>' : ''}<b>${i}</b><small class="st">${lock ? '🔒' : '★'.repeat(st) + '☆'.repeat(3 - st)}</small>${b ? `<small class="rec">${fmtUsed(b.t)} · ${b.p}道具</small>` : ''}</button>`;
+        ${boss ? '<i>Boss</i>' : ''}<b>${i}</b><small class="st">${lock ? '<svg width="13" height="15" viewBox="0 0 16 18" fill="currentColor"><path d="M3 8V6a5 5 0 0 1 10 0v2h1v9H2V8Zm2 0h6V6a3 3 0 0 0-6 0Z"/></svg>' : '★'.repeat(st) + '☆'.repeat(3 - st)}</small>${b ? `<small class="rec">${fmtUsed(b.t)} · ${b.p}道具</small>` : ''}</button>`;
     }
     const cleared = Object.keys(DB.stars).length;
     m.innerHTML = `<div class="sg-card sg-lvcard"><div class="sg-lvhead"><h3>选关</h3><span class="sg-lvsum">已通关 ${cleared} / ${LEVEL_COUNT}</span><button type="button" class="sg-ico" data-act="closeLevels" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><div class="sg-lvgrid" id="sgLvGrid">${html}</div><p class="sg-small">格子下方是本关最佳：最少用时 · 最少道具。撤销/洗牌/加空格每关补满，加时不限次数，不用看广告～</p></div>`;
@@ -839,7 +1034,7 @@
   function useUndo() {
     if (!S.props.undo || !S.history.length || busy || S.won) return;
     const h = JSON.parse(S.history.pop());
-    S.slots = h.slots; S.moves = h.moves; S.props.undo--; S.used.undo++;
+    S.slots = h.slots; S.moves = h.moves; S.props.undo--; S.used.undo++; sfx.prop();
     selected = null; tip(''); saveProgress(); render(false);
   }
   function useShuffle() {
@@ -853,7 +1048,7 @@
       pos.forEach(([a, li, i], j) => { S.slots[a].layers[li][i] = vals[j]; });
       if (!S.slots.some(s => s.layers.some(isTriple))) break;
     }
-    S.props.shuffle--; S.used.shuffle++;
+    S.props.shuffle--; S.used.shuffle++; sfx.prop();
     selected = null; tip('');
     render(false);
     root.querySelectorAll('.sg-item').forEach(el => el.classList.add('shuf'));
@@ -863,7 +1058,7 @@
     if (!S.props.slot || busy || S.won) return;
     snapshot();
     S.slots.push({ temp: true, layers: [[null, null, null]] });
-    S.props.slot--; S.used.slot++;
+    S.props.slot--; S.used.slot++; sfx.prop();
     tip(''); saveProgress(); render(false);
     const el = root.querySelector(`.sg-slot[data-a="${S.slots.length - 1}"]`);
     if (el) el.classList.add('in');
@@ -874,7 +1069,15 @@
     if (!btn || btn.disabled) return;
     const act = btn.dataset.act;
     if (act === 'close') close();
-    else if (act === 'mute') { DB.muted = !DB.muted; persist(); render(false); if (!DB.muted) sfx.pick(); }
+    else if (act === 'settings') { renderSettings(); showModal($('#sgSettings')); }
+    else if (act === 'resume') { closeModal('#sgSettings'); syncTimer(); }
+    else if (act === 'music' || act === 'effects') {
+      sound[act] = !sound[act];
+      try { localStorage.setItem(SOUND_KEY, JSON.stringify(sound)); } catch (e) {}
+      renderSettings();
+      unlockAudio();
+      if (act === 'effects') sfx.pick();
+    }
     else if (act === 'levels') { closeModal('#sgWin'); busy = false; showLevels(); }
     else if (act === 'closeLevels') { closeModal('#sgLevels'); if (S && S.won) startLevel(DB.cur, true); else syncTimer(); }
     else if (act === 'go') { closeModal('#sgLevels'); busy = false; startLevel(+btn.dataset.n, +btn.dataset.n !== (DB.save && DB.save.level)); }
@@ -917,7 +1120,6 @@
       const g = $('#sgGhost');
       const t = S.slots[drag.a].layers[0][drag.ai];
       g.innerHTML = foodHTML(t);
-      g.style.setProperty('--bg', FOODS[t].bg);
       const r = drag.el.getBoundingClientRect();
       g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
       g.hidden = false;
@@ -971,6 +1173,7 @@
     DB = load();
     persist();
     root.classList.add('open');
+    if (opts.audio) unlockAudio(opts.audio);
     document.documentElement.classList.add('sg-lock');
     busy = false;
     startLevel(DB.cur || 1, false);
@@ -982,8 +1185,10 @@
     timerStop();
     if (S) saveProgress();
     root.classList.remove('open');
+    syncSound(false);
+    $('#sgFx').replaceChildren();
     document.documentElement.classList.remove('sg-lock');
-    ['#sgWin', '#sgLevels', '#sgTimeUp'].forEach(closeModal);
+    ['#sgWin', '#sgLevels', '#sgTimeUp', '#sgSettings'].forEach(closeModal);
     if (!fromPop && pushed) { pushed = false; try { selfPops++; history.back(); } catch (e) { selfPops = 0; } }
     if (opts.onClose) try { opts.onClose(); } catch (e) {}
   }

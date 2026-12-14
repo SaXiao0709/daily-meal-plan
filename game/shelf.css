@@ -116,8 +116,8 @@ html.sg-lock, html.sg-lock body { overflow:hidden; overscroll-behavior:none }
 @keyframes sgReveal { from { transform:translateY(-44%) scale(.6); opacity:.42 } }
 .sg-ghost { position:fixed; left:0; top:0; z-index:1003; pointer-events:none; filter:drop-shadow(0 10px 6px #6329066e) }
 .sg-ghost .sg-svg { width:100%; height:100% }
-.sg-guide { flex:none; display:flex; height:58px; align-items:center; justify-content:center; gap:5px }
-.sg-guide > svg { width:57px; flex:none; filter:drop-shadow(0 2px 1px #683e2952) }
+.sg-guide { flex:none; display:flex; height:58px; align-items:center; justify-content:center; gap:10px }
+.sg-guide > img { flex:none; object-fit:cover; border:3px solid #fff9de; border-radius:17px; box-shadow:0 2px #c17b36,0 3px 5px #683e2952 }
 .sg-tip { position:relative; border-radius:16px; padding:7px 12px; background:#fff9de; font-size:13px; box-shadow:0 3px #d1a068; line-height:1.4 }
 .sg-tip::before { content:""; position:absolute; left:-5px; top:calc(50% - 5px); transform:rotate(45deg); width:10px; height:10px; background:inherit }
 .sg-tools { flex:none; display:flex; justify-content:space-around; margin-top:10px; height:90px }
@@ -240,7 +240,7 @@ html.sg-lock, html.sg-lock body { overflow:hidden; overscroll-behavior:none }
   .sg-board { margin-top:22px }
   .sg-sky::after { height:15px; mask:none }
   .sg-guide { height:38px }
-  .sg-guide > svg { width:38px }
+  .sg-guide > img { width:34px; height:34px; border-width:2px; border-radius:12px }
   .sg-tip { font-size:11px; padding:4px 8px }
   .sg-tools { height:74px }
   .sg-tools button { width:49px; height:49px }

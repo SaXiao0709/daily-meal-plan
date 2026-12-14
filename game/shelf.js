@@ -612,16 +612,7 @@
       </div>
       <div class="sg-board" id="sgBoard"></div>
       <div class="sg-guide">
-        <svg aria-hidden="true" viewBox="0 0 80 70">
-          <g stroke="#783f2a" stroke-width="3" stroke-linecap="round">
-            <circle fill="#ac6439" cx="18" cy="19" r="8"/><circle fill="#ac6439" cx="61" cy="19" r="8"/>
-            <path fill="#e7a15c" d="M9 41Q10 9 40 10T71 41Q79 64 40 64T9 41Z"/>
-            <path fill="#ffda9b" stroke="none" d="M20 48Q20 35 40 35T60 48Q60 60 40 60T20 48Z"/>
-            <path d="M21 33h5m28 0h5M38 42h4M40 42v6m-7 2q3 3 7-2 4 5 7 2" fill="none"/>
-            <path stroke="#f47853" stroke-width="5" d="M17 41h5m36 0h5"/>
-            <path fill="#71b341" d="M39 13Q22 14 23 3Q36 0 39 13Q42 0 55 3Q54 14 39 13Z"/>
-          </g>
-        </svg>
+        <img src="./assets/lulu/lulu_01.jpg" alt="水豚噜噜" width="48" height="48">
         <div class="sg-tip" id="sgTip"></div>
       </div>
       <footer class="sg-tools">

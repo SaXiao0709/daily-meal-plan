@@ -1096,7 +1096,7 @@ function loadShelfGame() {
   if (window.ShelfGame) return Promise.resolve(window.ShelfGame);
   if (shelfGameLoading) return shelfGameLoading;
   shelfGameLoading = new Promise((resolve, reject) => {
-    const v = '?v=3.6';
+    const v = '?v=3.6.1';
     const css = document.createElement('link');
     css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
     document.head.appendChild(css);

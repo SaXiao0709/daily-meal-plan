@@ -10,6 +10,23 @@ html.sg-lock, html.sg-lock body { overflow:hidden; overscroll-behavior:none }
   touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
 }
 .sg.open { display:flex }
+.sg.embedded {
+  position:relative; inset:auto; z-index:1; width:100%; height:100%;
+  border-radius:20px; padding:10px 10px 12px;
+  box-shadow:0 6px 20px rgba(110, 80, 55, 0.12), inset 0 0 0 1px rgba(255,255,255,0.45);
+}
+.sg.embedded .sg-sky::before { top:0; height:124px }
+.sg.embedded .sg-sky::after { top:112px }
+.sg.embedded .sg-head { height:42px }
+.sg.embedded .sg-stat { height:52px }
+.sg.embedded .sg-board { margin:38px auto 6px }
+.sg.embedded .sg-guide { height:46px }
+.sg.embedded .sg-guide > img { width:40px; height:40px; border-radius:13px }
+.sg.embedded .sg-tools { height:78px; margin-top:6px }
+.sg.embedded .sg-tools button { width:54px; height:54px }
+.sg.embedded .sg-tools button svg { width:30px; height:30px }
+.sg.embedded .sg-tools span { top:calc(100% + 7px); font-size:12.5px }
+.sg.embedded [data-act="close"] { display:none }
 .sg > * { width:100%; max-width:540px; margin-inline:auto }
 .sg .sg-sky { position:absolute; inset:0; max-width:none; z-index:-1; pointer-events:none }
 .sg-sky svg { display:block; width:100%; height:100% }

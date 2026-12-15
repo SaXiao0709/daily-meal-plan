@@ -578,12 +578,15 @@
     clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2l2.6 1.6"/></svg>'
   };
 
-  function ensureRoot() {
-    if (root) return;
+  function ensureRoot(container) {
+    if (root) {
+      if (container && root.parentElement !== container) container.appendChild(root);
+      return;
+    }
     root = document.createElement('div');
     root.id = 'shelfGame';
     root.className = 'sg';
-    root.setAttribute('role', 'dialog');
+    root.setAttribute('role', container ? 'region' : 'dialog');
     root.setAttribute('aria-label', '货架消消乐');
     root.innerHTML = `
       ${artwork()}
@@ -635,7 +638,7 @@
       <div class="sg-modal" id="sgTimeUp" hidden></div>
       <div class="sg-modal" id="sgLevels" hidden></div>
       <div class="sg-ghost" id="sgGhost" hidden></div>`;
-    document.body.appendChild(root);
+    (container || document.body).appendChild(root);
     root.addEventListener('click', onClick);
     root.addEventListener('pointerdown', () => {
       if (!ctx || ctx.state !== 'running') unlockAudio();
@@ -1160,19 +1163,24 @@
   function pushEntry() { try { history.pushState({ shelfGame: 1 }, ''); pushed = true; } catch (e) {} }
   function open(o) {
     opts = o || {};
-    ensureRoot();
+    const embedded = !!opts.embedded && !!opts.container;
+    ensureRoot(embedded ? opts.container : null);
+    root.classList.toggle('embedded', embedded);
     DB = load();
     persist();
     root.classList.add('open');
     if (opts.audio) unlockAudio(opts.audio);
-    document.documentElement.classList.add('sg-lock');
+    if (!embedded) document.documentElement.classList.add('sg-lock');
     busy = false;
     startLevel(DB.cur || 1, false);
-    if (!pushed && !selfPops) pushEntry();
-    if (!popBound) { window.addEventListener('popstate', onPop); popBound = true; }
+    requestAnimationFrame(() => { if (isOpen()) layout(); });
+    if (!embedded) {
+      if (!pushed && !selfPops) pushEntry();
+      if (!popBound) { window.addEventListener('popstate', onPop); popBound = true; }
+    }
   }
-  function close(fromPop) {
-    if (!root) return;
+  function pause() {
+    if (!root || !isOpen()) return;
     timerStop();
     if (S) saveProgress();
     root.classList.remove('open');
@@ -1180,7 +1188,18 @@
     $('#sgFx').replaceChildren();
     document.documentElement.classList.remove('sg-lock');
     ['#sgWin', '#sgLevels', '#sgTimeUp', '#sgSettings'].forEach(closeModal);
-    if (!fromPop && pushed) { pushed = false; try { selfPops++; history.back(); } catch (e) { selfPops = 0; } }
+  }
+  function close(fromPop) {
+    if (!root) return;
+    const embedded = root.classList.contains('embedded');
+    timerStop();
+    if (S) saveProgress();
+    root.classList.remove('open');
+    syncSound(false);
+    $('#sgFx').replaceChildren();
+    document.documentElement.classList.remove('sg-lock');
+    ['#sgWin', '#sgLevels', '#sgTimeUp', '#sgSettings'].forEach(closeModal);
+    if (!embedded && !fromPop && pushed) { pushed = false; try { selfPops++; history.back(); } catch (e) { selfPops = 0; } }
     if (opts.onClose) try { opts.onClose(); } catch (e) {}
   }
 
@@ -1201,7 +1220,7 @@
   }
 
   window.ShelfGame = {
-    open, close,
+    open, close, pause, layout: () => { if (isOpen()) layout(); },
     _debug: {
       solve, replay, buildLevel, generateLevel, levelParams, timeLimitSec, seedFor, itemCount, autoStep, addTime, syncTimer,
       state: () => S, running: () => running, FOODS, LEVEL_COUNT, LEVEL_SEEDS

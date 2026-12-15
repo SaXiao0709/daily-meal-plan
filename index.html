@@ -8,712 +8,1243 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="天使云小世界" />
-<meta name="theme-color" content="#F5EFE4" />
+<meta name="theme-color" content="#FAF6F0" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./assets/icon-lulu.png" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <title>天使云的小世界</title>
-<link rel="stylesheet" href="./weekend.css">
-<script type="module" src="./outings.mjs"></script>
+<link rel="stylesheet" href="./weekend.css?v=4.0" />
+<script type="module" src="./outings.mjs?v=4.0"></script>
 <style>
   :root {
     color-scheme: light;
-    /* 奶油燕麦底 */
-    --bg: #F5EFE4;
-    --bg-deep: #EDE4D4;
-    --paper: #FFFCF7;
-    --card: #FFFDF9;
-    --line: rgba(92, 74, 52, 0.10);
-    --line-strong: rgba(92, 74, 52, 0.18);
-    /* 鼠尾草绿 */
-    --sage: #5E7D62;
-    --sage-deep: #3E5A45;
-    --sage-ink: #2E4535;
-    --sage-soft: #E5EBDF;
-    --sage-mist: #F0F3EB;
-    /* 陶土暖橘 */
-    --clay: #C8714B;
-    --clay-deep: #A85A38;
-    --clay-soft: #F7E6DB;
-    --clay-mist: #FBF1EA;
-    /* 交通灯（低饱和） */
-    --g: #4E8A5E; --g-bg: #E3EFE2;
-    --a: #C08A2E; --a-bg: #F8EDD5;
-    --r: #B9533E; --r-bg: #F7E3DC;
-    /* 文字 */
-    --ink: #2B2621;
-    --ink-2: #5A5148;
-    --ink-3: #8F8578;
-    --radius: 22px;
-    --radius-s: 14px;
-    --shadow-1: 0 1px 2px rgba(74, 56, 36, 0.04), 0 6px 18px -8px rgba(74, 56, 36, 0.12);
-    --shadow-2: 0 2px 6px rgba(74, 56, 36, 0.05), 0 18px 40px -18px rgba(74, 56, 36, 0.28);
-    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    /* 暖阳奶油水豚色系 v4.0 */
+    --bg: #FAF6F0;
+    --card: #FFFFFF;
+    --surface-2: #F5EFE6;
+    --track: #EDE5DA;
+    --brand: #C87D4B;
+    --brand-deep: #B86B38;
+    --brand-soft: #FFF4E8;
+    --brand-ink: #6D3D1E;
+    /* 语义红绿灯 */
+    --g: #2E8B57; --g-bg: #ECF8F1;
+    --a: #C98218; --a-bg: #FFF7E6;
+    --r: #C94A4A; --r-bg: #FDF0F0;
+    /* 排版墨色 */
+    --ink: #2C241E;
+    --ink-2: #5C4E43;
+    --ink-3: #8C7A6B;
+    /* 边框与阴影 */
+    --border: rgba(138, 106, 79, 0.11);
+    --border-strong: rgba(138, 106, 79, 0.18);
+    --shadow-card: 0 4px 16px rgba(110, 80, 55, 0.05), 0 1px 2px rgba(110, 80, 55, 0.03);
+    --shadow-float: 0 12px 32px -8px rgba(85, 58, 36, 0.18), 0 2px 8px rgba(85, 58, 36, 0.06);
+    /* 圆角与字体 */
+    --radius-card: 18px;
+    --radius-inset: 12px;
+    --radius-pill: 999px;
     --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-    --num: "SF Pro Rounded", ui-rounded, -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
-    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-    --ease-out: cubic-bezier(.22, 1, .36, 1);
-    /* ProMotion 120Hz 顺滑弹簧（轻微回弹，不发飘） */
-    --ease-pro: cubic-bezier(.32, 1.28, .52, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    /* 安全区与导航栏尺寸 */
     --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
-    --tabbar-h: 64px;
+    --topbar-h: 48px;
+    --tabbar-h: 62px;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
   button, a, label, input, textarea, select, [onclick], [role="switch"] { touch-action: manipulation; }
   body {
-    background:
-      radial-gradient(120% 60% at 100% 0%, rgba(200, 113, 75, 0.10) 0%, rgba(200, 113, 75, 0) 55%),
-      radial-gradient(90% 50% at 0% 8%, rgba(94, 125, 98, 0.12) 0%, rgba(94, 125, 98, 0) 60%),
-      var(--bg);
-    background-repeat: no-repeat;
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 14px;
     line-height: 1.55;
-    letter-spacing: 0.01em;
-    padding-bottom: calc(var(--tabbar-h) + 34px + var(--safe-b));
-    padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
     max-width: 520px;
     margin: 0 auto;
     min-height: 100vh;
     min-height: 100dvh;
+    padding-top: calc(var(--topbar-h) + var(--safe-t));
+    padding-bottom: calc(var(--tabbar-h) + 24px + var(--safe-b));
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
     overflow-x: hidden;
     overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
   }
+  body.tab-game-active {
+    padding-bottom: calc(var(--tabbar-h) + var(--safe-b));
+    overflow: hidden;
+  }
+  body.sheet-open { overflow: hidden; }
   button, input, textarea { font-family: inherit; color: inherit; }
   button { cursor: pointer; border: none; background: none; }
-  .num { font-family: var(--num); font-variant-numeric: tabular-nums; letter-spacing: 0; }
-  svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* ───────── Header ───────── */
-  .hero { padding: calc(14px + var(--safe-t)) 18px 4px; }
-  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; object-fit: cover; display: block; background: #F6E6D2; border: 1.5px solid rgba(255, 244, 228, 0.95); box-shadow: 0 0 0 1px rgba(214, 160, 110, 0.3), 0 4px 10px -4px rgba(120, 80, 40, 0.45); }
-  .brand-name { font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
-  .brand-ver { font-size: 10px; color: var(--ink-3); font-weight: 600; margin-left: 4px; letter-spacing: 0.04em; }
-  .sync-pill {
-    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-    font-size: 11.5px; font-weight: 600; padding: 6px 11px 6px 9px; border-radius: 999px;
-    background: rgba(255, 253, 249, 0.7); border: 1px solid var(--line);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    transition: transform .2s var(--ease-spring);
+  .num { font-variant-numeric: tabular-nums; }
+  svg.i {
+    width: 18px; height: 18px; flex-shrink: 0;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
   }
-  .sync-pill:active { transform: scale(.95); }
-  .sync-pill .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 3px rgba(192, 138, 46, 0.18); }
-  .sync-pill.ok { color: var(--sage-deep); }
-  .sync-pill.ok .dot-live { background: var(--g); box-shadow: 0 0 0 3px rgba(78, 138, 94, 0.18); animation: breathe 2.6s ease-in-out infinite; }
-  .sync-pill.no { color: var(--clay-deep); }
 
-  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 4px; }
-  .greet { font-family: var(--serif); font-size: 25px; line-height: 1.3; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 4px; }
-  .greet em { font-style: normal; color: var(--sage); }
-  .hero-sub { font-size: 12.5px; color: var(--ink-2); margin-bottom: 14px; }
-
-  .today-card {
-    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-2);
-    border: 1px solid rgba(255, 255, 255, 0.7); padding: 14px; position: relative; overflow: hidden;
+  /* ───────── 48px 自适应紧凑顶栏 ───────── */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 520px;
+    height: calc(var(--topbar-h) + var(--safe-t));
+    padding: var(--safe-t) 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(250, 246, 240, 0.90);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid var(--border);
+    z-index: 90;
   }
-  .today-main { display: flex; align-items: center; gap: 14px; }
-  .ring { width: 74px; height: 74px; position: relative; flex-shrink: 0; }
-  .ring svg { width: 74px; height: 74px; transform: rotate(-90deg); }
-  .ring .trk { stroke: var(--sage-soft); }
-  .ring .bar { stroke: var(--sage); transition: stroke-dashoffset .8s var(--ease-out), stroke .3s; }
-  .today-card.workout .ring .bar { stroke: var(--clay); }
-  .ring-val { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .ring-val b { font-family: var(--num); font-size: 19px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-  .ring-val span { font-size: 9.5px; color: var(--ink-3); margin-top: 3px; letter-spacing: 0.06em; }
-  .stats { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; min-width: 0; }
-  .stat-k { font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.04em; }
-  .stat-v { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
-  .stat-v small { font-size: 10.5px; font-weight: 600; color: var(--ink-3); margin-left: 2px; }
-
-  .workout-toggle {
-    margin-top: 12px; border-radius: 16px; padding: 10px 12px;
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    background: var(--bg); border: 1px solid transparent; cursor: pointer; user-select: none; -webkit-user-select: none;
-    transition: background .3s, border-color .3s;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
-  .workout-toggle.active { background: var(--clay-mist); border-color: rgba(200, 113, 75, 0.22); }
-  .wt-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .wt-ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--paper); color: var(--ink-3); flex-shrink: 0; transition: all .3s; }
-  .workout-toggle.active .wt-ico { background: var(--clay); color: #fff; }
-  .wt-left { font-size: 13px; font-weight: 650; font-weight: 600; }
-  .wt-sub { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .switch { width: 44px; height: 26px; background: #DCD2C2; border-radius: 999px; position: relative; transition: background .25s; flex-shrink: 0; }
-  .switch::after {
-    content: ""; width: 22px; height: 22px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); transition: transform .35s var(--ease-spring);
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--brand-soft);
+    border: 1.5px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(110, 80, 55, 0.16);
   }
-  .workout-toggle.active .switch { background: var(--clay); }
-  .workout-toggle.active .switch::after { transform: translateX(18px); }
+  .brand-title {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+  }
+  .brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand-ver {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .top-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--card);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    transition: transform .18s var(--ease-out), background .18s;
+  }
+  .top-pill:active { transform: scale(.95); }
+  .top-pill svg.i { width: 13px; height: 13px; color: var(--brand); }
+  .top-pill .dot-live {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--a); flex-shrink: 0;
+  }
+  .top-pill.ok .dot-live { background: var(--g); }
+  .top-pill.ok { color: var(--g); }
+  .top-pill.no { color: var(--brand-deep); }
+  .top-pill[hidden] { display: none; }
+  .top-pill.fb-trigger {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    border-color: rgba(200, 125, 75, 0.22);
+  }
 
-  /* ───────── Main ───────── */
-  .container { padding: 18px 16px 8px; }
+  /* ───────── 主内容区与页面使命头 ───────── */
+  .container { padding: 14px 16px 8px; }
+  body.tab-game-active .container { padding: 10px 12px 10px; }
   .panel { display: none; }
-  .panel.active { display: block; animation: panelIn .42s var(--ease-out) both; }
-  .section-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 4px 10px; }
-  .section-label h2 { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 0.03em; }
-  .section-label .meta { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .panel.active { display: block; animation: panelIn .22s var(--ease-out) both; }
+  #panel-game.active {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--topbar-h) - var(--safe-t) - var(--tabbar-h) - var(--safe-b) - 20px);
+  }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
 
+  .page-head {
+    margin: 2px 2px 14px;
+  }
+  .page-head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .page-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .page-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .page-sub {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.45;
+  }
+
+  /* ───────── 苹果风二级分段控件 ───────── */
+  .seg-control {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    border-radius: 13px;
+    background: var(--track);
+    margin-bottom: 14px;
+  }
+  .seg-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 10px;
+    background: var(--card);
+    box-shadow: 0 2px 8px rgba(110, 80, 55, 0.10), 0 1px 2px rgba(110, 80, 55, 0.05);
+    transition: transform .24s var(--ease-out);
+    pointer-events: none;
+  }
+  .seg-control[data-active="1"] .seg-thumb { transform: translateX(100%); }
+  .seg-btn {
+    position: relative;
+    z-index: 1;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: color .2s var(--ease-out);
+  }
+  .seg-btn.active { color: var(--ink); }
+  .subpanel { display: none; }
+  .subpanel.active { display: block; animation: panelIn .2s var(--ease-out) both; }
+
+  /* ───────── 通用卡片与排版 ───────── */
   .box {
-    background: var(--card); border-radius: var(--radius); padding: 16px;
-    margin-bottom: 14px; box-shadow: var(--shadow-1); border: 1px solid rgba(255, 255, 255, 0.6);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
   }
-  .box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
-  .box-head h3 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .h-ico { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--sage-soft); color: var(--sage-deep); flex-shrink: 0; }
-  .h-ico svg.i { width: 16px; height: 16px; }
-  .h-ico.clay { background: var(--clay-soft); color: var(--clay-deep); }
-  .box-sub { font-size: 12.5px; color: var(--ink-2); margin-bottom: 12px; line-height: 1.6; }
-  .date-chip { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; background: var(--bg); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .box-head h2, .box-head h3 {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .h-ico {
+    width: 28px; height: 28px; border-radius: 9px;
+    display: grid; place-items: center;
+    background: var(--brand-soft); color: var(--brand-deep);
+    flex-shrink: 0;
+  }
+  .h-ico svg.i { width: 15px; height: 15px; }
+  .h-ico.green { background: var(--g-bg); color: var(--g); }
+  .box-sub {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+  .meta-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    background: var(--surface-2);
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .meta-pill.brand {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+  }
+  .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin: 0 2px 8px;
+  }
 
-  .field-label { font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.06em; margin: 2px 2px 8px; }
+  /* ───────── 按钮系统 ───────── */
+  .btn-row { display: flex; gap: 8px; }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 13px; font-weight: 600; white-space: nowrap;
+    transition: transform .18s var(--ease-out), background .18s, opacity .18s;
+  }
+  .btn-primary {
+    flex: 1; min-width: 0; height: 44px; padding: 0 14px;
+    font-size: 14px; color: #FFFFFF;
+    background: var(--brand);
+    box-shadow: 0 6px 16px -6px rgba(184, 107, 56, 0.55);
+  }
+  .btn-primary:active { transform: scale(.97); background: var(--brand-deep); }
+  .btn-primary.green {
+    background: var(--g);
+    box-shadow: 0 6px 16px -6px rgba(46, 139, 87, 0.48);
+  }
+  .btn-ghost {
+    height: 44px; padding: 0 14px; font-size: 13px;
+    background: var(--surface-2); color: var(--ink-2);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:active { transform: scale(.97); }
+  .btn-ghost.sm {
+    height: 30px; padding: 0 11px; font-size: 12px;
+    border-radius: var(--radius-pill);
+  }
+  .btn-ghost.sm svg.i { width: 13px; height: 13px; }
+  .btn-primary svg.i { width: 16px; height: 16px; }
+  .spin svg.i { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Gut check */
-  .gut-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  /* ───────── 今日页 · 水豚噜噜陪伴卡 ───────── */
+  .weather-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: var(--radius-card);
+    padding: 13px 14px;
+    margin-bottom: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: background .3s var(--ease-out), border-color .3s;
+  }
+  .weather-card.sun { background: #FFFBF2; border-color: rgba(201, 130, 24, 0.18); }
+  .weather-card.cozy { background: #FFF8F2; border-color: rgba(200, 125, 75, 0.18); }
+  .lulu {
+    width: 84px; height: 84px; flex-shrink: 0; position: relative; display: block;
+    border-radius: 16px; overflow: hidden;
+    background: var(--surface-2);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 16px -6px rgba(110, 80, 55, 0.28);
+    transform-origin: 50% 90%;
+  }
+  .lulu img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: opacity .22s var(--ease-out), transform .22s var(--ease-out);
+    -webkit-user-drag: none; user-select: none;
+  }
+  .lulu img.swap { opacity: 0; transform: scale(.94); }
+  .lulu.wiggle { animation: wiggle .7s var(--ease-out); }
+  @keyframes wiggle {
+    0% { transform: rotate(0) scale(1); }
+    22% { transform: rotate(-7deg) scale(1.04, .96); }
+    48% { transform: rotate(5deg) scale(.98, 1.03); }
+    74% { transform: rotate(-2deg); }
+    100% { transform: rotate(0) scale(1); }
+  }
+  .lulu-bubble {
+    position: absolute; left: 10px; bottom: calc(100% - 6px); z-index: 30;
+    max-width: min(260px, calc(100% - 20px)); width: max-content;
+    background: var(--card); color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.5;
+    padding: 9px 12px; border-radius: 14px 14px 14px 4px;
+    box-shadow: var(--shadow-float); border: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 6px;
+    opacity: 0; transform: translateY(6px) scale(.94); transform-origin: 10% 100%;
+    pointer-events: none;
+    transition: opacity .2s var(--ease-out), transform .24s var(--ease-out);
+  }
+  .lulu-bubble.show { opacity: 1; transform: none; }
+  .lulu-bubble svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
+  .lulu-bubble .lb-txt { display: flex; flex-direction: column; gap: 2px; }
+  .lulu-bubble .lb-cap { font-size: 11px; color: var(--brand-deep); }
+  .wx-main { flex: 1; min-width: 0; }
+  .wx-top { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .wx-temp { font-size: 24px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+  .wx-cond { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .wx-loc {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 11px; color: var(--ink-3); margin-left: auto; white-space: nowrap;
+  }
+  .wx-loc svg.i { width: 12px; height: 12px; }
+  .wx-range { font-size: 11.5px; color: var(--ink-3); margin: 2px 0 5px; }
+  .wx-msg { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+  .lulu-hint {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+    font-size: 11px; font-weight: 600; color: var(--brand-deep);
+    cursor: pointer; max-width: 100%;
+  }
+  .lulu-hint::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--brand); flex-shrink: 0;
+  }
+
+  /* ───────── 今日页 · 模块 1 今日餐单速览卡 ───────── */
+  .target-strip {
+    background: var(--surface-2);
+    border-radius: var(--radius-inset);
+    padding: 11px 12px;
+    margin-bottom: 12px;
+  }
+  .target-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .target-nums {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+  .target-nums b { color: var(--ink); font-weight: 700; }
+  .workout-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    flex-shrink: 0;
+    transition: background .2s, border-color .2s, color .2s, transform .18s var(--ease-out);
+  }
+  .workout-pill:active { transform: scale(.95); }
+  .workout-pill svg.i { width: 13px; height: 13px; color: var(--ink-3); }
+  .workout-pill.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+  .workout-pill.active svg.i { color: #FFFFFF; }
+  .prog-track {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(138, 106, 79, 0.13);
+    overflow: hidden;
+  }
+  .prog-track i {
+    display: block; height: 100%; width: 0;
+    border-radius: inherit;
+    background: var(--brand);
+    transition: width .35s var(--ease-out), background .25s;
+  }
+  .prog-track.done i { background: var(--g); }
+  .target-sub {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  .brief-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .brief-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-inset);
+    background: var(--surface-2);
+    text-align: left;
+    width: 100%;
+    transition: background .18s, transform .18s var(--ease-out);
+  }
+  .brief-item:active { transform: scale(.985); }
+  .brief-item.checked { background: var(--g-bg); }
+  .brief-check {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+    border: 1.6px solid rgba(138, 106, 79, 0.35);
+    background: var(--card);
+    display: grid; place-items: center; color: transparent;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .brief-check svg.i { width: 12px; height: 12px; stroke-width: 2.8; }
+  .brief-item.checked .brief-check {
+    background: var(--g); border-color: var(--g); color: #FFFFFF;
+  }
+  .brief-main { flex: 1; min-width: 0; }
+  .brief-top {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+  .brief-slot {
+    font-size: 11.5px; font-weight: 700; color: var(--brand-deep);
+  }
+  .brief-item.wf .brief-slot { color: var(--a); }
+  .brief-meta {
+    font-size: 11px; color: var(--ink-3); margin-left: auto;
+  }
+  .brief-title {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.45;
+  }
+  .brief-item.checked .brief-title { color: var(--g); }
+
+  .brief-snack-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-inset);
+    background: var(--brand-soft);
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: var(--brand-ink);
+  }
+  .brief-snack-bar button {
+    font-size: 12px; font-weight: 700; color: var(--brand-deep);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .brief-cta {
+    width: 100%;
+    height: 40px;
+    border-radius: var(--radius-inset);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--brand-deep);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform .18s var(--ease-out), background .18s;
+  }
+  .brief-cta:active { transform: scale(.98); background: var(--brand-soft); }
+
+  /* ───────── 今日页 · 模块 2 肠胃打卡 & 饮食拍照 ───────── */
+  .gut-opts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
   .gut-btn {
-    border: 1.5px solid transparent; background: var(--bg); border-radius: 16px;
-    padding: 10px 2px 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-2);
-    display: flex; flex-direction: column; align-items: center; gap: 5px; white-space: nowrap;
-    transition: transform .3s var(--ease-spring), background .2s, border-color .2s, color .2s;
+    position: relative;
+    border: 1.5px solid transparent;
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 10px 2px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    white-space: nowrap;
+    transition: transform .2s var(--ease-out), background .2s, border-color .2s, color .2s;
   }
-  .gut-btn svg { width: 28px; height: 28px; }
-  .gut-btn:active { transform: scale(.92); }
-  .gut-btn.active { background: var(--sage-mist); border-color: var(--sage); color: var(--sage-deep); animation: pop .45s var(--ease-spring); }
-  .gut-btn.warn.active { background: var(--clay-mist); border-color: var(--clay); color: var(--clay-deep); }
-
-  textarea, .text-input {
-    width: 100%; padding: 12px 14px; border-radius: var(--radius-s); border: 1.5px solid transparent;
-    background: var(--bg); font-size: 16px; color: var(--ink); outline: none; line-height: 1.55;
-    -webkit-appearance: none; appearance: none; transition: border-color .2s, background .2s, box-shadow .2s;
+  .gut-btn svg { width: 26px; height: 26px; }
+  .gut-btn:active { transform: scale(.93); }
+  .gut-btn.active { background: var(--g-bg); border-color: var(--g); color: var(--g); }
+  .gut-btn.warn.active { background: var(--r-bg); border-color: var(--r); color: var(--r); }
+  .gut-btn .gc {
+    position: absolute; top: 4px; right: 5px;
+    min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+    font-size: 10px; line-height: 16px; font-weight: 700;
+    color: #FFFFFF; background: var(--g);
   }
-  textarea::placeholder, .text-input::placeholder { color: #ADA392; }
-  textarea:focus, .text-input:focus { border-color: rgba(94, 125, 98, 0.55); background: var(--paper); box-shadow: 0 0 0 4px rgba(94, 125, 98, 0.10); }
-  textarea { min-height: 96px; resize: vertical; margin-bottom: 10px; display: block; }
-  .input-wrap { position: relative; margin-bottom: 12px; }
-  .input-wrap .text-input { padding-left: 40px; padding-right: 44px; }
-  .input-wrap .lead { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; display: flex; }
-  .input-wrap .trail { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 12px; font-weight: 600; pointer-events: none; }
+  .gut-btn.warn .gc { background: var(--r); }
 
-  .quick-prompts { display: flex; gap: 7px; margin: 0 -16px 12px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .gut-tl-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 6px; }
+  .gut-tl-head .field-label { margin: 0; }
+  .gut-tl-head span.num { font-size: 11.5px; color: var(--ink-3); }
+  .gut-tl { margin-bottom: 12px; }
+  .gut-empty {
+    font-size: 12.5px; color: var(--ink-3); padding: 10px 12px;
+    background: var(--surface-2); border-radius: var(--radius-inset); line-height: 1.55;
+  }
+  .gl { position: relative; padding: 0 0 4px 20px; }
+  .gl::before { content: ""; position: absolute; left: 5px; top: 15px; bottom: -4px; width: 1.5px; background: var(--border-strong); }
+  .gl:last-child::before { display: none; }
+  .gl-dot {
+    position: absolute; left: 0; top: 8px; width: 11px; height: 11px;
+    border-radius: 50%; border: 2.5px solid var(--g); background: var(--card);
+  }
+  .gl.amber .gl-dot { border-color: var(--a); }
+  .gl.red .gl-dot { border-color: var(--r); }
+  .gl-row {
+    display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left;
+    padding: 5px 8px; border-radius: 10px;
+    transition: background .16s;
+  }
+  .gl-row:active { background: var(--surface-2); }
+  .gl-time { font-size: 13.5px; font-weight: 700; color: var(--ink); flex-shrink: 0; }
+  .gl-feel { font-size: 13px; font-weight: 600; color: var(--g); flex-shrink: 0; }
+  .gl.amber .gl-feel { color: var(--a); }
+  .gl.red .gl-feel { color: var(--r); }
+  .gl-note { font-size: 12px; color: var(--ink-3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .gl-edit-ico { color: var(--ink-3); opacity: .6; display: flex; }
+  .gl-edit-ico svg.i { width: 13px; height: 13px; }
+  .gl-edit {
+    display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px;
+    margin: 4px 0 8px 6px; padding: 10px;
+    background: var(--surface-2); border-radius: var(--radius-inset);
+  }
+  .gl-edit .text-input { padding: 8px 10px; background: var(--card); min-width: 0; font-size: 14px; }
+  .gl-edit .acts { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; }
+  .gl-del { color: var(--r); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px; }
+  .gl-del svg.i { width: 14px; height: 14px; }
+  .gl-done { font-size: 12.5px; font-weight: 600; color: #FFFFFF; background: var(--brand); padding: 6px 14px; border-radius: var(--radius-pill); }
+
+  .gut-send {
+    background: var(--g-bg); border-radius: var(--radius-inset); padding: 10px 12px;
+    font-size: 12.5px; color: var(--g); line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .gut-send:not([hidden]) { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+  .gut-send button { flex: none; height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
+
+  .quick-prompts {
+    display: flex; gap: 7px; margin: 0 -16px 10px; padding: 0 16px;
+    overflow-x: auto; scrollbar-width: none;
+  }
   .quick-prompts::-webkit-scrollbar { display: none; }
   .qp {
     display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap;
-    font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px;
-    background: var(--paper); color: var(--ink-2); border: 1px solid var(--line-strong);
-    transition: transform .25s var(--ease-spring), background .2s;
+    font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: var(--radius-pill);
+    background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border);
+    transition: transform .18s var(--ease-out), background .18s;
   }
-  .qp svg.i { width: 14px; height: 14px; color: var(--sage); }
-  .qp:active { transform: scale(.94); background: var(--sage-mist); }
+  .qp svg.i { width: 13px; height: 13px; color: var(--brand); }
+  .qp:active { transform: scale(.95); background: var(--brand-soft); }
 
-  .btn-row { display: flex; gap: 8px; }
-  .btn-primary, .btn-warm, .btn-ghost {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    border-radius: 16px; font-weight: 700; white-space: nowrap;
-    transition: transform .38s var(--ease-pro), box-shadow .2s, background .2s;
+  .photo-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .photo-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    height: 42px; padding: 0 12px; border-radius: var(--radius-inset);
+    border: 1.5px dashed rgba(200, 125, 75, 0.45);
+    background: var(--brand-soft); color: var(--brand-deep);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: transform .18s var(--ease-out), background .18s;
   }
-  .btn-primary, .btn-warm { flex: 1; padding: 13px 12px; font-size: 14.5px; color: #fff; min-width: 0; }
-  .btn-primary { background: linear-gradient(160deg, #6C8C6F 0%, var(--sage-deep) 100%); box-shadow: 0 10px 20px -10px rgba(62, 90, 69, 0.7), inset 0 1px 0 rgba(255,255,255,0.18); }
-  .btn-warm { background: linear-gradient(160deg, #D78A63 0%, var(--clay-deep) 100%); box-shadow: 0 10px 20px -10px rgba(168, 90, 56, 0.75), inset 0 1px 0 rgba(255,255,255,0.2); }
-  .btn-ghost { padding: 12px 14px; background: var(--bg); color: var(--ink-2); font-size: 13px; font-weight: 600; border: 1px solid var(--line); }
-  .btn-ghost.sm { padding: 6px 11px; font-size: 12px; border-radius: 999px; }
-  .btn-ghost.sm svg.i { width: 14px; height: 14px; }
-  .btn-primary svg.i, .btn-warm svg.i { width: 17px; height: 17px; }
-  .btn-primary:active, .btn-warm:active, .btn-ghost:active { transform: scale(.96); }
-  .spin svg.i { animation: spin .8s linear infinite; }
+  .photo-btn:active { transform: scale(.98); }
+  .photo-btn svg.i { width: 17px; height: 17px; }
+  .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none; }
+  .photo-preview {
+    display: none; align-items: center; gap: 11px; padding: 8px; margin-bottom: 10px;
+    background: var(--surface-2); border-radius: var(--radius-inset);
+  }
+  .photo-preview.show { display: flex; }
+  .photo-preview img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+  .pp-info { flex: 1; min-width: 0; }
+  .pp-t { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .pp-s { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+  .pp-s b { color: var(--brand-deep); }
+  .pp-x {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--card); color: var(--ink-2); flex-shrink: 0;
+  }
+  .pp-x svg.i { width: 15px; height: 15px; }
 
-  /* Inbox */
-  .unlock-card, .reply-wait, .gut-send {
-    background: var(--sage-mist); border-radius: 16px; padding: 14px;
-    font-size: 13px; line-height: 1.65; color: var(--sage-ink); overflow-wrap: anywhere;
+  textarea, .text-input {
+    width: 100%; padding: 11px 13px; border-radius: var(--radius-inset);
+    border: 1.5px solid transparent; background: var(--surface-2);
+    font-size: 15px; color: var(--ink); outline: none; line-height: 1.55;
+    -webkit-appearance: none; appearance: none;
+    transition: border-color .18s, background .18s, box-shadow .18s;
   }
-  .unlock-card .text-input { margin: 12px 0 9px; background: var(--card); font-size: 16px; }
+  textarea::placeholder, .text-input::placeholder { color: #A8988A; }
+  textarea:focus, .text-input:focus {
+    border-color: rgba(200, 125, 75, 0.55);
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(200, 125, 75, 0.12);
+  }
+  textarea { min-height: 88px; resize: vertical; margin-bottom: 10px; display: block; }
+  .input-wrap { position: relative; margin-bottom: 12px; }
+  .input-wrap .text-input { padding-left: 38px; padding-right: 40px; height: 44px; }
+  .input-wrap .lead { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; display: flex; }
+  .input-wrap .trail { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 12px; font-weight: 600; pointer-events: none; }
+
+  /* ───────── 今日页 · 模块 3 加密顾问回复流 ───────── */
+  .unlock-card, .reply-wait {
+    border-radius: var(--radius-inset); padding: 14px;
+    font-size: 13px; line-height: 1.6; overflow-wrap: anywhere;
+  }
+  .unlock-card { background: var(--surface-2); color: var(--ink-2); }
+  .unlock-card .text-input { margin: 10px 0 9px; background: var(--card); font-size: 15px; }
   .unlock-card button { width: 100%; }
-  .unlock-note { color: var(--clay-deep); font-size: 12.5px; }
-  .unlock-note:not(:empty) { margin-top: 9px; }
-  .reply-wait:not([hidden]), .gut-send:not([hidden]) { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
-  .gut-send { scroll-margin-bottom: calc(var(--tabbar-h) + var(--safe-b) + 32px); padding: 10px 12px; justify-content: space-between; font-size: 12px; }
-  .gut-send button { flex: none; border-radius: 12px; font-size: 12.5px; padding: 11px 10px; }
-  .reply-wait { background: var(--clay-mist); color: var(--ink-2); }
-  .reply-wait img { border-radius: 50%; flex: none; align-self: flex-start; margin-top: 3px; }
-  .reply-wait.writing img { animation: breathe 2s ease-in-out infinite; }
-  .reply-wait strong { display: block; font-size: 14px; color: var(--clay-deep); }
-  .reply-wait small { display: block; margin-top: 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .msg-card.fresh .msg-body { animation: replyIn 1.8s var(--ease-out); }
-  @keyframes replyIn { from { opacity: .55; background: var(--clay-mist); transform: translateY(5px); } }
-  .msg-card { position: relative; padding: 2px 0 14px 18px; margin-bottom: 4px; }
-  .msg-card::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 0; width: 1.5px; background: linear-gradient(var(--sage-soft), rgba(229,235,223,0)); }
-  .msg-card::after { content: ""; position: absolute; left: 0; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2.5px solid var(--sage); }
+  .unlock-note { color: var(--r); font-size: 12px; }
+  .unlock-note:not(:empty) { margin-top: 8px; }
+  .reply-wait { background: var(--brand-soft); color: var(--ink-2); margin-bottom: 12px; }
+  .reply-wait:not([hidden]) { display: flex; gap: 11px; align-items: flex-start; }
+  .reply-wait img { border-radius: 50%; flex: none; object-fit: cover; border: 2px solid #FFFFFF; }
+  .reply-wait strong { display: block; font-size: 14px; color: var(--brand-deep); }
+  .reply-wait small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--ink-3); }
+
+  .msg-card { position: relative; padding: 2px 0 14px 16px; }
+  .msg-card::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 0; width: 1.5px; background: var(--border-strong); }
+  .msg-card::after { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--card); border: 2.5px solid var(--brand); }
   .msg-card:last-child { padding-bottom: 2px; }
   .msg-card:last-child::before { display: none; }
+  .msg-card.fresh .msg-body { animation: replyIn 1.4s var(--ease-out); }
+  @keyframes replyIn { from { opacity: .6; background: var(--brand-soft); transform: translateY(4px); } }
   .msg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-  .msg-title { font-size: 14px; font-weight: 700; color: var(--sage-ink); line-height: 1.4; }
-  .msg-time { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .msg-body { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; white-space: pre-line; background: var(--sage-mist); border-radius: 4px 16px 16px 16px; padding: 11px 13px; word-break: break-word; }
-  .msg-tip { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; color: var(--sage-deep); margin-top: 8px; line-height: 1.55; }
-  .msg-tip svg.i { width: 15px; height: 15px; margin-top: 1px; color: var(--a); }
-  .empty { text-align: center; padding: 18px 10px 8px; color: var(--ink-3); font-size: 12.5px; }
-  .empty svg { width: 54px; height: 54px; margin-bottom: 6px; }
+  .msg-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .msg-time { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+  .msg-body {
+    font-size: 13.5px; color: var(--ink-2); line-height: 1.68; white-space: pre-line;
+    background: var(--surface-2); border-radius: 4px 14px 14px 14px;
+    padding: 11px 13px; word-break: break-word;
+  }
+  .msg-tip { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--brand-ink); margin-top: 7px; line-height: 1.55; }
+  .msg-tip svg.i { width: 14px; height: 14px; margin-top: 2px; color: var(--brand); }
+  .empty { text-align: center; padding: 20px 10px 8px; color: var(--ink-3); font-size: 13px; line-height: 1.6; }
 
-  /* Pantry */
-  .pantry-progress { height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; margin-top: 4px; }
-  .pantry-progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #8EA98C, var(--sage)); transition: width .5s var(--ease-out); }
-  .picked-badge { display: inline-flex; align-items: baseline; gap: 2px; font-size: 12px; font-weight: 700; color: var(--clay-deep); background: var(--clay-mist); padding: 4px 10px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--ink-3); margin-bottom: 4px; flex-wrap: wrap; }
+  /* ───────── 食谱页 · 7 天菜谱 ───────── */
+  .menu-banner {
+    display: flex; gap: 9px; align-items: flex-start;
+    background: var(--brand-soft); border: 1px solid rgba(200, 125, 75, 0.18);
+    border-radius: var(--radius-inset); padding: 11px 13px;
+    font-size: 12.5px; color: var(--brand-ink); margin-bottom: 12px; line-height: 1.55;
+  }
+  .menu-banner svg.i { width: 16px; height: 16px; color: var(--brand); margin-top: 2px; }
+  .day-strip {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+    margin-bottom: 14px; background: var(--card); padding: 5px;
+    border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-card);
+  }
+  .day-btn {
+    padding: 7px 0 8px; border-radius: 12px; color: var(--ink-2);
+    font-size: 11.5px; font-weight: 600; text-align: center; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    transition: background .18s, color .18s, transform .18s var(--ease-out);
+  }
+  .day-btn b { font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+  .day-btn span { font-size: 10px; color: var(--ink-3); }
+  .day-btn:active { transform: scale(.93); }
+  .day-btn.today::after {
+    content: ""; position: absolute; bottom: 3px; width: 4px; height: 4px;
+    border-radius: 50%; background: var(--brand);
+  }
+  .day-btn.active { background: var(--brand); color: #FFFFFF; }
+  .day-btn.active span { color: rgba(255, 255, 255, 0.8); }
+  .day-btn.active.today::after { background: #FFFFFF; }
+
+  .day-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 10px; margin: 0 2px 12px;
+  }
+  .day-title { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .day-trick {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 600; color: var(--brand-deep);
+    background: var(--brand-soft); padding: 3px 9px; border-radius: var(--radius-pill); margin-top: 5px;
+  }
+  .day-trick svg.i { width: 12px; height: 12px; }
+  .day-sum { text-align: right; flex-shrink: 0; }
+  .day-sum b { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .day-sum small { display: block; font-size: 11px; color: var(--ink-3); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-card); padding: 14px 15px; margin-bottom: 10px;
+    cursor: pointer; box-shadow: var(--shadow-card);
+    display: flex; gap: 12px; align-items: flex-start;
+    transition: transform .18s var(--ease-out), background .2s, border-color .2s;
+    user-select: none; -webkit-user-select: none;
+  }
+  .card:active { transform: scale(.985); }
+  .card.workout-card { background: var(--brand-soft); border-color: rgba(200, 125, 75, 0.22); }
+  .card.checked { background: var(--g-bg); border-color: rgba(46, 139, 87, 0.2); box-shadow: none; }
+  .card-body { flex: 1; min-width: 0; }
+  .meal-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .meal-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .meal-tag svg.i { width: 14px; height: 14px; color: var(--brand); }
+  .meal-tag.wf { color: var(--brand-deep); }
+  .tl {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; padding: 2px 8px;
+    border-radius: var(--radius-pill); white-space: nowrap;
+  }
+  .tl.green { background: var(--g-bg); color: var(--g); }
+  .tl.amber { background: var(--a-bg); color: var(--a); }
+  .tl.red { background: var(--r-bg); color: var(--r); }
+  .ldot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .ldot.green { background: var(--g); }
+  .ldot.amber { background: var(--a); }
+  .ldot.red { background: var(--r); }
+  .meal-title { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.48; margin-bottom: 4px; }
+  .meal-detail { font-size: 12.5px; color: var(--ink-3); line-height: 1.55; }
+  .meal-nums { display: flex; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+  .meal-nums b { font-weight: 700; color: var(--ink); }
+  .card.checked .meal-title { color: var(--g); }
+  .check-circle {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1.6px solid rgba(138, 106, 79, 0.32);
+    flex-shrink: 0; margin-top: 2px;
+    display: grid; place-items: center; color: transparent; background: var(--card);
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .check-circle svg.i { width: 14px; height: 14px; stroke-width: 2.6; }
+  .card.checked .check-circle { background: var(--g); border-color: var(--g); color: #FFFFFF; }
+  .menu-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+  /* ───────── 食谱页 · 买菜实时生谱 ───────── */
+  .pantry-progress { height: 6px; border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+  .pantry-progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--brand); transition: width .35s var(--ease-out); }
+  .legend { display: flex; gap: 12px; font-size: 11.5px; color: var(--ink-3); flex-wrap: wrap; }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .ldot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-  .ldot.green { background: var(--g); } .ldot.amber { background: var(--a); } .ldot.red { background: var(--r); }
 
-  .pantry-group { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
-  .pantry-group:first-child { border-top: none; margin-top: 4px; padding-top: 4px; }
+  .pantry-group { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--border); }
+  .pantry-group:first-child { border-top: none; margin-top: 0; padding-top: 0; }
   .pantry-cat { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
-  .pantry-cat .h-ico { width: 30px; height: 30px; }
-  .pc-t { font-size: 14px; font-weight: 700; line-height: 1.3; }
-  .pc-s { font-size: 11px; color: var(--ink-3); line-height: 1.35; }
-  .pc-n { margin-left: auto; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pc-t { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .pc-s { font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
+  .pc-n { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
   .pantry-grid { display: flex; flex-wrap: wrap; gap: 7px; }
   .p-chip {
-    padding: 8px 12px 8px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
-    background: var(--paper); font-size: 13px; font-weight: 600; color: var(--ink);
+    padding: 7px 12px 7px 10px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong); background: var(--card);
+    font-size: 13px; font-weight: 600; color: var(--ink);
     display: inline-flex; align-items: center; gap: 6px; max-width: 100%; text-align: left;
-    transition: transform .3s var(--ease-spring), background .2s, border-color .2s, color .2s, box-shadow .2s;
+    transition: transform .18s var(--ease-out), background .18s, border-color .18s, color .18s;
   }
-  .p-chip:active { transform: scale(.93); }
-  .p-chip .tick { width: 0; overflow: hidden; display: inline-flex; transition: width .25s var(--ease-out); }
-  .p-chip .tick svg.i { width: 14px; height: 14px; stroke-width: 2.4; }
-  .p-chip.selected { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; box-shadow: 0 6px 14px -8px rgba(46, 69, 53, 0.8); }
-  .p-chip.selected .tick { width: 14px; }
+  .p-chip:active { transform: scale(.94); }
+  .p-chip .tick { display: none; }
+  .p-chip .tick svg.i { width: 13px; height: 13px; stroke-width: 2.5; }
+  .p-chip.selected { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+  .p-chip.selected .tick { display: inline-flex; }
   .p-chip.selected .ldot { display: none; }
-  .p-chip.just { animation: pop .45s var(--ease-spring); }
 
-  .sticky-gen {
-    position: sticky; bottom: calc(var(--tabbar-h) + 22px + var(--safe-b)); z-index: 20;
-    margin-top: 4px; padding: 8px; border-radius: 22px;
-    background: rgba(255, 252, 247, 0.72); border: 1px solid rgba(255, 255, 255, 0.8);
-    -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
-    box-shadow: var(--shadow-2);
-  }
-  .sticky-gen .btn-warm { font-size: 14px; }
-
-  /* ───────── v3.2.2 · 食材表管理与永久增删 ───────── */
   .pantry-manage-btn {
     display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
-    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: var(--bg); color: var(--ink-2); border: 1px solid var(--line-strong);
-    transition: transform .28s var(--ease-spring), background .2s, color .2s, border-color .2s;
+    padding: 5px 11px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600;
+    background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border);
   }
   .pantry-manage-btn svg.i { width: 13px; height: 13px; }
-  .pantry-manage-btn:active { transform: scale(.93); }
-  .pantry-manage-btn.active {
-    background: var(--clay); border-color: var(--clay); color: #fff;
-    box-shadow: 0 6px 14px -8px rgba(168, 90, 56, 0.78);
-  }
+  .pantry-manage-btn.active { background: var(--r); border-color: var(--r); color: #FFFFFF; }
   .manage-banner {
     display: none; align-items: center; gap: 7px;
-    padding: 9px 12px; margin: 2px 0 12px; border-radius: 14px;
-    background: var(--clay-mist); border: 1px solid rgba(200, 113, 75, 0.22);
-    font-size: 12px; font-weight: 600; color: var(--clay-deep); line-height: 1.5;
+    padding: 9px 11px; margin: 0 0 12px; border-radius: var(--radius-inset);
+    background: var(--r-bg); font-size: 12px; font-weight: 600; color: var(--r); line-height: 1.45;
   }
-  .manage-banner svg.i { width: 15px; height: 15px; color: var(--clay); flex-shrink: 0; }
-  .pantry-list-box.managing .manage-banner { display: flex; animation: panelIn .28s var(--ease-out) both; }
+  .manage-banner svg.i { width: 14px; height: 14px; flex-shrink: 0; }
+  .pantry-list-box.managing .manage-banner { display: flex; }
   .p-chip-x {
-    display: none; width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+    display: none; width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
     align-items: center; justify-content: center; margin-left: 2px; margin-right: -3px;
-    background: rgba(185, 83, 62, 0.14); color: var(--r);
+    background: rgba(201, 74, 74, 0.14); color: var(--r);
   }
-  .p-chip-x svg.i { width: 11px; height: 11px; stroke-width: 2.7; }
+  .p-chip-x svg.i { width: 10px; height: 10px; stroke-width: 2.7; }
   .pantry-list-box.managing .p-chip {
-    background: var(--paper); border-color: rgba(185, 83, 62, 0.28); color: var(--ink);
-    box-shadow: none; padding-right: 9px;
+    background: var(--card); border-color: rgba(201, 74, 74, 0.28); color: var(--ink); padding-right: 9px;
   }
   .pantry-list-box.managing .p-chip .tick { display: none; }
   .pantry-list-box.managing .p-chip .ldot { display: inline-block; }
   .pantry-list-box.managing .p-chip-x { display: inline-flex; }
-  .pantry-list-box.managing .p-chip.selected {
-    background: var(--sage-mist); border-color: rgba(185, 83, 62, 0.34); color: var(--sage-ink);
-  }
-  .pantry-cat-empty {
-    font-size: 12px; color: var(--ink-3); padding: 8px 12px;
-    border-radius: 12px; background: var(--bg); line-height: 1.5;
-  }
-  .pantry-manage-foot {
-    display: none; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-strong);
-  }
-  .pantry-list-box.managing .pantry-manage-foot { display: block; animation: panelIn .28s var(--ease-out) both; }
+  .pantry-list-box.managing .p-chip.selected { background: var(--brand-soft); color: var(--brand-ink); }
+  .pantry-cat-empty { font-size: 12px; color: var(--ink-3); padding: 8px 11px; border-radius: 10px; background: var(--surface-2); }
+  .pantry-manage-foot { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-strong); }
+  .pantry-list-box.managing .pantry-manage-foot { display: block; }
   .restore-btn {
     width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 600;
-    background: var(--bg); color: var(--ink-2); border: 1px solid var(--line-strong);
-    transition: transform .28s var(--ease-spring), background .2s;
+    height: 40px; border-radius: var(--radius-inset); font-size: 13px; font-weight: 600;
+    background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border);
   }
-  .restore-btn svg.i { width: 15px; height: 15px; color: var(--ink-3); }
-  .restore-btn:active { transform: scale(.97); }
   .restore-confirm {
-    display: flex; flex-direction: column; gap: 9px; padding: 11px 12px; border-radius: 14px;
-    background: var(--r-bg); border: 1px solid rgba(185, 83, 62, 0.22);
-    animation: panelIn .24s var(--ease-out) both;
+    display: flex; flex-direction: column; gap: 9px; padding: 11px 12px;
+    border-radius: var(--radius-inset); background: var(--r-bg);
   }
-  .restore-confirm-txt { font-size: 12.5px; font-weight: 600; color: #8B3726; line-height: 1.5; }
+  .restore-confirm-txt { font-size: 12.5px; font-weight: 600; color: var(--r); line-height: 1.45; }
   .restore-confirm-acts { display: flex; gap: 8px; }
-  .restore-confirm-acts .btn-ghost { flex: 1; padding: 8px 12px; font-size: 12.5px; border-radius: 12px; background: var(--paper); }
+  .restore-confirm-acts .btn-ghost { flex: 1; height: 36px; font-size: 12.5px; background: var(--card); }
   .restore-confirm-yes {
-    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
-    background: var(--r); color: #fff; transition: transform .25s var(--ease-spring);
+    flex: 1; height: 36px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+    background: var(--r); color: #FFFFFF;
   }
-  .restore-confirm-yes:active { transform: scale(.96); }
 
-  .pantry-custom-box { margin-bottom: 16px; scroll-margin-bottom: 180px; }
-  .cat-picker { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
+  .cat-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .cat-pill {
     display: inline-flex; align-items: center; gap: 5px;
-    padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-    background: var(--bg); color: var(--ink-2); border: 1px solid var(--line-strong);
-    transition: transform .28s var(--ease-spring), background .2s, color .2s, border-color .2s;
+    padding: 6px 11px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600;
+    background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border);
   }
-  .cat-pill svg.i { width: 14px; height: 14px; opacity: .78; }
-  .cat-pill:active { transform: scale(.93); }
-  .cat-pill.active {
-    background: var(--sage-deep); border-color: var(--sage-deep); color: #fff;
-    box-shadow: 0 6px 14px -8px rgba(46, 69, 53, 0.8);
-  }
-  .cat-pill.active svg.i { opacity: 1; }
-  .extra-add-stack { display: flex; flex-direction: column; gap: 9px; }
-  .extra-input {
-    min-height: 46px; height: 46px; padding: 11px 13px; margin-bottom: 0; resize: none;
-    line-height: 1.45; overflow-y: auto; scroll-margin-bottom: 180px;
-  }
-  .extra-add-btn {
-    width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 11px 16px; min-height: 44px; border-radius: var(--radius-s);
-    background: linear-gradient(160deg, #6C8C6F 0%, var(--sage-deep) 100%);
-    color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap;
-    box-shadow: 0 8px 16px -8px rgba(62, 90, 69, 0.72), inset 0 1px 0 rgba(255,255,255,0.18);
-    transition: transform .32s var(--ease-pro), box-shadow .2s, opacity .2s;
-  }
-  .extra-add-btn svg.i { width: 15px; height: 15px; stroke-width: 2.5; }
-  .extra-add-btn:active { transform: scale(.97); }
-  #panel-pantry { padding-bottom: 12px; }
+  .cat-pill svg.i { width: 13px; height: 13px; }
+  .cat-pill.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .extra-add-stack { display: flex; flex-direction: column; gap: 8px; }
+  .extra-input { min-height: 44px; height: 44px; padding: 10px 12px; margin-bottom: 0; resize: none; font-size: 14px; }
 
-  /* Menu */
-  .menu-banner {
-    display: flex; gap: 10px; align-items: flex-start;
-    background: var(--clay-mist); border-radius: 18px; padding: 12px 14px;
-    font-size: 12.5px; color: #84492E; margin-bottom: 14px; line-height: 1.6;
+  .sticky-gen {
+    position: sticky;
+    bottom: calc(var(--tabbar-h) + 12px + var(--safe-b));
+    z-index: 25;
+    padding: 10px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border-strong);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    backdrop-filter: saturate(160%) blur(16px);
+    box-shadow: var(--shadow-float);
+    margin-bottom: 8px;
   }
-  .menu-banner svg.i { width: 17px; height: 17px; color: var(--clay); margin-top: 1px; }
-  .menu-banner:empty { display: none; }
-  .day-strip {
-    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px;
-    background: var(--card); padding: 5px; border-radius: 20px; box-shadow: var(--shadow-1);
+  .sticky-gen-top {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--ink-2); margin: 0 2px 8px;
   }
-  .day-btn {
-    padding: 8px 0 7px; border-radius: 15px; color: var(--ink-2);
-    font-size: 12px; font-weight: 600; text-align: center; position: relative;
-    display: flex; flex-direction: column; align-items: center; gap: 1px;
-    transition: background .25s, color .25s, transform .3s var(--ease-spring);
-  }
-  .day-btn b { font-family: var(--serif); font-size: 15px; font-weight: 700; line-height: 1.2; }
-  .day-btn span { font-size: 10px; color: var(--ink-3); }
-  .day-btn:active { transform: scale(.92); }
-  .day-btn.today::after { content: ""; position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--clay); }
-  .day-btn.active { background: var(--sage-deep); color: #fff; box-shadow: 0 6px 14px -8px rgba(46, 69, 53, 0.9); }
-  .day-btn.active span { color: rgba(255, 255, 255, 0.7); }
-  .day-btn.active.today::after { background: #F3C3A9; }
+  .sticky-gen-top b { color: var(--brand-deep); font-weight: 700; }
 
-  .day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 0 4px 12px; }
-  .day-title { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.25; }
-  .day-trick { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--sage-deep); background: var(--sage-soft); padding: 3px 9px; border-radius: 999px; margin-top: 5px; }
-  .day-trick svg.i { width: 13px; height: 13px; }
-  .day-sum { text-align: right; flex-shrink: 0; }
-  .day-sum b { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; line-height: 1.1; }
-  .day-sum small { display: block; font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-
-  .card {
-    background: var(--card); border-radius: var(--radius); padding: 14px 14px 14px 16px; margin-bottom: 10px;
-    cursor: pointer; box-shadow: var(--shadow-1); border: 1px solid rgba(255, 255, 255, 0.6);
-    display: flex; gap: 12px; position: relative; overflow: hidden;
-    transition: transform .42s var(--ease-pro), background .3s, box-shadow .3s;
-    user-select: none; -webkit-user-select: none;
-  }
-  .card:active { transform: scale(.98); }
-  .card::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--line-strong); transition: background .3s; }
-  .card.t-bf::before { background: var(--a); } .card.t-ln::before { background: var(--sage); } .card.t-dn::before { background: #6F7FA0; }
-  .card.workout-card { background: linear-gradient(150deg, #FFF8F2 0%, #FBEADF 100%); }
-  .card.workout-card::before { background: var(--clay); }
-  .card.checked { background: var(--sage-mist); box-shadow: none; }
-  .card.workout-card.checked { background: #F6ECE4; }
-  .card-body { flex: 1; min-width: 0; }
-  .meal-top { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
-  .meal-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
-  .meal-tag svg.i { width: 15px; height: 15px; }
-  .meal-tag.bf svg { color: var(--a); } .meal-tag.ln svg { color: var(--sage); } .meal-tag.dn svg { color: #6F7FA0; }
-  .meal-tag.wf { color: var(--clay-deep); } .meal-tag.wf svg { color: var(--clay); }
-  .tl { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; padding: 2.5px 8px 2.5px 7px; border-radius: 999px; white-space: nowrap; }
-  .tl.green { background: var(--g-bg); color: #3B6E49; }
-  .tl.amber { background: var(--a-bg); color: #94661A; }
-  .tl.red { background: var(--r-bg); color: #9B3F2C; }
-  .tl .ldot { width: 6px; height: 6px; }
-  .meal-title { font-size: 14.5px; font-weight: 650; font-weight: 600; line-height: 1.5; margin-bottom: 4px; transition: color .3s; }
-  .meal-detail { font-size: 12.3px; color: var(--ink-3); line-height: 1.6; }
-  .meal-nums { display: flex; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--ink-2); font-family: var(--num); font-variant-numeric: tabular-nums; }
-  .meal-nums b { font-weight: 700; color: var(--ink); }
-  .card.checked .meal-title { color: var(--sage-ink); }
-  .check-circle {
-    width: 28px; height: 28px; border-radius: 50%; border: 1.8px solid #D3C9B8; flex-shrink: 0; margin-top: 1px;
-    display: grid; place-items: center; color: transparent; background: var(--paper);
-    transition: background .25s, border-color .25s, color .2s;
-  }
-  .check-circle svg.i { width: 15px; height: 15px; stroke-width: 2.6; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .35s .05s var(--ease-out); }
-  .card.checked .check-circle { background: var(--sage); border-color: var(--sage); color: #fff; }
-  .card.workout-card.checked .check-circle { background: var(--clay); border-color: var(--clay); }
-  .card.checked .check-circle svg.i { stroke-dashoffset: 0; }
-  .card.just .check-circle { animation: pop .5s var(--ease-spring); }
-  .card.just.checked::after {
-    content: ""; position: absolute; right: 28px; top: 28px; width: 10px; height: 10px; border-radius: 50%;
-    background: rgba(94, 125, 98, 0.25); animation: ripple .7s var(--ease-out) forwards; pointer-events: none;
-  }
-  .menu-actions { display: flex; gap: 8px; margin-top: 6px; }
-
-  /* Search */
+  /* ───────── 扫雷页 · 食材速查 & 山姆安全零食 ───────── */
   .search-wrap { position: relative; margin-bottom: 10px; }
   .search-box {
-    width: 100%; padding: 14px 16px 14px 44px; border-radius: 18px; border: 1.5px solid transparent;
-    background: var(--card); font-size: 16px; outline: none; box-shadow: var(--shadow-1);
-    -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s;
+    width: 100%; height: 46px; padding: 0 38px 0 42px;
+    border-radius: 14px; border: 1px solid var(--border);
+    background: var(--card); font-size: 15px; color: var(--ink); outline: none;
+    box-shadow: var(--shadow-card); -webkit-appearance: none; appearance: none;
+    transition: border-color .18s, box-shadow .18s;
   }
-  .search-box::-webkit-search-decoration { -webkit-appearance: none; }
-  .search-box::placeholder { color: #ADA392; }
-  .search-box:focus { border-color: rgba(94, 125, 98, 0.5); box-shadow: 0 0 0 4px rgba(94, 125, 98, 0.10), var(--shadow-1); }
-  .search-wrap > svg.i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--ink-3); width: 19px; height: 19px; pointer-events: none; }
-  .ing-meta { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 8px; font-size: 11.5px; color: var(--ink-3); gap: 8px; }
-  .ing-list { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-1); padding: 4px 14px; overscroll-behavior: contain; }
-  .ing-card { display: flex; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
-  .ing-card:last-child { border-bottom: none; }
-  .ing-card > .ldot { width: 9px; height: 9px; margin-top: 7px; }
-  .ing-card > .ldot.red { box-shadow: 0 0 0 3px rgba(185, 83, 62, 0.15); }
+  .search-box::-webkit-search-decoration,
+  .search-box::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .search-box::placeholder { color: #A8988A; }
+  .search-box:focus { border-color: rgba(200, 125, 75, 0.55); box-shadow: 0 0 0 3px rgba(200, 125, 75, 0.12); }
+  .search-wrap > svg.i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); width: 18px; height: 18px; pointer-events: none; }
+  .search-clear {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--surface-2); color: var(--ink-3);
+    display: grid; place-items: center;
+  }
+  .search-clear[hidden] { display: none; }
+  .search-clear svg.i { width: 13px; height: 13px; }
+
+  .filter-pills {
+    display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -16px 12px; padding: 2px 16px;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .f-pill {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 12px; border-radius: var(--radius-pill);
+    font-size: 12.5px; font-weight: 600;
+    background: var(--card); color: var(--ink-2);
+    border: 1px solid var(--border);
+    transition: transform .18s var(--ease-out), background .18s, color .18s, border-color .18s;
+  }
+  .f-pill:active { transform: scale(.95); }
+  .f-pill.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .f-pill.f-green.active { background: var(--g); border-color: var(--g); color: #FFFFFF; }
+  .f-pill.f-amber.active { background: var(--a); border-color: var(--a); color: #FFFFFF; }
+  .f-pill.f-red.active { background: var(--r); border-color: var(--r); color: #FFFFFF; }
+
+  .ing-meta { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 10px; font-size: 12px; color: var(--ink-3); }
+  .ing-list { display: flex; flex-direction: column; gap: 9px; }
+  .ing-card {
+    display: flex; gap: 11px; padding: 13px 14px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: var(--shadow-card);
+  }
+  .ing-card > .ldot { width: 9px; height: 9px; margin-top: 6px; }
   .ing-main { flex: 1; min-width: 0; }
-  .ing-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; gap: 8px; }
-  .ing-name { font-size: 14px; font-weight: 700; }
-  .ing-reason { font-size: 12px; color: var(--ink-3); line-height: 1.55; }
-  .ing-list .empty { padding: 22px 10px; }
+  .ing-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
+  .ing-name { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .ing-reason { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
 
-  .fb-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-  .fb-tag {
-    font-size: 12.3px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-strong);
-    background: var(--paper); color: var(--ink-2); cursor: pointer; user-select: none; -webkit-user-select: none;
-    transition: transform .3s var(--ease-spring), background .2s, color .2s, border-color .2s;
+  /* 山姆安全零食 */
+  .quota-card {
+    background: var(--brand-soft);
+    border: 1px solid rgba(200, 125, 75, 0.2);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    margin-bottom: 12px;
   }
-  .fb-tag:active { transform: scale(.93); }
-  .fb-tag.active { background: var(--clay); border-color: var(--clay); color: #fff; animation: pop .45s var(--ease-spring); }
-
-  .bind-state { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; padding: 9px 12px; border-radius: 12px; margin-bottom: 10px; }
-  .bind-state.ok { background: var(--g-bg); color: #3B6E49; }
-  .bind-state.no { background: var(--a-bg); color: #8C5F17; }
-  .bind-state svg.i { width: 16px; height: 16px; }
-  .privacy-note { display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 11px; color: var(--ink-3); margin: 6px 0 4px; }
-  .privacy-note svg.i { width: 13px; height: 13px; }
-
-  /* Toast */
-  .toast {
-    position: fixed; left: 50%; top: calc(12px + var(--safe-t));
-    transform: translate(-50%, -16px) scale(.96);
-    display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 32px);
-    background: rgba(43, 38, 33, 0.86); color: #FFFCF7; padding: 11px 16px 11px 12px;
-    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
-    border-radius: 18px; font-size: 13px; font-weight: 600; line-height: 1.45; z-index: 200;
-    box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.4);
-    opacity: 0; pointer-events: none; transition: opacity .25s, transform .45s var(--ease-spring);
+  .quota-top {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 6px;
+    margin-bottom: 6px;
   }
-  .toast .t-ico { width: 22px; height: 22px; border-radius: 50%; background: var(--sage); display: grid; place-items: center; flex-shrink: 0; }
-  .toast .t-ico svg.i { width: 13px; height: 13px; stroke-width: 2.6; color: #fff; }
-  .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .quota-top strong { font-size: 15px; font-weight: 700; color: var(--brand-ink); white-space: nowrap; }
+  .quota-top span {
+    font-size: 11px; font-weight: 700; color: var(--brand-deep);
+    background: rgba(255, 255, 255, 0.72); padding: 2px 8px;
+    border-radius: var(--radius-pill); white-space: nowrap;
+  }
+  .quota-card p { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
 
-  /* Floating glass tabbar */
+  .snack-list { display: flex; flex-direction: column; gap: 10px; }
+  .snack-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-card); padding: 14px 15px;
+    box-shadow: var(--shadow-card);
+  }
+  .snack-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .snack-name { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .snack-metrics {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+  }
+  .snack-metrics span {
+    font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+    background: var(--surface-2); padding: 3px 9px; border-radius: 8px;
+  }
+  .snack-metrics span b { color: var(--ink); }
+  .snack-tip { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+
+  /* ───────── 消消乐嵌入式舞台 ───────── */
+  .game-stage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    position: relative;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .game-loading {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .game-loading img {
+    width: 72px; height: 72px; border-radius: 18px; object-fit: cover;
+    border: 2px solid #FFFFFF; box-shadow: var(--shadow-card);
+  }
+  .game-loading strong { font-size: 16px; color: var(--ink); }
+  .game-loading p { font-size: 12.5px; color: var(--ink-3); }
+
+  /* ───────── 底部固定毛玻璃 5-Tab 主导航 ───────── */
   .tabbar {
-    position: fixed; left: calc(12px + env(safe-area-inset-left, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(10px + var(--safe-b));
-    max-width: 496px; margin: 0 auto; height: var(--tabbar-h);
-    background: rgba(255, 252, 247, 0.68);
-    -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 26px;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 18px 40px -14px rgba(60, 44, 26, 0.35), 0 2px 8px rgba(60, 44, 26, 0.06);
-    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; z-index: 99;
-  }
-  .tab-indicator {
-    position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5);
-    border-radius: 20px; background: var(--sage-deep); box-shadow: 0 8px 18px -8px rgba(46, 69, 53, 0.85);
-    transition: transform .5s var(--ease-spring); z-index: 0;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 520px;
+    height: calc(var(--tabbar-h) + var(--safe-b));
+    padding: 6px 8px calc(6px + var(--safe-b));
+    background: rgba(255, 252, 248, 0.88);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    backdrop-filter: saturate(180%) blur(22px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    z-index: 95;
   }
   .tab-btn {
-    position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em;
-    transition: color .3s; border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 48px;
+    color: var(--ink-3);
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 14px;
+    transition: color .18s var(--ease-out), transform .18s var(--ease-out);
   }
-  .tab-btn svg.i { width: 22px; height: 22px; transition: transform .45s var(--ease-spring); }
-  .tab-btn:active svg.i { transform: scale(.85); }
-  .tab-btn.active { color: #fff; }
-  .tab-btn.active svg.i { transform: translateY(-1px); }
-  .tab-btn > span { white-space: nowrap; }
-  /* v3.4 · 「玩一会」入口：只打开全屏小游戏，不切换面板 */
-  .tab-btn.tab-play { color: var(--clay-deep); }
-  .tab-btn.tab-play svg.i { color: var(--clay); }
-  .tab-btn.tab-play.loading svg.i { animation: playPulse .8s ease-in-out infinite alternate; }
-  @keyframes playPulse { from { transform: scale(.88); opacity: .6; } to { transform: scale(1.06); opacity: 1; } }
+  .tab-btn:active { transform: scale(.92); }
+  .tab-ico {
+    width: 44px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    display: grid;
+    place-items: center;
+    transition: background .2s var(--ease-out);
+  }
+  .tab-btn svg.i { width: 20px; height: 20px; stroke-width: 1.85; }
+  .tab-btn.active { color: var(--brand-deep); }
+  .tab-btn.active .tab-ico { background: var(--brand-soft); }
+  .tab-btn.active svg.i { stroke-width: 2.15; }
 
-  /* ───────── v3.2 · 余杭天气 × 水豚噜噜 ───────── */
-  .weather-card {
-    position: relative; display: flex; align-items: center; gap: 12px;
-    border-radius: var(--radius); padding: 12px 14px 12px 8px; margin-bottom: 12px;
-    background: linear-gradient(140deg, #FBF7EF 0%, #F3EBDD 100%);
-    border: 1px solid rgba(255, 255, 255, 0.75); box-shadow: var(--shadow-1);
-    transition: background .6s var(--ease-out), border-color .6s;
+  /* ───────── 底部抽屉弹窗（提建议 & 通道设置） ───────── */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(44, 36, 30, 0.42);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s var(--ease-out);
   }
-  .weather-card.sun { background: linear-gradient(140deg, #FFF8E8 0%, #FCEBC9 100%); border-color: rgba(240, 190, 110, 0.35); }
-  .weather-card.cozy { background: linear-gradient(140deg, #FCF1E8 0%, #F6E0CF 100%); border-color: rgba(214, 140, 96, 0.25); }
-  .lulu {
-    width: 88px; height: 88px; flex-shrink: 0; position: relative; display: block; padding: 0;
-    transform-origin: 50% 92%; cursor: pointer; border-radius: 20px; overflow: hidden;
-    background: #F6E6D2; border: 2px solid rgba(255, 244, 228, 0.95);
-    box-shadow: 0 0 0 1px rgba(214, 160, 110, 0.28), 0 8px 18px -8px rgba(120, 80, 40, 0.38);
+  .sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
   }
-  .lulu img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 18px; transition: opacity .28s var(--ease-out), transform .28s var(--ease-out); -webkit-user-drag: none; user-select: none; }
-  .lulu img.swap { opacity: 0; transform: scale(.94); }
-  /* v3.3 · 今日噜噜图库提示 */
-  .lulu-hint { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 8px 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-3); background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(214, 160, 110, 0.22); cursor: pointer; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lulu-hint::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #E9A75A; flex-shrink: 0; }
-  .lulu-bubble .lb-txt { display: flex; flex-direction: column; gap: 2px; }
-  .lulu-bubble .lb-cap { font-size: 11px; color: #B0753A; letter-spacing: 0.03em; }
-  .lulu.wiggle { animation: wiggle .9s var(--ease-pro); }
-  .lulu-bubble {
-    position: absolute; left: 10px; bottom: calc(100% - 6px); z-index: 30;
-    max-width: min(250px, calc(100% - 20px)); width: max-content;
-    background: var(--paper); color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.5;
-    padding: 9px 12px; border-radius: 16px 16px 16px 6px; box-shadow: var(--shadow-2); border: 1px solid var(--line);
-    display: flex; align-items: flex-start; gap: 6px;
-    opacity: 0; transform: translateY(6px) scale(.9); transform-origin: 10% 100%; pointer-events: none;
-    transition: opacity .25s, transform .45s var(--ease-pro);
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 86dvh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 24px 24px 0 0;
+    padding: 10px 18px calc(22px + var(--safe-b));
+    box-shadow: 0 -10px 36px rgba(44, 36, 30, 0.18);
+    transform: translateY(24px);
+    transition: transform .26s var(--ease-out);
   }
-  .lulu-bubble svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
-  .lulu-bubble.show { opacity: 1; transform: none; }
-  .wx-main { flex: 1; min-width: 0; }
-  .wx-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .wx-temp { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
-  .wx-cond { font-size: 13px; font-weight: 700; color: var(--ink-2); }
-  .wx-loc { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.06em; margin-left: auto; white-space: nowrap; }
-  .wx-loc svg.i { width: 12px; height: 12px; }
-  .wx-range { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin: 1px 0 5px; }
-  .wx-msg { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
-  .weather-card.sun .wx-msg { color: #7A5A1E; }
-  .weather-card.cozy .wx-msg { color: #84492E; }
+  .sheet-backdrop.open .sheet { transform: none; }
+  .sheet-handle {
+    width: 36px; height: 4px; border-radius: 99px;
+    background: var(--border-strong); margin: 0 auto 12px;
+  }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .sheet-head h2 { font-size: 16.5px; font-weight: 700; color: var(--ink); }
+  .sheet-close {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--surface-2); color: var(--ink-2);
+    display: grid; place-items: center;
+  }
+  .sheet-close svg.i { width: 16px; height: 16px; }
+  .fb-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .fb-tag {
+    font-size: 12.5px; font-weight: 600; padding: 6px 12px;
+    border-radius: var(--radius-pill); border: 1px solid var(--border-strong);
+    background: var(--surface-2); color: var(--ink-2); cursor: pointer;
+    transition: transform .18s var(--ease-out), background .18s, color .18s, border-color .18s;
+  }
+  .fb-tag:active { transform: scale(.94); }
+  .fb-tag.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+  .bind-state {
+    display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600;
+    padding: 10px 12px; border-radius: var(--radius-inset); margin-bottom: 10px;
+  }
+  .bind-state.ok { background: var(--g-bg); color: var(--g); }
+  .bind-state.no { background: var(--a-bg); color: var(--a); }
+  .bind-state svg.i { width: 15px; height: 15px; }
+  .privacy-note {
+    display: flex; gap: 6px; align-items: center; justify-content: center;
+    font-size: 11.5px; color: var(--ink-3); margin-top: 12px;
+  }
+  .privacy-note svg.i { width: 13px; height: 13px; }
 
-  /* ───────── v3.2 · 拍照识别 ───────── */
-  .photo-row { display: flex; gap: 8px; margin-bottom: 10px; }
-  .photo-btn {
-    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0;
-    padding: 11px 12px; border-radius: 16px; border: 1.5px dashed rgba(94, 125, 98, 0.45);
-    background: var(--sage-mist); color: var(--sage-deep); font-size: 13.5px; font-weight: 700; white-space: nowrap;
-    transition: transform .38s var(--ease-pro), background .2s; cursor: pointer; position: relative;
+  /* ───────── Toast ───────── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: calc(var(--topbar-h) + 10px + var(--safe-t));
+    transform: translate(-50%, -10px) scale(.96);
+    display: flex; align-items: center; gap: 8px;
+    width: max-content; max-width: calc(100% - 32px);
+    background: rgba(44, 36, 30, 0.90); color: #FAF6F0;
+    padding: 10px 15px 10px 11px;
+    border-radius: 16px; font-size: 13px; font-weight: 600; line-height: 1.4;
+    z-index: 220; box-shadow: var(--shadow-float);
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s var(--ease-out), transform .24s var(--ease-out);
   }
-  .photo-btn:active { transform: scale(.97); background: var(--sage-soft); }
-  .photo-btn svg.i { width: 19px; height: 19px; }
-  .photo-btn small { font-weight: 600; color: var(--ink-3); font-size: 11.5px; }
-  .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none; }
-  .photo-preview {
-    display: none; align-items: center; gap: 12px; padding: 8px; margin-bottom: 10px;
-    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+  .toast .t-ico {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--brand); display: grid; place-items: center; flex-shrink: 0;
   }
-  .photo-preview.show { display: flex; animation: panelIn .4s var(--ease-pro) both; }
-  .photo-preview img { width: 64px; height: 64px; border-radius: 13px; object-fit: cover; flex-shrink: 0; background: var(--bg); box-shadow: 0 4px 10px -6px rgba(60, 44, 26, 0.5); }
-  .pp-info { flex: 1; min-width: 0; }
-  .pp-t { font-size: 13px; font-weight: 700; color: var(--sage-ink); }
-  .pp-s { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; line-height: 1.5; }
-  .pp-s b { color: var(--sage-deep); }
-  .pp-x { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink-2); flex-shrink: 0; transition: transform .38s var(--ease-pro); }
-  .pp-x:active { transform: scale(.88); }
-  .pp-x svg.i { width: 16px; height: 16px; }
-  .photo-preview.busy .pp-t::after { content: "…"; }
+  .toast .t-ico svg.i { width: 12px; height: 12px; stroke-width: 2.6; color: #FFFFFF; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
-  /* ───────── v3.2 · 肠胃时间轴 ───────── */
-  .gut-btn { position: relative; }
-  .gut-btn .gc {
-    position: absolute; top: 4px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
-    font-family: var(--num); font-size: 10px; line-height: 16px; font-weight: 700; color: #fff; background: var(--sage);
-  }
-  .gut-btn.warn .gc { background: var(--clay); }
-  .gut-btn.just { animation: pop .5s var(--ease-pro); }
-  .gut-tl-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 6px; }
-  .gut-tl-head .field-label { margin: 0; }
-  .gut-tl-head span.num { font-size: 11px; color: var(--ink-3); }
-  .gut-tl { margin: 0 0 14px; padding: 4px 2px 0; }
-  .gut-empty { font-size: 12px; color: var(--ink-3); padding: 10px 12px; background: var(--bg); border-radius: 14px; line-height: 1.6; }
-  .gl { position: relative; padding: 0 0 4px 22px; }
-  .gl::before { content: ""; position: absolute; left: 6px; top: 16px; bottom: -4px; width: 1.5px; background: var(--line-strong); }
-  .gl:last-child::before { display: none; }
-  .gl-dot { position: absolute; left: 1px; top: 9px; width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--g); background: var(--card); }
-  .gl.amber .gl-dot { border-color: var(--a); } .gl.red .gl-dot { border-color: var(--r); }
-  .gl-row {
-    display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left;
-    padding: 6px 8px; border-radius: 12px; transition: background .2s;
-  }
-  .gl-row:active { background: var(--bg); }
-  .gl-time { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700; color: var(--ink); flex-shrink: 0; }
-  .gl-feel { font-size: 13px; font-weight: 700; color: #3B6E49; flex-shrink: 0; }
-  .gl.amber .gl-feel { color: #94661A; } .gl.red .gl-feel { color: #9B3F2C; }
-  .gl-note { font-size: 12.5px; color: var(--ink-3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-  .gl-edit-ico { color: var(--ink-3); opacity: .6; display: flex; }
-  .gl-edit-ico svg.i { width: 14px; height: 14px; }
-  .gl-edit {
-    display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; margin: 4px 0 8px 8px;
-    padding: 10px; background: var(--bg); border-radius: 14px; animation: panelIn .35s var(--ease-pro) both;
-  }
-  .gl-edit .text-input { padding: 9px 10px; background: var(--paper); min-width: 0; }
-  .gl-edit input[type="time"] { font-family: var(--num); font-variant-numeric: tabular-nums; }
-  .gl-edit .acts { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; }
-  .gl-del { color: var(--r); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 10px; }
-  .gl-del svg.i { width: 14px; height: 14px; }
-  .gl-done { font-size: 12.5px; font-weight: 700; color: #fff; background: var(--sage-deep); padding: 7px 16px; border-radius: 999px; transition: transform .38s var(--ease-pro); }
-  .gl-done:active { transform: scale(.94); }
-
-  @keyframes wiggle { 0% { transform: rotate(0) scale(1); } 18% { transform: rotate(-9deg) scale(1.06, .94); } 38% { transform: rotate(7deg) scale(.97, 1.04); } 58% { transform: rotate(-4deg); } 78% { transform: rotate(2deg); } 100% { transform: rotate(0) scale(1); } }
-  @keyframes sunTurn { to { transform: rotate(360deg); } }
-  @keyframes drop { from { transform: translateY(-6px); opacity: 0; } 30% { opacity: .8; } to { transform: translateY(10px); opacity: 0; } }
-
-  @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(.9); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
-  @keyframes ripple { from { transform: scale(1); opacity: 1; } to { transform: scale(40); opacity: 0; } }
-  @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 3px rgba(78, 138, 94, 0.18); } 50% { box-shadow: 0 0 0 5px rgba(78, 138, 94, 0.06); } }
-  @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
   }
-  @media (max-width: 350px) {
-    .greet { font-size: 22px; }
+  @media (max-width: 360px) {
+    .brand-name { font-size: 14px; }
     .gut-btn { font-size: 10.5px; }
-    .stats { gap: 8px 6px; }
-    .stat-v { font-size: 15px; }
+    .top-pill { padding: 0 8px; font-size: 11px; }
   }
 </style>
 </head>
 <body>
-  <!-- SVG sprite -->
+  <!-- SVG 图标精灵 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.1 0-2.2-.2-3.1-.6L4 20l1.3-3.7C4.5 15 4 13.3 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M9.5 12.8c.2-1.9 1.5-3.2 3.6-3.4.1 2.1-1.3 3.5-3.6 3.4Zm0 0L8.5 14"/></symbol>
-      <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.6 8.2a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 10Z"/><path d="M8 10l3-5.5M16 10l-3-5.5M9 14v2.5M12 14v2.5M15 14v2.5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19v-8.5Z"/><path d="M9.5 20.5v-6h5v6"/></symbol>
       <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9 19.5h6M8.5 8c0-1.2 1-1.4 1-2.6M12 8c0-1.2 1-1.4 1-2.6M15.5 8c0-1.2 1-1.4 1-2.6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5.3c0 4.4 3 7.5 7 8.7 4-1.2 7-4.3 7-8.7V6.5l-7-3Z"/><path d="m9 12.2 2 2 4.2-4.2"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14.5-14-.3 9.5-5.8 14.5-13 14.5"/><path d="M5 19c2.5-4 5.5-6.8 9-8.5"/></symbol>
+      <symbol id="i-shelf" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M3.5 12h17"/><circle cx="8" cy="8.4" r="1.5"/><circle cx="12" cy="8.4" r="1.5"/><circle cx="16" cy="8.4" r="1.5"/><path d="M7 16.8h2M11 16.8h2"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.1 0-2.2-.2-3.1-.6L4 20l1.3-3.7C4.5 15 4 13.3 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M9 11.5h6M9 14.5h3.5"/></symbol>
+      <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.6 8.2a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 10Z"/><path d="M8 10l3-5.5M16 10l-3-5.5M9 14v2.5M12 14v2.5M15 14v2.5"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
-      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.5-5.4 3.6-8.3.4 1.5 1.3 2.6 2.4 3.1C11.6 6.8 13 4.4 15 3c-.3 2.7 1 4.4 2.2 6.1 1 1.4 1.8 3 1.8 5.1C19 18 16.1 21 12 21Z"/><path d="M12 21c-1.6 0-2.7-1.1-2.7-2.6 0-1.6 1.4-2.4 2.2-4 .9 1.1 3.2 2.2 3.2 4 0 1.5-1.1 2.6-2.7 2.6Z"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.5-5.4 3.6-8.3.4 1.5 1.3 2.6 2.4 3.1C11.6 6.8 13 4.4 15 3c-.3 2.7 1 4.4 2.2 6.1 1 1.4 1.8 3 1.8 5.1C19 18 16.1 21 12 21Z"/></symbol>
       <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 10.8 13.2M20.5 3.5l-6 17-3.7-7.3-7.3-3.7 17-6Z"/></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
       <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5ZM18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5Z"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14.5-14-.3 9.5-5.8 14.5-13 14.5"/><path d="M5 19c2.5-4 5.5-6.8 9-8.5"/></symbol>
       <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
       <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
       <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
@@ -722,8 +1253,6 @@
       <symbol id="i-noon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
       <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4.5 10h15v6.5a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V10ZM2.5 10h2M19.5 10h2M9 10V8.5a3 3 0 0 1 6 0V10"/></symbol>
-      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1.5 1.5 0 0 0 1.5 1.5H7l9 4.5V4L7 8.5H5.5A1.5 1.5 0 0 0 4 10ZM7.5 15.5 9 20.5M19 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
-      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
       <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
       <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17h.01"/></symbol>
@@ -732,109 +1261,127 @@
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-      <symbol id="i-shelf" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M3.5 12h17"/><circle cx="8" cy="8.6" r="1.6"/><circle cx="12" cy="8.6" r="1.6"/><circle cx="16" cy="8.6" r="1.6"/><path d="M7 17.2h2M11 17.2h2"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="lulu-orange" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8" fill="#F29A4A"/><path d="M12 6.5c1.2-2.6 3.6-3.3 6-2.6-1.2 2.4-3.6 3.3-6 2.6Z" fill="#7FA06F"/><path d="M12 6.5V4.8" stroke="#6E5A40" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="9" cy="11.5" rx="2" ry="1.3" fill="#FFF" opacity=".45"/></symbol>
-      <!-- pantry -->
+      <!-- 食材分类图标 -->
       <symbol id="c-meat" viewBox="0 0 24 24"><path d="M14.5 4.5c3.5 0 5.5 2.4 5.5 5.3 0 4.5-4.6 8.2-9.4 8.2-1.4 0-2.3-.4-2.9-1l-3.2 3.2"/><path d="M7.7 17c-1.5-1.6-1.6-4.6.2-7.4 1.6-2.6 4-5.1 6.6-5.1"/><circle cx="13.5" cy="10.5" r="1.8"/></symbol>
       <symbol id="c-seafood" viewBox="0 0 24 24"><path d="M3 12c2.5-4 6-5.5 9.5-5.5 3.8 0 6.5 2.5 8.5 5.5-2 3-4.7 5.5-8.5 5.5C9 17.5 5.5 16 3 12Zm0 0-1-3.5M3 12l-1 3.5"/><circle cx="16.5" cy="11" r=".8"/><path d="M10 9c.8 1.8.8 4.2 0 6"/></symbol>
       <symbol id="c-veg" viewBox="0 0 24 24"><path d="M12 21c-4.4 0-7.5-3.4-7.5-8.5 0-1.7.5-3.2 1.2-4.5 1.6 1.5 3.6 2.3 6.3 2.3s4.7-.8 6.3-2.3c.7 1.3 1.2 2.8 1.2 4.5 0 5.1-3.1 8.5-7.5 8.5Z"/><path d="M12 10.3V21M12 3v4.3M9 4.5c1 .8 2 1.6 3 2.8 1-1.2 2-2 3-2.8"/></symbol>
-      <symbol id="c-fruit" viewBox="0 0 24 24"><path d="M12 20.5c-3.8 0-7-4.2-7-8.2 0-3.2 2.4-5.3 7-5.3s7 2.1 7 5.3c0 4-3.2 8.2-7 8.2Z"/><path d="M12 7V4M8.8 5.2c1.2.4 2.3 1 3.2 1.8.9-.8 2-1.4 3.2-1.8"/><path d="M9.5 11.5h.01M14.5 11.5h.01M12 14h.01M10 16.5h.01M14 16.5h.01"/></symbol>
-      <symbol id="c-carb" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7.5 12c0-2.8 2-5 4.5-5s4.5 2.2 4.5 5M9.5 9.5h.01M12 8.5h.01M14.5 9.5h.01"/></symbol>
+      <symbol id="c-fruit" viewBox="0 0 24 24"><path d="M12 20.5c-3.8 0-7-4.2-7-8.2 0-3.2 2.4-5.3 7-5.3s7 2.1 7 5.3c0 4-3.2 8.2-7 8.2Z"/><path d="M12 7V4M8.8 5.2c1.2.4 2.3 1 3.2 1.8.9-.8 2-1.4 3.2-1.8"/></symbol>
+      <symbol id="c-carb" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7.5 12c0-2.8 2-5 4.5-5s4.5 2.2 4.5 5"/></symbol>
       <symbol id="c-snack" viewBox="0 0 24 24"><path d="M6 6.5 7.5 4h9L18 6.5M6 6.5h12M6 6.5 5 20h14L18 6.5"/><path d="M9.5 11.5c.8 1.5 4.2 1.5 5 0"/></symbol>
     </defs>
   </svg>
 
-  <header class="hero">
-    <div class="hero-top">
-      <div class="brand">
-        <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="" width="30" height="30" draggable="false" />
-        <div class="brand-name">天使云的小世界<span class="brand-ver num">v3.8.1</span></div>
-      </div>
-      <button class="sync-pill no" id="syncPill" onclick="goBind()"><i class="dot-live"></i><span id="syncPillTxt">未绑定互动</span></button>
-    </div>
-    <div class="eyebrow num" id="heroEyebrow"></div>
-    <div class="greet" id="heroGreet">你好，<em>慢慢吃</em>就好</div>
-    <div class="hero-sub">先记录每天吃了啥让 AI 学习习惯 · 买完菜勾选食材实时生成本周菜谱</div>
-
-    <div class="weather-card" id="weatherCard" aria-live="polite">
-      <div class="lulu-bubble" id="luluBubble" role="status"><svg aria-hidden="true"><use href="#lulu-orange"/></svg><span class="lb-txt"><span class="lb-cap" id="luluBubbleCap"></span><span id="luluBubbleTxt"></span></span></div>
-        <button class="lulu" id="lulu" data-mode="cozy" type="button" aria-label="水豚噜噜，点我换一张并听句悄悄话" onclick="tapLulu()">
-          <img id="luluImg" src="./assets/lulu/lulu_12.jpg" alt="今日水豚噜噜" width="88" height="88" decoding="async" draggable="false" />
-        </button>
-      <div class="wx-main">
-        <div class="wx-top"><span class="wx-temp" id="wxTemp">--°</span><span class="wx-cond" id="wxCond">看看天空…</span><span class="wx-loc"><svg class="i"><use href="#i-pin"/></svg>杭州 · 余杭</span></div>
-        <div class="wx-range num" id="wxRange">正在获取实时天气</div>
-        <div class="wx-msg" id="wxMsg">噜噜正在窗边帮你看今天的天气～</div>
-        <div class="lulu-hint num" id="luluHint" onclick="tapLulu()">今日噜噜 · 点我换一张</div>
+  <!-- 全局 48px 自适应顶栏 -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="水豚噜噜" width="28" height="28" draggable="false" />
+      <div class="brand-title">
+        <span class="brand-name">天使云的小世界</span>
+        <span class="brand-ver num">v4.0</span>
       </div>
     </div>
-
-    <button id="tripEntry" type="button" aria-haspopup="dialog">
-      <svg viewBox="0 0 72 56" aria-hidden="true"><circle cx="48" cy="17" r="12" fill="#f0ac55"/>
-        <path d="M0 45Q20 6 45 37T72 40V56H0" fill="#a4be90"/>
-        <path d="M0 50Q20 53 44 35T72 30V56H0" fill="#648761"/>
-        <path d="M27 56Q61 43 43 36Q65 42 43 56" fill="#ffe6ba"/>
-        <path d="M7 15q4 -1 6 3q2 -5 7 -5M21 8q3 0 4 2q1 -3 5 -3" stroke="#466347" fill="none" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <span><strong>周末去哪</strong><small id="tripHint">噜噜的周末提案 · 三个小去处</small></span><b aria-hidden="true">›</b>
-    </button>
-
-    <div class="today-card" id="todayCard">
-      <div class="today-main">
-        <div class="ring" aria-hidden="true">
-          <svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="34" fill="none" stroke-width="8"/><circle class="bar" id="ringBar" cx="40" cy="40" r="34" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg>
-          <div class="ring-val"><b id="ringPct">0</b><span>今日打卡</span></div>
-        </div>
-        <div class="stats">
-          <div><div class="stat-k">今日目标</div><div class="stat-v"><span id="stTarget">2050</span><small>kcal</small></div></div>
-          <div><div class="stat-k">蛋白目标</div><div class="stat-v"><span id="stProtein">90</span><small>g</small></div></div>
-          <div><div class="stat-k">已打卡热量</div><div class="stat-v"><span id="stEaten">0</span><small>kcal</small></div></div>
-          <div><div class="stat-k">已打卡蛋白</div><div class="stat-v"><span id="stProEaten">0</span><small>g</small></div></div>
-        </div>
-      </div>
-      <div class="workout-toggle" id="workoutToggle" onclick="toggleWorkout()" role="switch" aria-checked="false">
-        <div class="wt-l">
-          <div class="wt-ico"><svg class="i"><use href="#i-flame"/></svg></div>
-          <div>
-            <div class="wt-left">今天有高强度运动？</div>
-            <div class="wt-sub" id="wtSub">关闭中 · 今日目标 2050 kcal / 90g 蛋白</div>
-          </div>
-        </div>
-        <div class="switch"></div>
-      </div>
+    <div class="topbar-actions">
+      <button class="top-pill no" id="syncPill" type="button" onclick="openSheet('bind')"><i class="dot-live"></i><span id="syncPillTxt">绑定通道</span></button>
+      <button class="top-pill num" id="topWxPill" type="button" hidden onclick="switchTab('today')"><svg class="i"><use href="#i-pin"/></svg><span id="topWxTxt">余杭 --°</span></button>
+      <button class="top-pill fb-trigger" id="feedbackBtn" type="button" onclick="openSheet('fb')"><svg class="i"><use href="#i-chat"/></svg><span>提建议</span></button>
     </div>
   </header>
 
   <main class="container">
-    <!-- TAB 1: DAILY DIARY & AI CHAT -->
-    <section class="panel active" id="panel-diary">
+    <!-- ==================== TAB 1: 今日 ==================== -->
+    <section class="panel active" id="panel-today">
+      <div class="page-head">
+        <div class="page-head-row">
+          <h1 class="page-title">今日照料</h1>
+          <span class="page-date num" id="todayHeaderDate"></span>
+        </div>
+        <p class="page-sub">记录饮食体感 · 查看今日餐单与顾问回复</p>
+      </div>
+
+      <!-- 温暖陪伴横幅（仅在今日页舒展展示） -->
+      <div class="weather-card" id="weatherCard" aria-live="polite">
+        <div class="lulu-bubble" id="luluBubble" role="status">
+          <svg aria-hidden="true"><use href="#lulu-orange"/></svg>
+          <span class="lb-txt">
+            <span class="lb-cap" id="luluBubbleCap"></span>
+            <span id="luluBubbleTxt"></span>
+          </span>
+        </div>
+        <button class="lulu" id="lulu" data-mode="cozy" type="button" aria-label="水豚噜噜，点我换一张并听句悄悄话" onclick="tapLulu()">
+          <img id="luluImg" src="./assets/lulu/lulu_12.jpg" alt="今日水豚噜噜" width="84" height="84" decoding="async" draggable="false" />
+        </button>
+        <div class="wx-main">
+          <div class="wx-top">
+            <span class="wx-temp num" id="wxTemp">--°</span>
+            <span class="wx-cond" id="wxCond">看看天空…</span>
+            <span class="wx-loc"><svg class="i"><use href="#i-pin"/></svg>杭州 · 余杭</span>
+          </div>
+          <div class="wx-range num" id="wxRange">正在获取实时天气</div>
+          <div class="wx-msg" id="wxMsg">噜噜正在窗边帮你看今天的天气～</div>
+          <div class="lulu-hint num" id="luluHint" onclick="tapLulu()">今日噜噜 · 点我换一张</div>
+        </div>
+      </div>
+
+      <!-- 模块 1 · 今日餐单速览卡 -->
+      <div class="box" id="todayBriefCard">
+        <div class="box-head">
+          <h2><span class="h-ico"><svg class="i"><use href="#i-bowl"/></svg></span>今日餐单</h2>
+          <span class="meta-pill brand num" id="todayTrick">加载中…</span>
+        </div>
+        <div class="target-strip">
+          <div class="target-row">
+            <div class="target-nums num">目标 <b id="stTarget">2050</b> kcal · 蛋白 <b id="stProtein">90</b>g</div>
+            <button class="workout-pill" id="workoutToggle" type="button" role="switch" aria-checked="false" onclick="toggleWorkout()">
+              <svg class="i"><use href="#i-flame"/></svg>
+              <span id="wtPillTxt">运动日</span>
+            </button>
+          </div>
+          <div class="prog-track" id="todayProgTrack"><i id="todayProgBar"></i></div>
+          <div class="target-sub num">
+            <span>已打卡 <b id="stEaten">0</b> kcal · 蛋白 <b id="stProEaten">0</b>g</span>
+            <span id="ringPct">0/0 餐</span>
+          </div>
+        </div>
+        <div class="brief-list" id="todayBriefList"></div>
+        <div class="brief-snack-bar">
+          <span>加餐配额 · 每日 500 kcal 安全零食（无麸质 · 低 FODMAP · 无牛奶）</span>
+          <button type="button" onclick="openSnacksTab()">挑零食 →</button>
+        </div>
+        <button class="brief-cta" type="button" onclick="switchTab('recipes')">
+          <span>查看完整 7 天菜谱 / 买菜换菜</span>
+          <svg class="i" style="width:15px;height:15px"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+
+      <!-- 模块 2 · 今日体感打卡 & 饮食拍照记录 -->
       <div class="box">
         <div class="box-head">
-          <h3><span class="h-ico"><svg class="i"><use href="#i-pen"/></svg></span>告诉 AI 今天吃了啥</h3>
-          <span class="date-chip num" id="todayDateLbl"></span>
+          <h2><span class="h-ico"><svg class="i"><use href="#i-pen"/></svg></span>体感打卡 &amp; 饮食记录</h2>
+          <span class="meta-pill num" id="todayDateLbl"></span>
         </div>
         <div class="field-label">今日肠胃体感 · 随时点，自动记下时间</div>
         <div class="gut-opts" id="gutOpts">
-          <button class="gut-btn" data-val="很舒服" onclick="addGut('很舒服', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#E3EFE2" stroke="none"/><path d="M11 14c.6-1 1.8-1 2.4 0M18.6 14c.6-1 1.8-1 2.4 0M11.5 18.5c2.4 2.8 6.6 2.8 9 0"/></svg>很舒服</button>
-          <button class="gut-btn" data-val="轻微胀气" onclick="addGut('轻微胀气', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F8EDD5" stroke="none"/><circle cx="12.2" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="19.8" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M12 19.5h8"/></svg>轻微胀气</button>
-          <button class="gut-btn warn" data-val="胃顶着难受" onclick="addGut('胃顶着难受', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F7E3DC" stroke="none"/><path d="M10.5 12.5l2.8 1.5-2.8 1.5M21.5 12.5l-2.8 1.5 2.8 1.5M12 20.5c2.2-2 5.8-2 8 0"/></svg>胃顶难受</button>
-          <button class="gut-btn warn" data-val="肠胃不适" onclick="addGut('肠胃不适', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#F7E3DC" stroke="none"/><path d="M16 16.2c0-.8.8-1.2 1.4-.8.9.6.6 2-.4 2.4-1.5.6-3-.6-2.8-2.2.3-2 2.6-2.8 4.3-1.8 2 1.2 2 4 .4 5.4-2 1.8-5.4 1.2-6.6-1.2-1.3-2.6.2-5.8 3-6.6"/></svg>肠胃不适</button>
+          <button class="gut-btn" type="button" data-val="很舒服" onclick="addGut('很舒服', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#ECF8F1" stroke="none"/><path d="M11 14c.6-1 1.8-1 2.4 0M18.6 14c.6-1 1.8-1 2.4 0M11.5 18.5c2.4 2.8 6.6 2.8 9 0"/></svg>很舒服</button>
+          <button class="gut-btn" type="button" data-val="轻微胀气" onclick="addGut('轻微胀气', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FFF7E6" stroke="none"/><circle cx="12.2" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="19.8" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M12 19.5h8"/></svg>轻微胀气</button>
+          <button class="gut-btn warn" type="button" data-val="胃顶着难受" onclick="addGut('胃顶着难受', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FDF0F0" stroke="none"/><path d="M10.5 12.5l2.8 1.5-2.8 1.5M21.5 12.5l-2.8 1.5 2.8 1.5M12 20.5c2.2-2 5.8-2 8 0"/></svg>胃顶难受</button>
+          <button class="gut-btn warn" type="button" data-val="肠胃不适" onclick="addGut('肠胃不适', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FDF0F0" stroke="none"/><path d="M16 16.2c0-.8.8-1.2 1.4-.8.9.6.6 2-.4 2.4-1.5.6-3-.6-2.8-2.2.3-2 2.6-2.8 4.3-1.8 2 1.2 2 4 .4 5.4-2 1.8-5.4 1.2-6.6-1.2-1.3-2.6.2-5.8 3-6.6"/></svg>肠胃不适</button>
         </div>
         <div class="gut-tl-head"><span class="field-label">今日肠胃时间轴</span><span class="num" id="gutTlCount"></span></div>
         <div class="gut-tl" id="gutTimeline"></div>
         <div class="gut-send" id="gutSend" hidden>
           <span id="gutSendText"></span>
-          <button class="btn-primary" onclick="sendDiaryChat()">立即发给 AI →</button>
+          <button class="btn-primary green" type="button" onclick="sendDiaryChat()">立即发给 AI →</button>
         </div>
         <div class="quick-prompts">
-          <button class="qp" onclick="fillDiary('今天吃了：早饭 ，午饭 ，晚饭 ，零食 ')"><svg class="i"><use href="#i-bowl"/></svg>填今日三餐模板</button>
-          <button class="qp" onclick="fillDiary('我在山姆看到一个零食，配料表是：，我能吃吗？')"><svg class="i"><use href="#i-cart"/></svg>问山姆零食能不能吃</button>
-          <button class="qp" onclick="fillDiary('今天练完普拉提有点饿，晚上快速吃点啥补蛋白不顶胃？')"><svg class="i"><use href="#i-flame"/></svg>问练后怎么补</button>
+          <button class="qp" type="button" onclick="fillDiary('今天吃了：早饭 ，午饭 ，晚饭 ，零食 ')"><svg class="i"><use href="#i-bowl"/></svg>填今日三餐模板</button>
+          <button class="qp" type="button" onclick="fillDiary('我在山姆看到一个零食，配料表是：，我能吃吗？')"><svg class="i"><use href="#i-cart"/></svg>问山姆零食能不能吃</button>
+          <button class="qp" type="button" onclick="fillDiary('今天练完普拉提有点饿，晚上快速吃点啥补蛋白不顶胃？')"><svg class="i"><use href="#i-flame"/></svg>问练后怎么补</button>
         </div>
         <div class="photo-row">
           <label class="photo-btn" for="photoInput"><svg class="i"><use href="#i-camera"/></svg>拍餐食 / 扫山姆配料表<input class="sr-file" id="photoInput" type="file" accept="image/*" onchange="onPhotoPicked(this)" /></label>
@@ -844,37 +1391,37 @@
           <div class="pp-info"><div class="pp-t" id="photoTitle">已压缩，随消息一起发给 AI</div><div class="pp-s" id="photoMeta"></div></div>
           <button class="pp-x" type="button" aria-label="移除照片" onclick="clearPhoto()"><svg class="i"><use href="#i-x"/></svg></button>
         </div>
-        <textarea id="diaryInput" placeholder="直接打字告诉我你今天吃了什么（大概份量就行），或者问我任何饮食/肠胃问题，我会慢慢学习你的习惯～"></textarea>
+        <textarea id="diaryInput" placeholder="直接打字记录今天吃了什么（大概份量就行），或问任何饮食与肠胃问题～"></textarea>
         <div class="input-wrap">
           <span class="lead"><svg class="i"><use href="#i-scale"/></svg></span>
           <input class="text-input num" id="weightInput" type="number" inputmode="decimal" step="0.05" placeholder="可选：晨起体重（不填也行）" />
           <span class="trail">kg</span>
         </div>
         <div class="btn-row">
-          <button class="btn-primary" id="sendBtn" onclick="sendDiaryChat()"><svg class="i"><use href="#i-send"/></svg>发给 AI 学习 &amp; 回复</button>
-          <button class="btn-ghost" onclick="copyDiary()"><svg class="i" style="width:16px;height:16px"><use href="#i-copy"/></svg>复制发微信</button>
+          <button class="btn-primary" id="sendBtn" type="button" onclick="sendDiaryChat()"><svg class="i"><use href="#i-send"/></svg>发给 AI 学习 &amp; 回复</button>
+          <button class="btn-ghost" type="button" onclick="copyDiary()"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg>复制</button>
         </div>
       </div>
 
-      <!-- AI Replies Inbox -->
-      <div class="box">
+      <!-- 模块 3 · 营养与医疗顾问私密回复流 -->
+      <div class="box" id="inboxBox">
         <div class="box-head">
-          <h3><span class="h-ico"><svg class="i"><use href="#i-sparkle"/></svg></span>健康助手的回复</h3>
-          <button class="btn-ghost sm" id="inboxRefreshBtn" onclick="refreshInbox(true)"><svg class="i"><use href="#i-refresh"/></svg>刷新回复</button>
+          <h2><span class="h-ico green"><svg class="i"><use href="#i-sparkle"/></svg></span>营养与医疗顾问回复</h2>
+          <button class="btn-ghost sm" id="inboxRefreshBtn" type="button" onclick="refreshInbox(true)"><svg class="i"><use href="#i-refresh"/></svg>刷新</button>
         </div>
         <div id="inboxList">
           <div class="reply-wait" id="replyWait" hidden>
-            <img src="./assets/lulu/lulu_12.jpg" width="40" height="40" alt="" />
+            <img src="./assets/lulu/lulu_12.jpg" width="38" height="38" alt="" />
             <div>
               <strong id="waitTitle" role="status"></strong>
               <span id="waitHint"></span>
-              <small><span id="sentSummary"></span><span id="waitTime"></span></small>
+              <small class="num"><span id="sentSummary"></span><span id="waitTime"></span></small>
             </div>
           </div>
           <div class="unlock-card" id="unlockCard" hidden>
-            为保护你的饮食与健康隐私，回复已加密保护。只需把老公发你的专属链接（或整段微信消息）粘贴到下方点一次解锁，这台设备就会永久记住啦～
+            为保护你的饮食与健康隐私，回复已加密保护。只需把专属链接（或整段微信消息）粘贴到下方点一次解锁，这台设备就会永久记住。
             <input class="text-input" id="unlockInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="专属链接、微信消息或解锁密钥" placeholder="长按粘贴链接、微信消息或密钥" />
-            <button class="btn-primary" id="unlockBtn" onclick="pasteUnlock()">🔓 粘贴并立即解锁</button>
+            <button class="btn-primary" id="unlockBtn" type="button" onclick="pasteUnlock()">🔓 粘贴并立即解锁</button>
             <div class="unlock-note" id="unlockNote" role="status"></div>
           </div>
           <div id="inboxMessages"></div>
@@ -882,126 +1429,225 @@
       </div>
     </section>
 
-    <!-- TAB 2: PANTRY PICKER -> GENERATE WEEKLY MENU -->
-    <section class="panel" id="panel-pantry">
-      <div class="section-label"><h2>今天买了什么？</h2><span class="meta">无麸质 × Monash 低 FODMAP</span></div>
-      <div class="box" style="margin-bottom:12px;">
-        <div class="box-head">
-          <h3><span class="h-ico"><svg class="i"><use href="#i-basket"/></svg></span>逛菜场 / 山姆，点一点</h3>
-          <span class="picked-badge" id="pickedCount">已选 0 样</span>
-        </div>
-        <div class="box-sub">下面全是为你筛好的「无麸质 × Monash 低 FODMAP」安全原材料。买完菜勾选冰箱里有的，点底部按钮，立刻按你买的菜生成本周「中午一锅省事」菜谱。</div>
-        <div class="legend"><span><i class="ldot green"></i>放心买</span><span><i class="ldot amber"></i>控量吃</span></div>
-        <div class="pantry-progress"><i id="pantryBar"></i></div>
+    <!-- ==================== TAB 2: 食谱 ==================== -->
+    <section class="panel" id="panel-recipes">
+      <div class="page-head">
+        <h1 class="page-title">厨房食谱</h1>
+        <p class="page-sub">夫妻省心一荤一素 · 按实际买菜实时生谱</p>
       </div>
-      <div class="box pantry-list-box" id="pantryListBox">
-        <div class="box-head">
-          <h3><span class="h-ico"><svg class="i"><use href="#i-leaf"/></svg></span>常备安全食材表</h3>
-          <button class="pantry-manage-btn" id="pantryManageBtn" type="button" aria-pressed="false" onclick="togglePantryManage()"><svg class="i"><use href="#i-pen"/></svg><span>管理食材</span></button>
-        </div>
-        <div class="manage-banner" id="pantryManageBanner"><svg class="i"><use href="#i-info"/></svg><span>管理模式：点任意食材上的「×」可永久移出食材表</span></div>
-        <div id="pantryContainer"></div>
-        <div class="pantry-manage-foot" id="pantryManageFoot"></div>
+
+      <div class="seg-control" id="recipesSeg" data-active="0" role="tablist" aria-label="食谱子视图">
+        <i class="seg-thumb" aria-hidden="true"></i>
+        <button class="seg-btn active" type="button" role="tab" aria-selected="true" onclick="switchSubTab('recipes', 0)">本周 7 天菜谱</button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" onclick="switchSubTab('recipes', 1)">买菜实时生谱</button>
       </div>
-      <div class="box pantry-custom-box" id="pantryCustomBox">
-        <div class="pantry-cat" style="margin-bottom:10px;">
-          <span class="h-ico clay"><svg class="i"><use href="#i-plus"/></svg></span>
-          <div style="min-width:0">
-            <div class="pc-t">永久添加新食材</div>
-            <div class="pc-s">选好分类并输入，永久存入食材表且自动勾选</div>
+
+      <!-- 子视图 2A: 本周 7 天菜谱 -->
+      <div class="subpanel active" id="sub-week">
+        <div class="menu-banner" id="menuBanner"><svg class="i"><use href="#i-info"/></svg><span id="menuSourceNote"></span></div>
+        <div class="day-strip" id="dayStrip"></div>
+        <div class="day-head" id="dayHead"></div>
+        <div id="workoutFuelList"></div>
+        <div id="mealList"></div>
+        <div class="menu-actions">
+          <button class="btn-primary" type="button" onclick="syncMenuCheckin()"><svg class="i"><use href="#i-send"/></svg>同步今天菜谱打卡</button>
+          <button class="btn-ghost" id="menuRefreshBtn" type="button" onclick="refreshData(true)"><svg class="i" style="width:15px;height:15px"><use href="#i-refresh"/></svg>拉取最新</button>
+        </div>
+      </div>
+
+      <!-- 子视图 2B: 买菜实时生谱 -->
+      <div class="subpanel" id="sub-pantry">
+        <div class="box">
+          <div class="box-head">
+            <h3><span class="h-ico"><svg class="i"><use href="#i-basket"/></svg></span>勾选冰箱里买好的菜</h3>
+            <span class="meta-pill brand num" id="pickedCount">已选 0 样</span>
+          </div>
+          <div class="box-sub">已按「无麸质 × Monash 低 FODMAP × 无牛奶」预筛安全原材料。勾选买回家的食材，一键生成本周省心一锅菜谱。</div>
+          <div class="legend"><span><i class="ldot green"></i>绿灯放心买</span><span><i class="ldot amber"></i>黄灯控量吃</span></div>
+          <div class="pantry-progress"><i id="pantryBar"></i></div>
+        </div>
+
+        <div class="box pantry-list-box" id="pantryListBox">
+          <div class="box-head">
+            <h3><span class="h-ico green"><svg class="i"><use href="#i-leaf"/></svg></span>常备安全食材表</h3>
+            <button class="pantry-manage-btn" id="pantryManageBtn" type="button" aria-pressed="false" onclick="togglePantryManage()"><svg class="i"><use href="#i-pen"/></svg><span>管理食材</span></button>
+          </div>
+          <div class="manage-banner" id="pantryManageBanner"><svg class="i"><use href="#i-info"/></svg><span>管理模式：点任意食材上的「×」可永久移出食材表</span></div>
+          <div id="pantryContainer"></div>
+          <div class="pantry-manage-foot" id="pantryManageFoot"></div>
+        </div>
+
+        <div class="box pantry-custom-box" id="pantryCustomBox">
+          <div class="box-head">
+            <h3><span class="h-ico"><svg class="i"><use href="#i-plus"/></svg></span>永久添加新食材</h3>
+          </div>
+          <div class="box-sub">选好分类后输入食材名，永久存入食材表并自动勾选。</div>
+          <div class="field-label">归属分类</div>
+          <div class="cat-picker" id="pantryCatPicker" role="radiogroup" aria-label="选择食材归属分类"></div>
+          <div class="extra-add-stack">
+            <textarea class="text-input extra-input" id="extraIngredients" rows="1" enterkeyhint="done" placeholder="如 羊排、鸭胸（顿号/逗号可批量）" onkeydown="onExtraKeydown(event)"></textarea>
+            <button class="btn-primary green" id="extraAddBtn" type="button" onclick="addCatalogIngredients()"><svg class="i"><use href="#i-plus"/></svg><span>永久加入食材表</span></button>
           </div>
         </div>
-        <div class="field-label" style="margin-bottom:7px;">归属分类</div>
-        <div class="cat-picker" id="pantryCatPicker" role="radiogroup" aria-label="选择食材归属分类"></div>
-        <div class="extra-add-stack">
-          <textarea class="text-input extra-input" id="extraIngredients" rows="1" enterkeyhint="done" placeholder="如 羊排、鸭胸（顿号/逗号可批量）" onkeydown="onExtraKeydown(event)"></textarea>
-          <button class="extra-add-btn" id="extraAddBtn" type="button" aria-label="永久加入食材表" onclick="addCatalogIngredients()"><svg class="i"><use href="#i-plus"/></svg><span>永久加入食材表</span></button>
-        </div>
-      </div>
-      <div class="sticky-gen">
-        <div class="btn-row">
-          <button class="btn-warm" id="genMenuBtn" onclick="requestCustomMenu()"><svg class="i"><use href="#i-sparkle"/></svg>按我买的食材，生成本周专属菜谱</button>
-          <button class="btn-ghost" style="border-radius:16px" onclick="clearPantry()">清空</button>
+
+        <div class="sticky-gen">
+          <div class="sticky-gen-top">
+            <span>当前已选 <b class="num" id="stickyPickedNum">0</b> 样安全食材</span>
+            <button type="button" style="color:var(--ink-3);font-weight:600" onclick="clearPantry()">清空已选</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" id="genMenuBtn" type="button" onclick="requestCustomMenu()"><svg class="i"><use href="#i-sparkle"/></svg>按已选食材，生成本周专属菜谱</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: DYNAMIC WEEKLY MENU -->
-    <section class="panel" id="panel-menu">
-      <div class="menu-banner"><svg class="i"><use href="#i-info"/></svg><span id="menuSourceNote"></span></div>
-      <div class="day-strip" id="dayStrip"></div>
-      <div class="day-head" id="dayHead"></div>
-      <div id="workoutFuelList"></div>
-      <div id="mealList"></div>
-      <div class="menu-actions">
-        <button class="btn-primary" onclick="syncMenuCheckin()"><svg class="i"><use href="#i-send"/></svg>同步今天菜谱打卡</button>
-        <button class="btn-ghost" id="menuRefreshBtn" onclick="refreshData(true)"><svg class="i" style="width:16px;height:16px"><use href="#i-refresh"/></svg>拉取最新</button>
+    <!-- ==================== TAB 3: 扫雷 ==================== -->
+    <section class="panel" id="panel-scanner">
+      <div class="page-head">
+        <h1 class="page-title">安心扫雷</h1>
+        <p class="page-sub">无麸质 · 低 FODMAP · 无牛奶 三重红绿灯速查</p>
+      </div>
+
+      <div class="seg-control" id="scannerSeg" data-active="0" role="tablist" aria-label="扫雷子视图">
+        <i class="seg-thumb" aria-hidden="true"></i>
+        <button class="seg-btn active" type="button" role="tab" aria-selected="true" onclick="switchSubTab('scanner', 0)">食材红绿灯速查</button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" onclick="switchSubTab('scanner', 1)">山姆安全零食</button>
+      </div>
+
+      <!-- 子视图 3A: 食材红绿灯速查 -->
+      <div class="subpanel active" id="sub-radar">
+        <div class="search-wrap">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input class="search-box" id="ingSearch" type="search" enterkeyhint="search" placeholder="搜 腰果、豆腐、板栗、酱油、蒜、香蕉…" oninput="renderIngredients()" />
+          <button class="search-clear" id="ingClearBtn" type="button" hidden aria-label="清空搜索" onclick="clearIngSearch()"><svg class="i"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="filter-pills" id="ingFilters"></div>
+        <div class="ing-meta">
+          <span id="ingCount"></span>
+          <span>Monash 份量与三重红线</span>
+        </div>
+        <div class="ing-list" id="ingList"></div>
+      </div>
+
+      <!-- 子视图 3B: 山姆安全零食 -->
+      <div class="subpanel" id="sub-snacks">
+        <div class="quota-card">
+          <div class="quota-top">
+            <strong>每日 500 kcal 安全零食配额</strong>
+            <span class="num">0麸质 · 低FODMAP · 0牛奶</span>
+          </div>
+          <p>少食多餐防顶胃，用高蛋白鱼虾肉干 + 轻负担玉米脆片/米饼 + 控量好油脂坚果稳步补足热量。</p>
+        </div>
+        <div class="filter-pills" id="snackFilters"></div>
+        <div class="snack-list" id="snackList"></div>
       </div>
     </section>
 
-    <!-- TAB 4: SEARCH & FEEDBACK & BIND -->
-    <section class="panel" id="panel-tools">
-      <div class="section-label"><h2>扫雷速查</h2><span class="meta">Monash 红黄绿灯</span></div>
-      <div class="search-wrap">
-        <svg class="i"><use href="#i-search"/></svg>
-        <input class="search-box" id="ingSearch" type="search" enterkeyhint="search" placeholder="搜 腰果、豆腐、板栗、酱油、蒜、香蕉…" oninput="renderIngredients()" />
+    <!-- ==================== TAB 4: 周末 ==================== -->
+    <section class="panel" id="panel-weekend">
+      <div class="page-head">
+        <h1 class="page-title">周末去哪</h1>
+        <p class="page-sub">距家 2 小时自驾圈 · 晴雨智能推荐与心愿单</p>
       </div>
-      <div class="ing-meta"><span id="ingCount"></span><span class="legend" style="margin:0"><span><i class="ldot green"></i>放心</span><span><i class="ldot amber"></i>控量</span><span><i class="ldot red"></i>踩雷</span></span></div>
-      <div class="ing-list" id="ingList"></div>
-
-      <div class="box">
-        <div class="box-head"><h3><span class="h-ico clay"><svg class="i"><use href="#i-megaphone"/></svg></span>吐槽软件 / 提改版意见</h3></div>
-        <div class="fb-tags" id="fbTags">
-          <span class="fb-tag" onclick="toggleFbTag(this)">不好用/想改界面</span>
-          <span class="fb-tag" onclick="toggleFbTag(this)">菜谱太麻烦</span>
-          <span class="fb-tag" onclick="toggleFbTag(this)">吃了胀气顶胃</span>
-          <span class="fb-tag" onclick="toggleFbTag(this)">想加新功能</span>
-        </div>
-        <textarea id="fbText" style="min-height:76px;" placeholder="哪里不顺手直接吐槽，AI 收到就帮你改版！"></textarea>
-        <div class="btn-row">
-          <button class="btn-warm" onclick="submitFeedback()"><svg class="i"><use href="#i-send"/></svg>发送吐槽</button>
-          <button class="btn-ghost" onclick="copyFeedback()"><svg class="i" style="width:16px;height:16px"><use href="#i-copy"/></svg>复制发微信</button>
+      <div class="wk-days" id="tripDays"></div>
+      <div class="wk-weather-bar" id="tripWeatherBar">
+        <p class="wk-advice-txt" id="tripAdvice" aria-live="polite">噜噜正在看余杭周末天气，先看看轻松好去处吧。</p>
+        <div class="wk-controls">
+          <button class="wk-rest-btn" id="tripRest" type="button" aria-pressed="false">今天想少走一点</button>
+          <button class="wk-next-btn" id="tripNext" type="button">换一批 ↻</button>
         </div>
       </div>
+      <div class="wk-cats" id="tripTypes"></div>
+      <div id="tripList" aria-live="polite"><div class="wk-empty">正在准备周末提案…</div></div>
+      <p class="wk-foot" id="tripFoot"></p>
+    </section>
 
-      <div class="box">
-        <div class="box-head"><h3><span class="h-ico"><svg class="i"><use href="#i-link"/></svg></span>双向互动通道设置</h3></div>
-        <div class="bind-state no" id="bindState"></div>
-        <div class="box-sub">粘贴 Orca 自动化卡片上 Copy URL 得到的 Webhook 地址，保存后即可实现「发消息 → AI 自动回复 &amp; 自动更新菜谱」。</div>
-        <input class="text-input" id="webhookInput" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="粘贴 Orca Webhook URL…" style="margin-bottom:10px;" />
-        <div class="btn-row">
-          <button class="btn-primary" onclick="saveWebhook()">保存通道</button>
-          <button class="btn-ghost" onclick="clearWebhook()">解绑</button>
+    <!-- ==================== TAB 5: 消消乐 ==================== -->
+    <section class="panel" id="panel-game">
+      <div class="game-stage" id="shelfMount">
+        <div class="game-loading" id="gameLoading">
+          <img src="./assets/lulu/lulu_01.jpg" alt="水豚噜噜" width="72" height="72" />
+          <strong>100 关货架消消乐</strong>
+          <p>无广告 · 无限免费加时 · 正在摆好货架…</p>
         </div>
-        <div class="privacy-note" style="margin-top:12px"><svg class="i"><use href="#i-lock"/></svg>地址仅保存在本机浏览器，不会上传</div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"><span class="t-ico"><svg class="i"><use href="#i-check"/></svg></span><span id="toastTxt"></span></div>
+  <!-- Toast 提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="t-ico"><svg class="i"><use href="#i-check"/></svg></span>
+    <span id="toastTxt"></span>
+  </div>
 
-  <nav class="tabbar">
-    <i class="tab-indicator" id="tabIndicator"></i>
-    <button class="tab-btn active" onclick="switchTab('diary', this)"><svg class="i"><use href="#i-chat"/></svg><span>饮食互动</span></button>
-    <button class="tab-btn" onclick="switchTab('pantry', this)"><svg class="i"><use href="#i-basket"/></svg><span>买菜生谱</span></button>
-    <button class="tab-btn" onclick="switchTab('menu', this)"><svg class="i"><use href="#i-bowl"/></svg><span>本周菜谱</span></button>
-    <button class="tab-btn" onclick="switchTab('tools', this)"><svg class="i"><use href="#i-search"/></svg><span>扫雷吐槽</span></button>
-    <button class="tab-btn tab-play" id="tabPlay" type="button" onclick="openShelfGame()" aria-label="玩一会：货架消消乐"><svg class="i"><use href="#i-shelf"/></svg><span>玩一会</span></button>
+  <!-- 底部固定毛玻璃 5-Tab 导航 -->
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab-btn active" type="button" data-tab="today" onclick="switchTab('today')">
+      <span class="tab-ico"><svg class="i"><use href="#i-home"/></svg></span>
+      <span>今日</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="recipes" onclick="switchTab('recipes')">
+      <span class="tab-ico"><svg class="i"><use href="#i-bowl"/></svg></span>
+      <span>食谱</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="scanner" onclick="switchTab('scanner')">
+      <span class="tab-ico"><svg class="i"><use href="#i-shield"/></svg></span>
+      <span>扫雷</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="weekend" onclick="switchTab('weekend')">
+      <span class="tab-ico"><svg class="i"><use href="#i-leaf"/></svg></span>
+      <span>周末</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="game" onclick="switchTab('game')">
+      <span class="tab-ico"><svg class="i"><use href="#i-shelf"/></svg></span>
+      <span>消消乐</span>
+    </button>
   </nav>
 
-<dialog id="trips" aria-labelledby="tripTitle">
-  <div class="tripHead"><button id="tripClose" aria-label="返回首页">‹ 返回</button><h2 id="tripTitle">周末去哪</h2><span></span></div>
-  <div class="tripBody">
-    <div id="tripDays"></div>
-    <p id="tripAdvice" aria-live="polite"></p>
-    <button id="tripRest" aria-pressed="false">今天想少走一点</button>
-    <div class="tripActions"><strong id="tripMode">为你精选</strong><button id="tripNext">换一批 ↻</button><button id="tripAll">看全部 4 类</button></div>
-    <div id="tripTypes" hidden></div>
-    <div id="tripList" aria-live="polite">正在准备周末提案…</div>
-    <p id="tripFoot"></p>
+  <!-- 全局轻量底部抽屉：吐槽提建议 & AI 互动通道设置 -->
+  <div class="sheet-backdrop" id="sheetOverlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" onclick="onSheetBackdrop(event)">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="sheetTitle">吐槽与建议</h2>
+        <button class="sheet-close" type="button" aria-label="关闭弹窗" onclick="closeSheet()"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="seg-control" id="sheetSeg" data-active="0" role="tablist">
+        <i class="seg-thumb" aria-hidden="true"></i>
+        <button class="seg-btn active" type="button" role="tab" aria-selected="true" onclick="switchSheetTab('fb')">提建议 / 吐槽</button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" onclick="switchSheetTab('bind')">AI 互动通道</button>
+      </div>
+
+      <div class="subpanel active" id="sheet-fb">
+        <div class="fb-tags" id="fbTags">
+          <button class="fb-tag" type="button" onclick="toggleFbTag(this)">不好用/想改界面</button>
+          <button class="fb-tag" type="button" onclick="toggleFbTag(this)">菜谱太麻烦</button>
+          <button class="fb-tag" type="button" onclick="toggleFbTag(this)">吃了胀气顶胃</button>
+          <button class="fb-tag" type="button" onclick="toggleFbTag(this)">想加新功能</button>
+        </div>
+        <textarea id="fbText" style="min-height:84px;" placeholder="哪里不顺手、想要什么新功能都可以直接写，AI 收到就会继续帮你打磨！"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" type="button" onclick="submitFeedback()"><svg class="i"><use href="#i-send"/></svg>发送建议</button>
+          <button class="btn-ghost" type="button" onclick="copyFeedback()"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg>复制发微信</button>
+        </div>
+      </div>
+
+      <div class="subpanel" id="sheet-bind">
+        <div class="bind-state no" id="bindState"></div>
+        <div class="box-sub">粘贴 Orca Webhook 地址并保存，即可实现「发记录 → 顾问自动回复 &amp; 实时定制本周菜谱」。</div>
+        <input class="text-input" id="webhookInput" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="粘贴 Orca Webhook URL…" style="margin-bottom:10px;" />
+        <div class="btn-row">
+          <button class="btn-primary" type="button" onclick="saveWebhook()">保存通道</button>
+          <button class="btn-ghost" type="button" onclick="clearWebhook()">解绑</button>
+        </div>
+        <div class="privacy-note"><svg class="i"><use href="#i-lock"/></svg>地址仅保存在本机浏览器，不会上传</div>
+      </div>
+    </div>
   </div>
-</dialog>
-<script src="./unlock.js?v=3.8.1"></script>
+
+<script src="./unlock.js?v=4.0"></script>
 <script>
 // 使用本地日期（而非 UTC），避免国内早上 8 点前日期错位
 function localDateKey(d) {
@@ -1015,11 +1661,10 @@ const CUSTOM_PANTRY_KEY = 'xiaoshiguang_pantry_custom';
 const PANTRY_CATALOG_KEY = 'xiaoshiguang_pantry_catalog_v322';
 const WEBHOOK_KEY = 'meal_plan_webhook_url';
 const TODAY_IDX = new Date().getDay();
-const TAB_ORDER = ['diary', 'pantry', 'menu', 'tools'];
 
 const DEFAULT_FRUIT_GROUP = {
   cat: 'fruit',
-  title: '🍓 水果（低FODMAP · Monash 严选安心吃）',
+  title: '水果（低FODMAP · Monash 严选安心吃）',
   items: [
     { name: '蓝莓', light: 'green', note: '极低 FODMAP，抗氧化首选' },
     { name: '草莓', light: 'green', note: '0 FODMAP，安心吃' },
@@ -1046,17 +1691,20 @@ const CAT_PLACEHOLDER = {
   seafood: '如 扇贝、鲍鱼（顿号/逗号可批量）',
   veg: '如 山药、白萝卜（顿号/逗号可批量）',
   fruit: '如 柚子、百香果（顿号/逗号可批量）',
-  carb: '如 荞麦面、燕麦奶（顿号/逗号可批量）',
+  carb: '如 荞麦面、杏仁奶（顿号/逗号可批量）',
   snack: '如 碧根果、海苔（顿号/逗号可批量）'
 };
 
 let APP_DATA = null;
 let INBOX_DATA = null;
+let activeTab = 'today';
 let selectedDay = TODAY_IDX;
+let ingFilter = 'all';
+let snackFilter = 'all';
+
 let state = loadJSON(STATE_KEY, { workout: false, gut: '', checked: {}, gutLogs: [] });
 if (!state.checked) state.checked = {};
 if (!Array.isArray(state.gutLogs)) {
-  // v3.1 → v3.2 迁移：旧的单选体感保留为一条记录
   state.gutLogs = state.gut ? [{ id: 'g-legacy', time: '--:--', feeling: state.gut, note: '今日早些时候' }] : [];
 }
 let pickedPantry = new Set(
@@ -1072,11 +1720,18 @@ let selectedFbTags = new Set();
 let justToggled = null;
 let justAddedCatalog = null;
 
+// 兼容周日 dayIndex 为 0 或 7
+function findDayObj(days, idx) {
+  if (!Array.isArray(days)) return null;
+  return days.find(x => x.dayIndex === idx || (idx === 0 && x.dayIndex === 7) || (idx === 7 && x.dayIndex === 0)) || days[0] || null;
+}
+
 let inboxKey = '';
 try { inboxKey = localStorage.getItem('inboxKey') || ''; } catch {}
 let pendingLink = null;
 let inboxStatus = '';
 const badLink = '没识别到正确的解锁链接/密钥，请检查是否复制完整';
+
 function checkMagicBind() {
   const url = new URL(location.href);
   const link = privateData.inboxLink(url);
@@ -1085,12 +1740,12 @@ function checkMagicBind() {
     if (/^[\w-]{43}$/.test(link.key)) pendingLink = link;
     else inboxStatus = badLink;
   } else if (link.sync) {
-    // A channel-only link has no key to authenticate it. Let the user verify it first.
     goBind();
     document.getElementById('webhookInput').value = link.sync;
     showToast('请核对通道地址，确认后点「保存通道」');
   }
 }
+
 async function pasteUnlock() {
   const input = document.getElementById('unlockInput');
   const btn = document.getElementById('unlockBtn');
@@ -1115,6 +1770,7 @@ async function pasteUnlock() {
     await refreshInbox(false);
   } finally { btn.disabled = false; }
 }
+
 window.addEventListener('hashchange', () => {
   checkMagicBind();
   refreshInbox(false);
@@ -1131,7 +1787,7 @@ function savePantryCatalog() {
 }
 function getWebhook() { try { return localStorage.getItem(WEBHOOK_KEY) || ''; } catch (e) { return ''; } }
 
-// ── 展示层小工具 ──
+// ── 展示层工具 ──
 let EMOJI_RE = null;
 try { EMOJI_RE = new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\u{FE0F}\\u{200D}\\u{20E3}]', 'gu'); } catch (e) { EMOJI_RE = null; }
 function clean(s) { s = s == null ? '' : String(s); return EMOJI_RE ? s.replace(EMOJI_RE, '').replace(/^\s+/, '').replace(/ {2,}/g, ' ') : s; }
@@ -1151,68 +1807,151 @@ function showToast(msg) {
   window._tt = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
-function moveIndicator(idx) {
-  const ind = document.getElementById('tabIndicator');
-  if (ind) ind.style.transform = 'translateX(' + (idx * 100) + '%)';
+// ───────── 全局导航与二级分段切换 ─────────
+function updateTopbarMode() {
+  const isToday = activeTab === 'today';
+  document.getElementById('syncPill').hidden = !isToday;
+  document.getElementById('topWxPill').hidden = isToday;
+  document.body.classList.toggle('tab-game-active', activeTab === 'game');
 }
-function switchTab(name, btn) {
-  if (name !== 'pantry' && pantryManageMode) {
+
+function switchTab(name) {
+  if (activeTab === 'game' && name !== 'game' && window.ShelfGame) {
+    window.ShelfGame.pause();
+  }
+  if (name !== 'recipes' && pantryManageMode) {
     pantryManageMode = false;
     confirmRestorePantry = false;
     renderPantry();
   }
+  activeTab = name;
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('panel-' + name).classList.add('active');
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  moveIndicator(Math.max(0, TAB_ORDER.indexOf(name)));
+  const target = document.getElementById('panel-' + name);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  updateTopbarMode();
   haptic();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (name === 'game') {
+    mountShelfGame();
+    window.scrollTo({ top: 0 });
+  } else {
+    if (name === 'weekend' && typeof window.refreshWeekendTab === 'function') {
+      window.refreshWeekendTab();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
-// ───────── v3.6 · 货架消消乐（懒加载 game/ 目录，首页不受影响） ─────────
+
+function switchSubTab(group, index) {
+  const seg = document.getElementById(group + 'Seg');
+  if (seg) {
+    seg.dataset.active = String(index);
+    seg.querySelectorAll('.seg-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+      btn.setAttribute('aria-selected', String(i === index));
+    });
+  }
+  const map = {
+    recipes: ['sub-week', 'sub-pantry'],
+    scanner: ['sub-radar', 'sub-snacks']
+  };
+  const ids = map[group] || [];
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', i === index);
+  });
+  if (group === 'recipes' && index === 0 && pantryManageMode) {
+    pantryManageMode = false;
+    confirmRestorePantry = false;
+    renderPantry();
+  }
+  haptic();
+}
+
+function openSnacksTab() {
+  switchTab('scanner');
+  switchSubTab('scanner', 1);
+}
+
+// ───────── 底部轻量抽屉（吐槽建议 & 通道设置） ─────────
+function openSheet(mode = 'fb') {
+  switchSheetTab(mode);
+  document.getElementById('sheetOverlay').classList.add('open');
+  document.body.classList.add('sheet-open');
+  haptic();
+}
+function closeSheet() {
+  document.getElementById('sheetOverlay').classList.remove('open');
+  document.body.classList.remove('sheet-open');
+}
+function onSheetBackdrop(e) {
+  if (e.target.id === 'sheetOverlay') closeSheet();
+}
+function switchSheetTab(mode) {
+  const isBind = mode === 'bind';
+  const seg = document.getElementById('sheetSeg');
+  seg.dataset.active = isBind ? '1' : '0';
+  seg.querySelectorAll('.seg-btn').forEach((b, i) => {
+    const on = (i === 1) === isBind;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  document.getElementById('sheetTitle').textContent = isBind ? 'AI 互动通道设置' : '吐槽与提建议';
+  document.getElementById('sheet-fb').classList.toggle('active', !isBind);
+  document.getElementById('sheet-bind').classList.toggle('active', isBind);
+}
+function goBind() {
+  openSheet('bind');
+  setTimeout(() => {
+    const el = document.getElementById('webhookInput');
+    if (el) el.focus({ preventScroll: true });
+  }, 160);
+}
+
+// ───────── 嵌入式 100 关货架消消乐 ─────────
 let shelfGameLoading = null;
 function loadShelfGame() {
   if (window.ShelfGame) return Promise.resolve(window.ShelfGame);
   if (shelfGameLoading) return shelfGameLoading;
   shelfGameLoading = new Promise((resolve, reject) => {
-    const v = '?v=3.6.1';
-    const css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
-    document.head.appendChild(css);
-    const js = document.createElement('script');
-    js.src = './game/shelf.js' + v; js.async = true;
-    js.onload = () => window.ShelfGame ? resolve(window.ShelfGame) : reject(new Error('init'));
-    js.onerror = () => reject(new Error('load'));
-    document.head.appendChild(js);
+    const v = '?v=4.0';
+    const cssDone = new Promise(r => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
+      css.onload = css.onerror = r;
+      document.head.appendChild(css);
+    });
+    const jsDone = new Promise((res, rej) => {
+      const js = document.createElement('script');
+      js.src = './game/shelf.js' + v; js.async = true;
+      js.onload = () => window.ShelfGame ? res(window.ShelfGame) : rej(new Error('init'));
+      js.onerror = () => rej(new Error('load'));
+      document.head.appendChild(js);
+    });
+    Promise.all([cssDone, jsDone]).then(([, g]) => resolve(g)).catch(reject);
   }).catch(e => { shelfGameLoading = null; throw e; });
   return shelfGameLoading;
 }
 let shelfAudio = null;
-function openShelfGame() {
-  // iOS 要求在点击事件内解锁，不能等懒加载完成后再创建。
+function mountShelfGame() {
   try {
     shelfAudio ||= new (window.AudioContext || window.webkitAudioContext)();
     shelfAudio.resume().catch(() => {});
   } catch (e) {}
-  const btn = document.getElementById('tabPlay');
-  haptic();
-  if (btn) btn.classList.add('loading');
+  const container = document.getElementById('shelfMount');
+  const loadingEl = document.getElementById('gameLoading');
   loadShelfGame().then(g => {
-    if (btn) btn.classList.remove('loading');
-    g.open({ audio: shelfAudio, gallery: () => luluAll() });
+    if (activeTab !== 'game') return;
+    if (loadingEl) loadingEl.style.display = 'none';
+    g.open({ container, embedded: true, audio: shelfAudio, gallery: () => luluAll() });
   }).catch(() => {
-    if (btn) btn.classList.remove('loading');
     if (shelfAudio) shelfAudio.suspend().catch(() => {});
+    if (loadingEl) {
+      loadingEl.innerHTML = '<strong>货架消消乐暂未加载出来</strong><p>检查网络后点这里重试</p><button class="btn-primary" style="flex:none;margin-top:8px;padding:0 20px" onclick="mountShelfGame()">重新加载</button>';
+    }
     showToast('小游戏没加载出来，联网后再试一次～');
   });
-}
-function goBind() {
-  switchTab('tools', document.querySelectorAll('.tab-btn')[3]);
-  setTimeout(() => {
-    const el = document.getElementById('webhookInput');
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    el.focus({ preventScroll: true });
-  }, 60);
 }
 
 function toggleWorkout() { state.workout = !state.workout; saveState(); haptic(); renderAll(); }
@@ -1222,10 +1961,12 @@ function toggleCheck(id) {
   state.checked[id] = !state.checked[id];
   saveState(); haptic();
   justToggled = id;
-  renderMenu(); renderToday();
+  renderToday();
+  renderMenu();
   justToggled = null;
 }
 
+// ───────── 食材库管理（localStorage 100% 兼容） ─────────
 function cloneCatalogGroup(g) {
   return {
     cat: String(g.cat || 'other'),
@@ -1341,9 +2082,7 @@ function parseExtraInput(raw) {
   });
   return out;
 }
-function allPickedIngredients() {
-  return Array.from(pickedPantry);
-}
+function allPickedIngredients() { return Array.from(pickedPantry); }
 function customPickedIngredients() {
   if (!Array.isArray(pantryCatalog)) return [];
   const out = [];
@@ -1352,11 +2091,7 @@ function customPickedIngredients() {
   }));
   return out;
 }
-function selectAddCat(cat) {
-  selectedAddCat = cat;
-  haptic();
-  renderPantryCatPicker();
-}
+function selectAddCat(cat) { selectedAddCat = cat; haptic(); renderPantryCatPicker(); }
 function onExtraKeydown(e) {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
     e.preventDefault();
@@ -1368,26 +2103,18 @@ function addCatalogIngredients(opts) {
   const inp = document.getElementById('extraIngredients');
   const items = parseExtraInput(inp ? inp.value : '');
   if (!items.length) {
-    if (!silent) {
-      showToast('先输入要加入的食材名哦～');
-      if (inp) inp.focus();
-    }
+    if (!silent) { showToast('先输入要加入的食材名哦～'); if (inp) inp.focus(); }
     return [];
   }
   if (!Array.isArray(pantryCatalog) || !pantryCatalog.length) initPantryCatalog(false);
-  if (!Array.isArray(pantryCatalog) || !pantryCatalog.length) {
-    pantryCatalog = [cloneCatalogGroup(DEFAULT_FRUIT_GROUP)];
-  }
+  if (!Array.isArray(pantryCatalog) || !pantryCatalog.length) pantryCatalog = [cloneCatalogGroup(DEFAULT_FRUIT_GROUP)];
   const targetGroup = pantryCatalog.find(g => g.cat === selectedAddCat) || pantryCatalog[0];
   const addedNew = [];
   const checkedExisting = [];
   items.forEach(name => {
     const existing = findCatalogEntry(name);
     if (existing) {
-      if (!pickedPantry.has(name)) {
-        pickedPantry.add(name);
-        checkedExisting.push(name);
-      }
+      if (!pickedPantry.has(name)) { pickedPantry.add(name); checkedExisting.push(name); }
     } else {
       targetGroup.items.push({ name, light: lookupLightForName(name), note: '自定义加入食材', custom: true });
       pickedPantry.add(name);
@@ -1423,12 +2150,7 @@ function addCatalogIngredients(opts) {
   return addedNew.concat(checkedExisting);
 }
 function addExtraIngredients(opts) { return addCatalogIngredients(opts); }
-function togglePantryManage() {
-  pantryManageMode = !pantryManageMode;
-  confirmRestorePantry = false;
-  haptic();
-  renderPantry();
-}
+function togglePantryManage() { pantryManageMode = !pantryManageMode; confirmRestorePantry = false; haptic(); renderPantry(); }
 function removeCatalogItem(cat, name) {
   if (!Array.isArray(pantryCatalog)) return;
   const grp = pantryCatalog.find(g => g.cat === cat);
@@ -1437,36 +2159,17 @@ function removeCatalogItem(cat, name) {
   grp.items = grp.items.filter(it => it.name !== name);
   if (grp.items.length === before) return;
   savePantryCatalog();
-  if (pickedPantry.has(name) && !findCatalogEntry(name)) {
-    pickedPantry.delete(name);
-    savePantry();
-  }
-  haptic();
-  renderPantry();
-  showToast('已永久移除「' + name + '」');
+  if (pickedPantry.has(name) && !findCatalogEntry(name)) { pickedPantry.delete(name); savePantry(); }
+  haptic(); renderPantry(); showToast('已永久移除「' + name + '」');
 }
 function onPantryChipClick(cat, name) {
-  if (pantryManageMode) {
-    removeCatalogItem(cat, name);
-  } else {
-    togglePantry(name);
-  }
+  if (pantryManageMode) removeCatalogItem(cat, name);
+  else togglePantry(name);
 }
-function requestRestorePantry() {
-  confirmRestorePantry = true;
-  haptic();
-  renderPantryManageFoot();
-}
-function cancelRestorePantry() {
-  confirmRestorePantry = false;
-  haptic();
-  renderPantryManageFoot();
-}
+function requestRestorePantry() { confirmRestorePantry = true; haptic(); renderPantryManageFoot(); }
+function cancelRestorePantry() { confirmRestorePantry = false; haptic(); renderPantryManageFoot(); }
 function confirmRestoreDefaultPantry() {
-  if (!APP_DATA || !Array.isArray(APP_DATA.pantryOptions)) {
-    showToast('默认食材库还在加载中，稍等一下再试～');
-    return;
-  }
+  if (!APP_DATA || !Array.isArray(APP_DATA.pantryOptions)) { showToast('默认食材库还在加载中，稍等一下再试～'); return; }
   pantryCatalog = buildDefaultPantryCatalog();
   savePantryCatalog();
   const validNames = new Set();
@@ -1476,30 +2179,19 @@ function confirmRestoreDefaultPantry() {
     if (!validNames.has(name)) { pickedPantry.delete(name); pickedChanged = true; }
   });
   if (pickedChanged) savePantry();
-  if (pantryCatalog.length && !pantryCatalog.some(g => g.cat === selectedAddCat)) {
-    selectedAddCat = pantryCatalog[0].cat;
-  }
-  confirmRestorePantry = false;
-  haptic();
-  renderPantry();
-  showToast('已恢复默认食材表');
+  if (pantryCatalog.length && !pantryCatalog.some(g => g.cat === selectedAddCat)) selectedAddCat = pantryCatalog[0].cat;
+  confirmRestorePantry = false; haptic(); renderPantry(); showToast('已恢复默认食材表');
 }
 function togglePantry(name) {
   if (pickedPantry.has(name)) pickedPantry.delete(name);
   else pickedPantry.add(name);
-  savePantry(); haptic();
-  justToggled = name;
-  renderPantry();
-  justToggled = null;
+  savePantry(); haptic(); justToggled = name; renderPantry(); justToggled = null;
 }
 function clearPantry() {
-  pickedPantry.clear();
-  savePantry();
+  pickedPantry.clear(); savePantry();
   const inp = document.getElementById('extraIngredients');
   if (inp) inp.value = '';
-  haptic();
-  renderPantry();
-  showToast('已清空本周已选食材');
+  haptic(); renderPantry(); showToast('已清空本周已选食材');
 }
 
 function toggleFbTag(el) {
@@ -1514,7 +2206,7 @@ function saveWebhook() {
   if (!v.startsWith('http')) { showToast('请粘贴有效的 Webhook 网址'); return; }
   localStorage.setItem(WEBHOOK_KEY, v);
   renderSyncStatus();
-  showToast('通道已保存，现在可以和 AI 互动啦！');
+  showToast('通道已保存，现在可以和顾问互动啦！');
 }
 function clearWebhook() {
   localStorage.removeItem(WEBHOOK_KEY);
@@ -1539,15 +2231,14 @@ async function postWebhook(payload) {
   return { ok: false, reason: 'http' };
 }
 
+// ───────── 180 秒动态等待气泡自动轮询 ─────────
 let replyWait = null;
 const replyCard = document.getElementById('replyWait');
-function menuStamp(data) {
-  return data && JSON.stringify([data.lastUpdated, data.days]);
-}
+function menuStamp(data) { return data && JSON.stringify([data.lastUpdated, data.days]); }
 function sentSummary(payload) {
   if (payload.type === 'generate_menu') return '定制菜谱 · ' + payload.boughtIngredients.length + ' 种食材';
   if (payload.type === 'checkin') return '菜谱打卡 · ' + payload.mealsChecked.length + ' 餐';
-  if (payload.type === 'feedback') return '吐槽 · ' + payload.message;
+  if (payload.type === 'feedback') return '建议 · ' + payload.message;
   const feeling = GUT_SHORT[payload.gutFeeling] || payload.gutFeeling;
   return [payload.gutLogs.length ? feeling : '', payload.hasImage ? '照片' : '',
     payload.morningWeightKg ? '晨起体重' : '', payload.message].filter(Boolean).join(' · ');
@@ -1560,8 +2251,6 @@ async function sendForReply(payload) {
     menu: payload.type === 'generate_menu',
     prevMenu: payload.type === 'generate_menu' ? menuStamp(APP_DATA) : null
   };
-  // An isolated PWA may be bound but locked. Capture the ciphertext before sending
-  // so unlocking during the wait can distinguish an old reply from a new one.
   if (!INBOX_DATA && getWebhook()) {
     wait.baseline = readLatest('agent_inbox.enc.json').catch(() => null);
   }
@@ -1578,12 +2267,12 @@ async function sendForReply(payload) {
   document.getElementById('waitHint').textContent = '分析和加密推送通常需 45–90 秒，回复会自动显示。';
   const summary = Array.from(sentSummary(payload).replace(/\s+/g, ' '));
   document.getElementById('sentSummary').textContent = hhmm(new Date()) + ' · ' + summary.slice(0, 22).join('') + (summary.length > 22 ? '…' : '');
-  if (!document.getElementById('panel-diary').classList.contains('active')) {
-    switchTab('diary', document.querySelector('.tab-btn'));
-  }
-  // Wait for the photo preview and quick-send bar to collapse before positioning the card.
+  if (activeTab !== 'today') switchTab('today');
   requestAnimationFrame(() => {
-    if (wait === replyWait) replyCard.closest('.box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (wait === replyWait) {
+      const box = document.getElementById('inboxBox');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
   tickReply();
   wait.timer = setInterval(tickReply, 1000);
@@ -1599,7 +2288,7 @@ function tickReply() {
     wait.expired = true;
     replyCard.classList.remove('writing');
     document.getElementById('waitTitle').textContent = '还在等噜噜的回复';
-    document.getElementById('waitHint').textContent = '云端页面可能还在打包路上，稍等半分钟点右上角「刷新回复」即可看到～';
+    document.getElementById('waitHint').textContent = '云端页面可能还在打包路上，稍等半分钟点右上角「刷新」即可看到～';
     document.getElementById('waitTime').textContent = '';
     return;
   }
@@ -1616,10 +2305,9 @@ function finishReply(menuOnly = false) {
   replyWait = null;
   replyCard.hidden = true;
   document.getElementById('sentSummary').textContent = '';
-  showToast(menuOnly ? '✨ 专属菜谱更新啦，去「本周菜谱」看看吧！' : '✨ 健康助手给你回消息啦！');
+  showToast(menuOnly ? '专属菜谱已更新，去「食谱」看看吧！' : '营养与医疗顾问给你回消息啦！');
 }
 
-// 按钮发送中的轻量 loading 态（不改变业务逻辑）
 async function withBusy(btn, fn) {
   if (btn && btn.dataset.busy) return;
   if (btn) { btn.dataset.busy = '1'; btn.style.opacity = '.75'; }
@@ -1650,7 +2338,7 @@ async function sendDiaryChat() {
     if (diaryImage && diaryImage.dataUrl === payload.imageBase64) { diaryImage = null; renderPhoto(); }
     if (gutSendId === sentGutId) { gutSendId = null; renderGutSend(); }
   } else if (res.reason === 'no_url') {
-    showToast('请先在「扫雷吐槽」页绑定回传通道，或点复制发微信');
+    showToast('请先绑定互动通道，或点复制发微信');
     goBind();
   } else {
     copyDiary();
@@ -1683,7 +2371,8 @@ async function requestCustomMenu() {
 
 async function syncMenuCheckin() {
   if (!APP_DATA) { showToast('菜谱还在加载中，稍等一下～'); return; }
-  const dayObj = APP_DATA.days.find(x => x.dayIndex === selectedDay);
+  const dayObj = findDayObj(APP_DATA.days, selectedDay);
+  if (!dayObj) return;
   const mealsDone = dayObj.meals.filter(m => state.checked[m.id]).map(m => `${m.tag}: ${m.title}`);
   const payload = {
     type: 'checkin',
@@ -1702,23 +2391,27 @@ async function syncMenuCheckin() {
 async function submitFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
   const tags = Array.from(selectedFbTags);
-  if (!text && !tags.length) { showToast('先选标签或写两句吐槽吧～'); return; }
-  const res = await sendForReply({ type: 'feedback', date: TODAY_KEY, appVersion: '3.8.1', tags, message: text || tags.join('、') });
+  if (!text && !tags.length) { showToast('先选标签或写两句建议吧～'); return; }
+  const res = await sendForReply({ type: 'feedback', date: TODAY_KEY, appVersion: '4.0', tags, message: text || tags.join('、') });
   if (res.ok) {
     document.getElementById('fbText').value = '';
     selectedFbTags.clear();
     document.querySelectorAll('.fb-tag').forEach(el => el.classList.remove('active'));
-  } else if (res.reason === 'no_url') { showToast('请先绑定互动通道或点“复制发微信”'); goBind(); }
-  else showToast('吐槽发送失败，请稍后再试');
+    closeSheet();
+  } else if (res.reason === 'no_url') {
+    showToast('请先绑定互动通道或点「复制发微信」');
+    switchSheetTab('bind');
+  } else {
+    showToast('建议发送失败，请稍后再试');
+  }
 }
 
 function copyText(t) {
   try {
-    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(() => legacyCopy(t)); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).catch(() => legacyCopy(t));
     else legacyCopy(t);
   } catch (e) { legacyCopy(t); }
 }
-// 微信内置浏览器有时不支持 Clipboard API，回退到 execCommand
 function legacyCopy(t) {
   try {
     const ta = document.createElement('textarea');
@@ -1734,11 +2427,11 @@ function copyDiary() {
 }
 function copyFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
-  copyText(`【天使云的小世界吐槽】(${Array.from(selectedFbTags).join('/')}) ${text}`);
-  showToast('已复制吐槽内容');
+  copyText(`【天使云的小世界建议】(${Array.from(selectedFbTags).join('/')}) ${text}`);
+  showToast('已复制建议内容');
 }
 
-// ───────── v3.2 · 今日肠胃时间轴（一天多次记录） ─────────
+// ───────── 今日肠胃时间轴 ─────────
 const GUT_TONE = { '很舒服': 'green', '轻微胀气': 'amber', '胃顶着难受': 'red', '肠胃不适': 'red' };
 const GUT_SHORT = { '胃顶着难受': '胃顶难受' };
 let gutEditingId = null;
@@ -1747,7 +2440,7 @@ function renderGutSend() {
   const log = state.gutLogs.find(item => item.id === gutSendId);
   document.getElementById('gutSend').hidden = !log;
   if (log) document.getElementById('gutSendText').textContent =
-    '已记下 ' + log.time + ' ' + (GUT_SHORT[log.feeling] || log.feeling) + '，要现在发给 AI 看看吗？';
+    '已记下 ' + log.time + ' ' + (GUT_SHORT[log.feeling] || log.feeling) + '，顺手发给顾问看看？';
 }
 function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function sortedGutLogs() { return state.gutLogs.slice().sort((a, b) => String(a.time).localeCompare(String(b.time))); }
@@ -1758,7 +2451,6 @@ function addGut(val, btn) {
   syncLatestGut(); saveState(); haptic();
   gutSendId = gutEditingId = log.id;
   renderGut();
-  if (btn) { btn.classList.remove('just'); void btn.offsetWidth; btn.classList.add('just'); }
   document.getElementById('gutSend').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function toggleGutEdit(id) { gutEditingId = gutEditingId === id ? null : id; haptic(); renderGut(); }
@@ -1790,13 +2482,13 @@ function renderGut() {
     b.classList.toggle('active', b.dataset.val === state.gut);
     let c = b.querySelector('.gc');
     const n = counts[b.dataset.val] || 0;
-    if (n && !c) { c = document.createElement('span'); c.className = 'gc'; b.appendChild(c); }
+    if (n && !c) { c = document.createElement('span'); c.className = 'gc num'; b.appendChild(c); }
     if (c) { if (n) c.textContent = n; else c.remove(); }
   });
   document.getElementById('gutTlCount').textContent = logs.length ? '共 ' + logs.length + ' 次' : '';
   const el = document.getElementById('gutTimeline');
   if (!logs.length) {
-    el.innerHTML = '<div class="gut-empty">还没有记录。哪一刻舒服或不舒服，随手点上面的表情，会自动记下精确时间，AI 能更准地找出是哪顿饭惹的祸。</div>';
+    el.innerHTML = '<div class="gut-empty">今天还没有体感记录。随时点上方表情记下精确时间，顾问能更准地帮你排查诱因。</div>';
     return;
   }
   el.innerHTML = logs.map(l => {
@@ -1804,7 +2496,7 @@ function renderGut() {
     return `<div class="gl ${GUT_TONE[l.feeling] || 'amber'}">
       <i class="gl-dot"></i>
       <button class="gl-row" type="button" data-id="${esc(l.id)}" onclick="toggleGutEdit(this.dataset.id)" aria-expanded="${editing}">
-        <span class="gl-time">${esc(l.time)}</span><span class="gl-feel">${esc(GUT_SHORT[l.feeling] || l.feeling)}</span>
+        <span class="gl-time num">${esc(l.time)}</span><span class="gl-feel">${esc(GUT_SHORT[l.feeling] || l.feeling)}</span>
         <span class="gl-note">${l.note ? esc('（' + l.note + '）') : ''}</span><span class="gl-edit-ico">${ico('i-pen')}</span>
       </button>
       ${editing ? `<div class="gl-edit">
@@ -1819,7 +2511,7 @@ function renderGut() {
   }).join('');
 }
 
-// ───────── v3.2 · 拍照上传识别（前端压缩） ─────────
+// ───────── 拍照上传压缩 ─────────
 const PHOTO_MAX_EDGE = 800, PHOTO_QUALITY = 0.72;
 let diaryImage = null;
 function fmtBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
@@ -1850,7 +2542,6 @@ async function compressImage(file) {
   ctx.drawImage(img, 0, 0, w, h);
   let q = PHOTO_QUALITY;
   let dataUrl = cv.toDataURL('image/jpeg', q);
-  // 极少数高细节照片仍偏大时，温和降一档质量，保证 Webhook 稳定送达
   while (dataUrlBytes(dataUrl) > 160 * 1024 && q > 0.5) { q = +(q - 0.08).toFixed(2); dataUrl = cv.toDataURL('image/jpeg', q); }
   return { dataUrl, bytes: dataUrlBytes(dataUrl), w, h, origBytes: file.size || 0, quality: q };
 }
@@ -1860,13 +2551,12 @@ async function onPhotoPicked(input) {
   if (!file) return;
   if (file.type && !/^image\//.test(file.type)) { showToast('只支持图片哦～'); return; }
   const pv = document.getElementById('photoPreview');
-  pv.classList.add('show', 'busy');
-  document.getElementById('photoTitle').textContent = '正在压缩';
+  pv.classList.add('show');
+  document.getElementById('photoTitle').textContent = '正在压缩…';
   document.getElementById('photoMeta').textContent = '原图 ' + fmtBytes(file.size || 0);
   try {
     diaryImage = await compressImage(file);
-    renderPhoto();
-    haptic();
+    renderPhoto(); haptic();
   } catch (e) {
     diaryImage = null; renderPhoto();
     showToast('这张图读不出来，换一张试试（可在相册里选 JPG）');
@@ -1874,16 +2564,15 @@ async function onPhotoPicked(input) {
 }
 function renderPhoto() {
   const pv = document.getElementById('photoPreview');
-  pv.classList.remove('busy');
   if (!diaryImage) { pv.classList.remove('show'); document.getElementById('photoThumb').removeAttribute('src'); return; }
   pv.classList.add('show');
   document.getElementById('photoThumb').src = diaryImage.dataUrl;
   document.getElementById('photoTitle').textContent = '已压缩，随消息一起发给 AI';
-  document.getElementById('photoMeta').innerHTML = `<b>${fmtBytes(diaryImage.bytes)}</b> · ${diaryImage.w}×${diaryImage.h}` + (diaryImage.origBytes ? `<br/>原图 ${fmtBytes(diaryImage.origBytes)}` : '');
+  document.getElementById('photoMeta').innerHTML = `<b>${fmtBytes(diaryImage.bytes)}</b> · ${diaryImage.w}×${diaryImage.h}` + (diaryImage.origBytes ? `（原图 ${fmtBytes(diaryImage.origBytes)}）` : '');
 }
 function clearPhoto() { diaryImage = null; renderPhoto(); haptic(); }
 
-// ───────── v3.2 · 杭州余杭实时天气 × 水豚噜噜 ─────────
+// ───────── 杭州余杭实时天气 × 抖音原版水豚噜噜图库 ─────────
 const WEATHER_KEY = 'xiaoshiguang_weather_yuhang';
 const WEATHER_TTL = 15 * 60 * 1000;
 const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=30.418&longitude=120.299&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FShanghai&forecast_days=1';
@@ -1946,7 +2635,7 @@ const LULU_QUOTES = [
   '你已经很努力啦，奖励自己一口好吃的',
   '冷的时候就靠过来，噜噜很暖和的'
 ];
-// ───────── v3.3 · 抖音原版水豚噜噜每日轮换图库 ─────────
+
 const LULU_OFFSET_KEY = 'xiaoshiguang_lulu_offset';
 let LULU_GALLERY = {
   sunny: [{ file: './assets/lulu/lulu_01.jpg', caption: '歪头甜笑的噜噜' }],
@@ -1986,7 +2675,7 @@ function renderLulu(animate) {
     apply();
     const done = () => img.classList.remove('swap');
     if (img.complete) requestAnimationFrame(done); else { img.onload = img.onerror = done; }
-  }, 200);
+  }, 180);
 }
 function setLuluGroup(g) { if (luluGroup !== g) { luluGroup = g; renderLulu(!!luluCurrent); } }
 async function loadLuluGallery() {
@@ -1998,7 +2687,7 @@ async function loadLuluGallery() {
     const ok = a => Array.isArray(a) && a.filter(x => x && typeof x.file === 'string');
     const sunny = ok(j.sunny) || [], cozy = ok(j.cozy) || [];
     if (sunny.length + cozy.length) { LULU_GALLERY = { sunny, cozy }; renderLulu(true); }
-  } catch (e) { /* 断网：保留内置 fallback */ }
+  } catch (e) {}
 }
 let lastQuote = -1;
 function tapLulu() {
@@ -2035,6 +2724,7 @@ function renderWeather(w, opts) {
     $('wxCond').textContent = { winter: '冬日', spring: '春日', summer: '夏日', autumn: '秋日' }[season];
     $('wxRange').textContent = opts && opts.offline ? '暂时没连上天气 · 季节小提示' : '正在获取实时天气';
     $('wxMsg').textContent = WX_FALLBACK[season];
+    $('topWxTxt').textContent = '余杭 --°';
     return;
   }
   const info = wmoInfo(w.code);
@@ -2046,6 +2736,7 @@ function renderWeather(w, opts) {
   setLuluGroup(cozy ? 'cozy' : 'sunny');
   $('wxTemp').textContent = t + '°';
   $('wxCond').textContent = info.label;
+  $('topWxTxt').textContent = '余杭 ' + t + '°';
   const parts = [];
   if (w.feels != null) parts.push('体感 ' + Math.round(w.feels) + '°');
   if (w.min != null && w.max != null) parts.push('今日 ' + Math.round(w.min) + '° / ' + Math.round(w.max) + '°');
@@ -2092,51 +2783,79 @@ function renderSyncStatus() {
   const txt = document.getElementById('syncPillTxt');
   const bs = document.getElementById('bindState');
   if (url) {
-    pill.className = 'sync-pill ok';
-    txt.textContent = '已连 AI 互动';
+    pill.className = 'top-pill ok';
+    txt.textContent = '已连顾问';
     document.getElementById('webhookInput').value = url;
     bs.className = 'bind-state ok';
-    bs.innerHTML = ico('i-check') + '已绑定，消息会直接送达 AI 助手';
+    bs.innerHTML = ico('i-check') + '已绑定，记录与建议会直接送达顾问助手';
   } else {
-    pill.className = 'sync-pill no';
-    txt.textContent = '点此绑定互动';
+    pill.className = 'top-pill no';
+    txt.textContent = '绑定通道';
     bs.className = 'bind-state no';
     bs.innerHTML = ico('i-alert') + '尚未绑定，发送功能暂不可用（仍可复制发微信）';
   }
 }
 
-function renderHero() {
+function renderHeaderDate() {
   const now = new Date();
-  const h = now.getHours();
-  const wk = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][now.getDay()];
-  document.getElementById('heroEyebrow').textContent = wk + ' · ' + (now.getMonth() + 1) + '.' + String(now.getDate()).padStart(2, '0');
-  const g = h < 5 ? ['夜深了，', '早点休息'] : h < 11 ? ['早安，', '温柔地开始'] : h < 14 ? ['午安，', '七分饱刚好'] : h < 18 ? ['下午好，', '记得加个餐'] : ['晚上好，', '慢慢吃就好'];
-  document.getElementById('heroGreet').innerHTML = g[0] + '<em>' + g[1] + '</em>';
+  const wk = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()];
+  document.getElementById('todayHeaderDate').textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + wk;
 }
 
+// ───────── 渲染：今日餐单速览卡 ─────────
 function renderToday() {
   const t = targets();
   const target = state.workout ? t.workout : t.rest;
+  const wt = document.getElementById('workoutToggle');
+  wt.classList.toggle('active', !!state.workout);
+  wt.setAttribute('aria-checked', String(!!state.workout));
+  document.getElementById('wtPillTxt').textContent = state.workout ? '运动日已开' : '运动日';
+
   let total = 0, done = 0, kcal = 0, pro = 0;
-  if (APP_DATA && APP_DATA.days) {
-    const d = APP_DATA.days.find(x => x.dayIndex === TODAY_IDX);
-    const items = (d ? d.meals : []).concat(state.workout ? (APP_DATA.workoutFuel || []) : []);
-    items.forEach(m => {
-      total++;
-      if (state.checked[m.id]) { done++; kcal += +m.kcal || 0; pro += +m.protein || 0; }
-    });
+  const briefEl = document.getElementById('todayBriefList');
+  const trickEl = document.getElementById('todayTrick');
+
+  if (APP_DATA && Array.isArray(APP_DATA.days)) {
+    const d = findDayObj(APP_DATA.days, TODAY_IDX);
+    if (d) {
+      trickEl.textContent = d.trick ? clean(d.trick) : d.label;
+      const items = d.meals.concat(state.workout ? (APP_DATA.workoutFuel || []) : []);
+      items.forEach(m => {
+        total++;
+        if (state.checked[m.id]) { done++; kcal += +m.kcal || 0; pro += +m.protein || 0; }
+      });
+      briefEl.innerHTML = items.map(m => {
+        const ck = !!state.checked[m.id];
+        const isWf = !m.type;
+        const slot = isWf ? clean(m.timing) : clean(m.tag);
+        return `<button class="brief-item${isWf ? ' wf' : ''}${ck ? ' checked' : ''}" type="button" data-id="${esc(m.id)}" onclick="toggleCheck(this.dataset.id)" aria-pressed="${ck}">
+          <span class="brief-check">${ico('i-check')}</span>
+          <div class="brief-main">
+            <div class="brief-top">
+              <span class="brief-slot">${esc(slot)}</span>
+              ${m.kcal ? `<span class="brief-meta num">${m.kcal} kcal · ${m.protein || 0}g</span>` : ''}
+            </div>
+            <div class="brief-title">${esc(clean(m.title))}</div>
+          </div>
+        </button>`;
+      }).join('');
+    }
+  } else {
+    trickEl.textContent = '同步中…';
+    briefEl.innerHTML = '<div class="gut-empty">正在读取今日专属餐单…</div>';
   }
+
   const pct = total ? Math.round(done / total * 100) : 0;
-  const C = 213.6;
-  document.getElementById('ringBar').style.strokeDashoffset = String(C - C * pct / 100);
-  document.getElementById('ringPct').textContent = done + '/' + total;
   document.getElementById('stTarget').textContent = target;
   document.getElementById('stProtein').textContent = t.protein;
   document.getElementById('stEaten').textContent = kcal;
   document.getElementById('stProEaten').textContent = pro;
-  document.getElementById('todayCard').classList.toggle('workout', !!state.workout);
+  document.getElementById('ringPct').textContent = done + '/' + total + ' 餐';
+  document.getElementById('todayProgBar').style.width = pct + '%';
+  document.getElementById('todayProgTrack').classList.toggle('done', total > 0 && done === total);
 }
 
+// ───────── 渲染：买菜生谱 ─────────
 const CAT_ICON = { meat: 'c-meat', seafood: 'c-seafood', veg: 'c-veg', fruit: 'c-fruit', carb: 'c-carb', snack: 'c-snack' };
 function splitTitle(title) {
   const t = clean(title);
@@ -2154,9 +2873,7 @@ function renderPantryCatPicker() {
     }).join('');
   }
   const inp = document.getElementById('extraIngredients');
-  if (inp) {
-    inp.placeholder = CAT_PLACEHOLDER[selectedAddCat] || '输入食材，如 羊排、山药（顿号/逗号/换行可批量加）';
-  }
+  if (inp) inp.placeholder = CAT_PLACEHOLDER[selectedAddCat] || '输入食材，如 羊排、山药（顿号/逗号可批量加）';
 }
 function renderPantryManageFoot() {
   const foot = document.getElementById('pantryManageFoot');
@@ -2178,7 +2895,9 @@ function renderPantry() {
   const groups = Array.isArray(pantryCatalog) ? pantryCatalog : [];
   const totalCatalog = groups.reduce((n, g) => n + g.items.length, 0);
   const totalPicked = allPickedIngredients().length;
-  document.getElementById('pickedCount').innerHTML = '已选 <span class="num">' + totalPicked + '</span> 样';
+  document.getElementById('pickedCount').textContent = '已选 ' + totalPicked + ' 样';
+  const stickyNum = document.getElementById('stickyPickedNum');
+  if (stickyNum) stickyNum.textContent = String(totalPicked);
   const denom = Math.max(1, totalCatalog || 20);
   document.getElementById('pantryBar').style.width = (totalPicked ? Math.min(100, totalPicked / denom * 100) : 0) + '%';
 
@@ -2188,9 +2907,7 @@ function renderPantry() {
   if (manageBtn) {
     manageBtn.classList.toggle('active', pantryManageMode);
     manageBtn.setAttribute('aria-pressed', String(pantryManageMode));
-    manageBtn.innerHTML = pantryManageMode
-      ? `${ico('i-check')}<span>完成</span>`
-      : `${ico('i-pen')}<span>管理食材</span>`;
+    manageBtn.innerHTML = pantryManageMode ? `${ico('i-check')}<span>完成</span>` : `${ico('i-pen')}<span>管理食材</span>`;
   }
   renderPantryManageFoot();
   renderPantryCatPicker();
@@ -2200,111 +2917,169 @@ function renderPantry() {
   container.innerHTML = groups.map(g => {
     const [t, s] = splitTitle(g.title);
     const n = g.items.filter(it => pickedPantry.has(it.name)).length;
-    const isWarmIcon = g.cat === 'snack' || g.cat === 'fruit';
     const chipsHtml = g.items.length
       ? g.items.map(it => {
           const sel = pickedPantry.has(it.name);
-          const isJust = justToggled === it.name || (justAddedCatalog && justAddedCatalog.has(it.name));
           const ariaLbl = pantryManageMode ? '永久移除 ' + it.name : it.name;
-          return `<button class="p-chip ${sel ? 'selected' : ''}${isJust ? ' just' : ''}" type="button" data-cat="${esc(g.cat)}" data-name="${esc(it.name)}" aria-label="${esc(ariaLbl)}" onclick="onPantryChipClick(this.dataset.cat, this.dataset.name)" title="${esc(it.note || '')}">
+          return `<button class="p-chip${sel ? ' selected' : ''}" type="button" data-cat="${esc(g.cat)}" data-name="${esc(it.name)}" aria-label="${esc(ariaLbl)}" onclick="onPantryChipClick(this.dataset.cat, this.dataset.name)" title="${esc(it.note || '')}">
             <i class="ldot ${it.light === 'green' ? 'green' : 'amber'}"></i><span class="tick">${ico('i-check')}</span><span>${esc(it.name)}</span><span class="p-chip-x" aria-hidden="true">${ico('i-x')}</span>
           </button>`;
         }).join('')
       : `<div class="pantry-cat-empty">暂无食材，可在下方选择「${esc(catShortLabel(g))}」永久添加</div>`;
     return `<div class="pantry-group" data-cat="${esc(g.cat)}">
-    <div class="pantry-cat">
-      <span class="h-ico${isWarmIcon ? ' clay' : ''}">${ico(CAT_ICON[g.cat] || 'i-leaf')}</span>
-      <div style="min-width:0"><div class="pc-t">${esc(t)}</div>${s ? `<div class="pc-s">${esc(s)}</div>` : ''}</div>
-      <span class="pc-n num">${n}/${g.items.length}</span>
-    </div>
-    <div class="pantry-grid">${chipsHtml}</div></div>`;
+      <div class="pantry-cat">
+        <span class="h-ico${g.cat === 'veg' || g.cat === 'carb' ? ' green' : ''}">${ico(CAT_ICON[g.cat] || 'i-leaf')}</span>
+        <div style="min-width:0"><div class="pc-t">${esc(t)}</div>${s ? `<div class="pc-s">${esc(s)}</div>` : ''}</div>
+        <span class="pc-n num">${n}/${g.items.length}</span>
+      </div>
+      <div class="pantry-grid">${chipsHtml}</div>
+    </div>`;
   }).join('');
 }
 
+// ───────── 渲染：本周 7 天菜谱 ─────────
 const MEAL_ICON = { bf: 'i-sun', ln: 'i-noon', dn: 'i-moon' };
 function lightDot(l) { return `<i class="ldot ${l === 'green' ? 'green' : l === 'red' ? 'red' : 'amber'}"></i>`; }
 function mealCard(m, opts) {
   const ck = !!state.checked[m.id];
   const wf = opts && opts.wf;
-  const nums = (m.kcal || m.protein) ? `<div class="meal-nums">${m.kcal ? `<span><b>${m.kcal}</b> kcal</span>` : ''}${m.protein ? `<span>蛋白 <b>${m.protein}</b> g</span>` : ''}</div>` : '';
+  const nums = (m.kcal || m.protein) ? `<div class="meal-nums num">${m.kcal ? `<span><b>${m.kcal}</b> kcal</span>` : ''}${m.protein ? `<span>蛋白 <b>${m.protein}</b> g</span>` : ''}</div>` : '';
   const top = wf
-    ? `<span class="meal-tag wf">${ico('i-flame')}${clean(m.timing)}</span>`
-    : `<span class="meal-tag ${m.type}">${ico(MEAL_ICON[m.type] || 'i-bowl')}${clean(m.tag)}</span><span class="tl ${m.fodmap}">${lightDot(m.fodmap)}${clean(m.fodmapTip)}</span>`;
-  return `<div class="card ${wf ? 'workout-card' : 't-' + m.type} ${ck ? 'checked' : ''}${justToggled === m.id ? ' just' : ''}" data-id="${esc(m.id)}" onclick="toggleCheck(this.dataset.id)" role="checkbox" aria-checked="${ck}">
-      <div class="card-body">
-        <div class="meal-top">${top}</div>
-        <div class="meal-title">${clean(m.title)}</div>
-        <div class="meal-detail">${clean(wf ? m.note : m.detail)}</div>
-        ${nums}
-      </div>
-      <span class="check-circle">${ico('i-check')}</span>
-    </div>`;
+    ? `<span class="meal-tag wf">${ico('i-flame')}${esc(clean(m.timing))}</span>`
+    : `<span class="meal-tag ${m.type}">${ico(MEAL_ICON[m.type] || 'i-bowl')}${esc(clean(m.tag))}</span><span class="tl ${m.fodmap}">${lightDot(m.fodmap)}${esc(clean(m.fodmapTip))}</span>`;
+  return `<div class="card${wf ? ' workout-card' : ''}${ck ? ' checked' : ''}" data-id="${esc(m.id)}" onclick="toggleCheck(this.dataset.id)" role="checkbox" aria-checked="${ck}">
+    <div class="card-body">
+      <div class="meal-top">${top}</div>
+      <div class="meal-title">${esc(clean(m.title))}</div>
+      <div class="meal-detail">${esc(clean(wf ? m.note : m.detail))}</div>
+      ${nums}
+    </div>
+    <span class="check-circle">${ico('i-check')}</span>
+  </div>`;
 }
-
 function renderMenu() {
   if (!APP_DATA) return;
   document.getElementById('menuSourceNote').textContent = clean(APP_DATA.menuSourceNote || '');
-  document.querySelector('.menu-banner').style.display = APP_DATA.menuSourceNote ? '' : 'none';
+  document.getElementById('menuBanner').style.display = APP_DATA.menuSourceNote ? '' : 'none';
   const order = [1, 2, 3, 4, 5, 6, 0];
   const now = new Date();
   const mondayOffset = (now.getDay() + 6) % 7;
   document.getElementById('dayStrip').innerHTML = order.map((idx, i) => {
-    const d = APP_DATA.days.find(x => x.dayIndex === idx);
+    const d = findDayObj(APP_DATA.days, idx);
     if (!d) return '';
     const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + i);
     const s = String(d.short || '').replace(/^周/, '');
-    return `<button class="day-btn ${idx === selectedDay ? 'active' : ''} ${idx === TODAY_IDX ? 'today' : ''}" onclick="selectDay(${idx})"><span>周</span><b>${s}</b><span class="num">${dt.getDate()}</span></button>`;
+    const isSelected = idx === selectedDay || (selectedDay === 7 && idx === 0);
+    const isToday = idx === TODAY_IDX;
+    return `<button class="day-btn${isSelected ? ' active' : ''}${isToday ? ' today' : ''}" type="button" onclick="selectDay(${idx})"><span>周</span><b>${s}</b><span class="num">${dt.getDate()}</span></button>`;
   }).join('');
 
-  const dayObj = APP_DATA.days.find(x => x.dayIndex === selectedDay);
+  const dayObj = findDayObj(APP_DATA.days, selectedDay);
   if (!dayObj) return;
   const items = dayObj.meals.concat(state.workout ? (APP_DATA.workoutFuel || []) : []);
   const kcal = items.reduce((s, m) => s + (+m.kcal || 0), 0);
   const pro = items.reduce((s, m) => s + (+m.protein || 0), 0);
+  const isTodaySelected = selectedDay === TODAY_IDX || (TODAY_IDX === 0 && selectedDay === 7);
   document.getElementById('dayHead').innerHTML = `
     <div style="min-width:0">
-      <div class="day-title">${esc(dayObj.label)}${selectedDay === TODAY_IDX ? ' · 今天' : ''}</div>
+      <div class="day-title">${esc(dayObj.label)}${isTodaySelected ? ' · 今天' : ''}</div>
       ${dayObj.trick ? `<span class="day-trick">${ico('i-pot')}${esc(clean(dayObj.trick))}</span>` : ''}
     </div>
-    ${kcal ? `<div class="day-sum"><b>${kcal}</b><small>kcal · 蛋白 ${pro}g</small></div>` : ''}`;
+    ${kcal ? `<div class="day-sum num"><b>${kcal}</b><small>kcal · 蛋白 ${pro}g</small></div>` : ''}`;
 
-  const wfEl = document.getElementById('workoutFuelList');
-  wfEl.innerHTML = state.workout ? (APP_DATA.workoutFuel || []).map(w => mealCard(w, { wf: true })).join('') : '';
+  document.getElementById('workoutFuelList').innerHTML = state.workout ? (APP_DATA.workoutFuel || []).map(w => mealCard(w, { wf: true })).join('') : '';
   document.getElementById('mealList').innerHTML = dayObj.meals.map(m => mealCard(m)).join('');
 }
 
+// ───────── 渲染：扫雷（红绿灯 + 山姆安全零食） ─────────
+function setIngFilter(val) { ingFilter = val; haptic(); renderIngredients(); }
+function clearIngSearch() { document.getElementById('ingSearch').value = ''; renderIngredients(); }
+function askIngInToday(q) {
+  switchTab('today');
+  fillDiary(`我想确认一下「${q}」能不能吃？是否符合无麸质 + 低 FODMAP + 无牛奶？`);
+}
 function renderIngredients() {
-  if (!APP_DATA) return;
-  const q = (document.getElementById('ingSearch').value || '').trim().toLowerCase();
-  const list = APP_DATA.ingredientIndex.filter(it => !q || it.name.toLowerCase().includes(q) || it.reason.toLowerCase().includes(q));
-  const mapLabel = { green: '放心吃', amber: '控量吃', red: '严禁踩雷' };
-  document.getElementById('ingCount').innerHTML = q ? `找到 <b class="num">${list.length}</b> 条` : `共收录 <b class="num">${list.length}</b> 种常见食材`;
+  if (!APP_DATA || !Array.isArray(APP_DATA.ingredientIndex)) return;
+  const rawQ = (document.getElementById('ingSearch').value || '').trim();
+  const q = rawQ.toLowerCase();
+  document.getElementById('ingClearBtn').hidden = !rawQ;
+
+  const all = APP_DATA.ingredientIndex;
+  const matchedByQ = all.filter(it => !q || it.name.toLowerCase().includes(q) || it.reason.toLowerCase().includes(q));
+  const counts = { all: matchedByQ.length, green: 0, amber: 0, red: 0 };
+  matchedByQ.forEach(it => { if (counts[it.status] != null) counts[it.status]++; });
+
+  const filters = [
+    ['all', '全部', ''],
+    ['green', '🟢 绿灯放心', 'f-green'],
+    ['amber', '🟡 黄灯控量', 'f-amber'],
+    ['red', '🔴 红灯避雷', 'f-red']
+  ];
+  document.getElementById('ingFilters').innerHTML = filters.map(([k, lbl, cls]) =>
+    `<button class="f-pill ${cls}${ingFilter === k ? ' active' : ''}" type="button" onclick="setIngFilter('${k}')">${lbl} <span class="num">${counts[k]}</span></button>`
+  ).join('');
+
+  const list = ingFilter === 'all' ? matchedByQ : matchedByQ.filter(it => it.status === ingFilter);
+  const mapLabel = { green: '绿灯放心', amber: '黄灯控量', red: '红灯避雷' };
+  document.getElementById('ingCount').innerHTML = q ? `匹配 <b class="num">${list.length}</b> 条` : `共 <b class="num">${list.length}</b> 条食材规则`;
+
   document.getElementById('ingList').innerHTML = list.length ? list.map(it => `
     <div class="ing-card">
       ${lightDot(it.status)}
       <div class="ing-main">
-        <div class="ing-top"><span class="ing-name">${esc(it.name)}</span><span class="tl ${it.status}">${mapLabel[it.status] || ''}</span></div>
+        <div class="ing-top">
+          <span class="ing-name">${esc(it.name)}</span>
+          <span class="tl ${it.status}">${mapLabel[it.status] || ''}</span>
+        </div>
         <div class="ing-reason">${esc(it.reason)}</div>
       </div>
-    </div>`).join('') : `<div class="empty">没找到「${esc(q)}」<br/>可以去「饮食互动」直接问 AI 能不能吃</div>`;
+    </div>`).join('') : `<div class="box empty">没查到「${esc(rawQ)}」<br/><button class="btn-primary" type="button" style="flex:none;margin-top:12px;padding:0 18px" onclick="askIngInToday('${esc(rawQ)}')">去问顾问能不能吃 →</button></div>`;
 }
 
+function setSnackFilter(val) { snackFilter = val; haptic(); renderSnacks(); }
+function renderSnacks() {
+  const snacks = (APP_DATA && Array.isArray(APP_DATA.snacks)) ? APP_DATA.snacks : [];
+  const catNames = { all: '全部', pro: '鱼虾/肉蛋蛋白', carb: '轻负担碳水', fat: '好油脂坚果' };
+  const counts = { all: snacks.length, pro: 0, carb: 0, fat: 0 };
+  snacks.forEach(s => { if (counts[s.cat] != null) counts[s.cat]++; });
+
+  document.getElementById('snackFilters').innerHTML = Object.entries(catNames).map(([k, lbl]) =>
+    `<button class="f-pill${snackFilter === k ? ' active' : ''}" type="button" onclick="setSnackFilter('${k}')">${lbl} <span class="num">${counts[k]}</span></button>`
+  ).join('');
+
+  const list = snackFilter === 'all' ? snacks : snacks.filter(s => s.cat === snackFilter);
+  document.getElementById('snackList').innerHTML = list.length ? list.map(s => `
+    <article class="snack-card">
+      <div class="snack-top">
+        <div class="snack-name">${esc(s.name)}</div>
+        <span class="tl ${s.light === 'amber' ? 'amber' : 'green'}">${lightDot(s.light === 'amber' ? 'amber' : 'green')}${esc(s.limit || '安心吃')}</span>
+      </div>
+      <div class="snack-metrics num">
+        <span>建议份量 <b>${esc(s.serving)}</b></span>
+        <span>热量 <b>${s.kcal}</b> kcal</span>
+        <span>蛋白 <b>${s.protein}</b> g</span>
+      </div>
+      <p class="snack-tip">${esc(s.tip)}</p>
+    </article>`).join('') : '<div class="box empty">山姆安全零食清单加载中…</div>';
+}
+
+// ───────── 渲染：顾问私密回复 ─────────
 function renderInbox(fresh = false) {
   const el = document.getElementById('inboxMessages');
   const unlocking = !INBOX_DATA && (pendingLink || inboxKey) && !inboxStatus;
   document.getElementById('unlockCard').hidden = !!(INBOX_DATA || unlocking);
   document.getElementById('unlockNote').textContent = inboxStatus;
   if (!INBOX_DATA) {
-    el.innerHTML = unlocking ? '<div class="empty">正在解锁助手回复…</div>' : '';
+    el.innerHTML = unlocking ? '<div class="empty">正在解锁顾问回复…</div>' : '';
     return;
   }
   if (!INBOX_DATA.messages.length) {
-    el.innerHTML = `<div class="empty"><svg viewBox="0 0 64 64" fill="none" stroke="#B9AE9C" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="32" r="26" fill="#F0F3EB" stroke="none"/><path d="M20 34h24a12 12 0 0 1-24 0Z" fill="#FFFCF7"/><path d="M28 27c-1-3 .5-5.5 3-7 1.5 2.5 1.5 5-.5 7"/></svg><div>暂无回复，发一条今天的饮食记录试试吧！</div></div>`;
+    el.innerHTML = '<div class="empty">暂无回复，发一条今天的饮食或肠胃记录试试吧！</div>';
     return;
   }
   el.innerHTML = INBOX_DATA.messages.map((m, i) => `
     <div class="msg-card${fresh && i === 0 ? ' fresh' : ''}">
-      <div class="msg-top"><span class="msg-title">${esc(clean(m.title))}</span><span class="msg-time">${esc(m.time)}</span></div>
+      <div class="msg-top"><span class="msg-title">${esc(clean(m.title))}</span><span class="msg-time num">${esc(m.time)}</span></div>
       <div class="msg-body">${esc(clean(m.body))}</div>
       ${m.tip ? `<div class="msg-tip">${ico('i-bulb')}<span>${esc(clean(m.tip))}</span></div>` : ''}
     </div>`).join('');
@@ -2312,24 +3087,17 @@ function renderInbox(fresh = false) {
 
 function renderAll() {
   document.getElementById('todayDateLbl').textContent = TODAY_KEY;
-  renderHero();
+  renderHeaderDate();
   renderSyncStatus();
   renderGut();
-  const wt = document.getElementById('workoutToggle');
-  wt.classList.toggle('active', state.workout);
-  wt.setAttribute('aria-checked', String(!!state.workout));
-  const t = targets();
-  document.getElementById('wtSub').textContent = state.workout
-    ? `已开启 · 运动日目标 ${t.workout} kcal（+${t.workout - t.rest} kcal 护肌补给）`
-    : `关闭中 · 休息日目标 ${t.rest} kcal / ${t.protein}g 蛋白`;
   renderToday();
   renderPantry();
   renderMenu();
   renderIngredients();
+  renderSnacks();
 }
 
 function setSpin(id, on) { const b = document.getElementById(id); if (b) b.classList.toggle('spin', on); }
-// Bound each request to one poll interval. Ignore stale responses after a retry or another send.
 async function readLatest(path) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
@@ -2339,7 +3107,6 @@ async function readLatest(path) {
     return await response.json();
   } finally { clearTimeout(timer); }
 }
-// Menu and inbox may arrive in either order for one send. Apply both, unless superseded.
 function outdatedPoll(poll) {
   return poll && (poll.expired || (replyWait && poll !== replyWait));
 }
@@ -2363,6 +3130,7 @@ async function refreshData(manual, poll) {
     if (manual) showToast('网络开小差了，稍后再试');
   } finally { if (manual) setSpin('menuRefreshBtn', false); }
 }
+
 function rememberLink(link) {
   pendingLink = null;
   inboxKey = link.key;
@@ -2375,8 +3143,9 @@ function rememberLink(link) {
     return;
   }
   renderSyncStatus();
-  showToast('✅ 已解锁！收到 AI 的最新回复啦');
+  showToast('已解锁！收到顾问的最新回复啦');
 }
+
 let inboxRequest = 0;
 async function refreshInbox(manual, poll) {
   if (manual && replyWait?.menu) refreshData(false);
@@ -2416,7 +3185,7 @@ async function refreshInbox(manual, poll) {
     INBOX_DATA = data;
     renderInbox(fresh);
     if (fresh && wait === replyWait) finishReply();
-    else if (manual && !link) showToast('已刷新 AI 最新回复');
+    else if (manual && !link) showToast('已刷新顾问最新回复');
   } catch {
     if (request !== inboxRequest || (poll && (poll.expired || poll !== replyWait))) return;
     if (box) {
@@ -2424,7 +3193,7 @@ async function refreshInbox(manual, poll) {
       INBOX_DATA = null;
       inboxStatus = badLink;
     } else {
-      inboxStatus = '暂时连不上回复，稍后点「刷新回复」再试～';
+      inboxStatus = '暂时连不上回复，稍后点「刷新」再试～';
     }
     if (!INBOX_DATA) renderInbox();
     if (manual || link) showToast(inboxStatus);
@@ -2437,8 +3206,10 @@ document.addEventListener('visibilitychange', () => {
   const c = loadJSON(WEATHER_KEY, null);
   if (!c || Date.now() - c.ts >= WEATHER_TTL) loadWeather();
 });
+
+updateTopbarMode();
 initPantryCatalog(false);
-renderHero();
+renderHeaderDate();
 renderSyncStatus();
 checkMagicBind();
 renderGut();

@@ -202,7 +202,14 @@ function render(data) {
   const exercise = active.map(d => `<div class="row item"><strong>${short(d.date)}</strong><span>练前 · ${snack(d.preSnack)}</span><span>练后 · ${snack(d.postSnack)}</span></div>`).join('');
   const triggers = data.triggers.map(([name, n]) => `<div class="row item"><span>${escapeText(name)}</span><b>${n} 次</b></div>`).join('');
   const alerts = data.alerts.map(text => '<div class="item">' + escapeText(text) + '</div>').join('');
-  $('board').innerHTML = `<div class="intro"><h1>她的健康手记</h1>${data.weekend?.spots ? '<button id="jumpWeekend">查看周末出游攻略 ↓</button>' : ''}<p>${short(end)} 今天 · ${days.length ? '最近记录 ' + short(days.at(-1).date) : '等待第一条记录'}</p></div>`
+  const hasWeekend = !!data.weekend?.spots;
+  $('board').innerHTML = `<div class="intro"><h1>她的健康手记</h1><p>${short(end)} 今天 · ${days.length ? '最近记录 ' + short(days.at(-1).date) : '等待第一条记录'}</p></div>`
+    + (hasWeekend ? `<div class="h-seg" id="hSeg" data-active="0" role="tablist" aria-label="看板分区">
+        <i class="h-seg-thumb" aria-hidden="true"></i>
+        <button type="button" role="tab" data-hpanel="health" aria-selected="true">📊 健康趋势与预警</button>
+        <button type="button" role="tab" data-hpanel="weekend" aria-selected="false">🚗 周末自驾全攻略</button>
+      </div>` : '')
+    + `<div id="hPanelHealth">`
     + nutrition(week)
     + section('预警列表', '更新于 ' + short(data.asOf), alerts || '<p>已有记录中暂无预警</p>', alerts ? 'warning' : '')
     + weight(days, fortnight)
@@ -210,9 +217,24 @@ function render(data) {
     + section('疑似诱因', '全部记录 · 仅供观察', triggers || '<p>暂无</p>')
     + section('运动与加餐', '近 7 天有运动记录 ' + active.length + ' 天', exercise || '<p>暂无运动记录</p>')
     + section('每周小结', '', optional(data.weeklySummary, '暂无'))
-    + weekendBlock(data.weekend, data.asOf);
+    + `</div>`
+    + `<div id="hPanelWeekend"${hasWeekend ? ' hidden' : ''}>`
+    + weekendBlock(data.weekend, data.asOf)
+    + `</div>`;
   initWeekend(data.weekend);
-  if ($('jumpWeekend')) $('jumpWeekend').onclick = () => document.querySelector('.weekend').scrollIntoView();
+  const seg = $('hSeg');
+  if (seg) {
+    seg.onclick = e => {
+      const btn = e.target.closest('button[data-hpanel]');
+      if (!btn) return;
+      const isWeekend = btn.dataset.hpanel === 'weekend';
+      seg.dataset.active = isWeekend ? '1' : '0';
+      seg.querySelectorAll('button[data-hpanel]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      $('hPanelHealth').hidden = isWeekend;
+      $('hPanelWeekend').hidden = !isWeekend;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
   $('board').onclick = event => {
     const button = event.target.closest('button[data-day]');
     if (!button) return;

@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-15",
   "menuSourceNote": "已按 12-10 最新 10 样食材专属定制：牛肋条、鸡蛋、速冻大虾仁、压榨老豆腐、彩椒/青椒、油麦菜/生菜、西葫芦、草莓、白米饭、纯大米饼/纯玉米片（早0开火 · 午夫妻一锅留一半 · 晚3分钟快热+零油烟虾仁 · 严格无麸质低FODMAP无牛奶）",
   "pantryOptions": [
     {
@@ -182,49 +182,64 @@
       "title": "🛒 山姆低 FODMAP 安全零食（随手补 500 卡）",
       "items": [
         {
-          "name": "碳烤鳕鱼片/鱼干",
+          "name": "MM 原切风干牛肉",
           "light": "green",
-          "note": "高蛋白0 FODMAP"
+          "note": "≥99%牛肉+盐+糖，0麸质0奶"
         },
         {
-          "name": "鲜烤虾干/鱿鱼丝",
+          "name": "碳烤九节虾干/黑虎虾干",
           "light": "green",
-          "note": "高蛋白+补钙"
+          "note": "仅鲜虾+盐，高蛋白高钙"
         },
         {
-          "name": "原味夏威夷果",
+          "name": "原味海盐烤鳕鱼片/纯鱼干",
           "light": "green",
-          "note": "≤40g安全"
+          "note": "避开含小麦酱油风味款"
         },
         {
-          "name": "原味核桃仁",
+          "name": "MM 100%原味夏威夷果仁",
           "light": "green",
-          "note": "≤30g安全"
+          "note": "≤40g安全，避开芥末/蛋黄裹衣款"
         },
         {
-          "name": "原味花生/花生酱",
+          "name": "MM 有机云南核桃仁",
           "light": "green",
-          "note": "极低 FODMAP"
+          "note": "100%核桃仁，≤30g安全"
         },
         {
-          "name": "原味海盐纯土豆薯片",
-          "light": "green",
-          "note": "土豆+油+盐 0 FODMAP"
+          "name": "MM 独立小包碧根果仁",
+          "light": "amber",
+          "note": "控量≤20g/10半安全"
         },
         {
-          "name": "纯大米饼/纯玉米片",
+          "name": "原味烤花生/100%花生酱",
           "light": "green",
-          "note": "查无小麦/蒜粉"
+          "note": "极低 FODMAP 抹米饼佳"
         },
         {
-          "name": "冻干草莓",
+          "name": "PopCorners 海盐/甜咸玉米脆片",
           "light": "green",
-          "note": "极低 FODMAP"
+          "note": "玉米+油+盐(+糖)，不顶胃"
         },
         {
-          "name": "果味分离乳清",
+          "name": "Kettle/MM 原切海盐土豆薯片",
           "light": "green",
-          "note": "0乳糖练后锁肌"
+          "note": "仅土豆+油+海盐，0 FODMAP"
+        },
+        {
+          "name": "MM 有机板栗仁(小袋)",
+          "light": "amber",
+          "note": "100%板栗，≤80-100g/次"
+        },
+        {
+          "name": "MM 原味有机米饼",
+          "light": "green",
+          "note": "认准纯大米，避开苹果汁款"
+        },
+        {
+          "name": "100% 纯冻干草莓",
+          "light": "green",
+          "note": "极低 FODMAP 不占胃"
         }
       ]
     }
@@ -548,36 +563,47 @@
       "cat": "pro",
       "light": "green",
       "limit": "0 FODMAP",
-      "name": "碳烤鳕鱼片 / 软烤鱼干",
-      "serving": "35g",
-      "kcal": 120,
-      "protein": 18,
-      "tip": "爱吃鱼虾首选，查无小麦酱油"
+      "name": "MM 原切风干牛肉（独立小包）",
+      "serving": "30g",
+      "kcal": 110,
+      "protein": 16,
+      "tip": "配料仅牛后腿肉(≥99%)+盐+糖，无酱油无蒜粉无奶"
     },
     {
       "id": "s-p2",
       "cat": "pro",
       "light": "green",
       "limit": "0 FODMAP",
-      "name": "鲜烤虾干 / 磷虾干 / 鱿鱼丝",
+      "name": "即食碳烤九节虾干 / 黑虎虾干",
       "serving": "30g",
       "kcal": 105,
       "protein": 17,
-      "tip": "天然高钙 + 零负担补蛋白"
+      "tip": "仅鲜虾+食用盐，0奶人群天然补钙高蛋白首选"
     },
     {
       "id": "s-p3",
       "cat": "pro",
       "light": "green",
-      "limit": "查配料表",
-      "name": "原味海盐风干牛肉干",
-      "serving": "30g",
-      "kcal": 110,
-      "protein": 16,
-      "tip": "只选纯盐/黑胡椒款，避开蒜粉小麦酱油"
+      "limit": "查无酱油",
+      "name": "原味海盐烤鳕鱼片 / 纯鱼干",
+      "serving": "35g",
+      "kcal": 120,
+      "protein": 18,
+      "tip": "只选纯鱼肉+盐款；避开含酿造酱油的柚子黑椒软烤鱼干"
     },
     {
       "id": "s-p4",
+      "cat": "pro",
+      "light": "green",
+      "limit": "0 FODMAP",
+      "name": "原味手撕烤鱿鱼丝（极简款）",
+      "serving": "30g",
+      "kcal": 100,
+      "protein": 16,
+      "tip": "核对配料仅鱿鱼+盐+少许糖，无洋葱蒜粉与小麦酱油"
+    },
+    {
+      "id": "s-p5",
       "cat": "pro",
       "light": "green",
       "limit": "查配料表",
@@ -585,84 +611,73 @@
       "serving": "1根",
       "kcal": 90,
       "protein": 11,
-      "tip": "核对无小麦淀粉、无蒜洋葱粉"
-    },
-    {
-      "id": "s-p5",
-      "cat": "pro",
-      "light": "green",
-      "limit": "0 FODMAP",
-      "name": "盐焗鹌鹑蛋 / 水煮蛋",
-      "serving": "4-5颗",
-      "kcal": 95,
-      "protein": 9,
-      "tip": "独立小包方便带，查无小麦酱油"
+      "tip": "核对无小麦淀粉、无乳粉、无洋葱大蒜粉"
     },
     {
       "id": "s-p6",
       "cat": "pro",
       "light": "green",
-      "limit": "0 乳糖",
-      "name": "果味分离乳清 Clear Whey",
-      "serving": "1勺",
-      "kcal": 100,
-      "protein": 22,
-      "tip": "冲出来像果汁，练后锁肌神器"
+      "limit": "0 FODMAP",
+      "name": "纯盐卤盐焗鹌鹑蛋 / 水煮蛋",
+      "serving": "4-5颗",
+      "kcal": 95,
+      "protein": 9,
+      "tip": "选仅蛋+盐款，避开含普通小麦酱油的五香卤蛋"
     },
     {
       "id": "s-c1",
       "cat": "carb",
       "light": "green",
       "limit": "0 FODMAP",
-      "name": "原味海盐纯土豆薯片",
+      "name": "PopCorners 海盐/甜咸玉米脆片",
       "serving": "30g",
-      "kcal": 160,
+      "kcal": 138,
       "protein": 2,
-      "tip": "配料只有土豆+油+盐，解馋神器"
+      "tip": "非油炸仅黄玉米+葵花籽油+(蔗糖)+海盐，轻盈不顶胃"
     },
     {
       "id": "s-c2",
       "cat": "carb",
-      "light": "amber",
-      "limit": "≤100g/次",
-      "name": "MM 有机板栗仁",
-      "serving": "80-100g",
-      "kcal": 175,
-      "protein": 3,
-      "tip": "Monash 认证低 FODMAP，控量在1小袋内"
+      "light": "green",
+      "limit": "0 FODMAP",
+      "name": "Kettle / MM 原切海盐土豆薯片",
+      "serving": "30g",
+      "kcal": 160,
+      "protein": 2,
+      "tip": "仅马铃薯+植物油+海盐，避开黑蒜薯脆薄饼与苏打饼干"
     },
     {
       "id": "s-c3",
       "cat": "carb",
-      "light": "green",
-      "limit": "0 FODMAP",
-      "name": "原味非油炸纯大米饼",
-      "serving": "30g",
-      "kcal": 125,
-      "protein": 2,
-      "tip": "确认配料以大米为主、无小麦粉"
+      "light": "amber",
+      "limit": "≤100g/次",
+      "name": "MM 有机板栗仁（100g小袋装）",
+      "serving": "80-100g",
+      "kcal": 175,
+      "protein": 3,
+      "tip": "100%有机板栗0添加，单次控量1小袋内低FODMAP"
     },
     {
       "id": "s-c4",
       "cat": "carb",
       "light": "green",
-      "limit": "查调味粉",
-      "name": "原味海盐纯玉米脆片",
+      "limit": "0 FODMAP",
+      "name": "MM 原味有机米饼 / 纯糙米饼",
       "serving": "30g",
-      "kcal": 145,
+      "kcal": 120,
       "protein": 2,
-      "tip": "选纯玉米海盐款，避开洋葱蒜粉"
+      "tip": "认准纯大米配料，避开添加高果糖苹果汁的果味款"
     },
     {
       "id": "s-c5",
       "cat": "carb",
       "light": "green",
       "limit": "极低 FODMAP",
-      "name": "冻干草莓",
+      "name": "100% 纯冻干草莓",
       "serving": "25-30g",
       "kcal": 105,
       "protein": 1,
-      "tip": "入口即化完全不占胃容积"
+      "tip": "配料仅草莓，酸甜入口即化完全不占胃容积"
     },
     {
       "id": "s-c6",
@@ -671,42 +686,42 @@
       "limit": "选青偏黄",
       "name": "原味木薯虾片 / 青偏黄香蕉",
       "serving": "1份",
-      "kcal": 115,
+      "kcal": 110,
       "protein": 1,
-      "tip": "木薯虾片无小麦 / 香蕉选未长黑斑的"
+      "tip": "木薯虾片查无小麦蒜粉 / 香蕉只选未长黑斑的"
     },
     {
       "id": "s-f1",
       "cat": "fat",
       "light": "green",
       "limit": "≤40g安全",
-      "name": "原味/海盐夏威夷果",
+      "name": "MM 100%原味/淡盐夏威夷果仁",
       "serving": "25-30g",
-      "kcal": 195,
+      "kcal": 205,
       "protein": 2,
-      "tip": "Monash 安全上限高达 20 颗，热量密度王"
+      "tip": "热量密度王(上限20颗)；严禁买含小麦+黄油的芥末/咸蛋黄味"
     },
     {
       "id": "s-f2",
       "cat": "fat",
       "light": "green",
       "limit": "≤30g安全",
-      "name": "原味核桃仁",
+      "name": "MM 有机云南核桃仁（100%原味）",
       "serving": "25-30g",
-      "kcal": 175,
+      "kcal": 180,
       "protein": 4,
-      "tip": "安全上限 10 半，富含 Omega-3"
+      "tip": "100%有机核桃仁0添加，安全上限10半，补Omega-3"
     },
     {
       "id": "s-f3",
       "cat": "fat",
       "light": "amber",
       "limit": "≤20g安全",
-      "name": "原味碧根果",
+      "name": "MM 独立小包碧根果仁",
       "serving": "20g",
       "kcal": 140,
       "protein": 2,
-      "tip": "控量 10 半以内，大份变中 FODMAP"
+      "tip": "仅碧根果仁+糖+盐，单次控量10半以内防GOS超标"
     },
     {
       "id": "s-f4",
@@ -717,7 +732,7 @@
       "serving": "28g",
       "kcal": 165,
       "protein": 7,
-      "tip": "Monash 极低 FODMAP，补油又补蛋白"
+      "tip": "Monash 极低 FODMAP，抹在原味大米饼上增重绝配"
     },
     {
       "id": "s-f5",
@@ -728,18 +743,18 @@
       "serving": "15-20g",
       "kcal": 115,
       "protein": 4,
-      "tip": "蘸米饼/拌饭，不喝牛奶补钙佳品"
+      "tip": "蘸米饼或拌饭，严格无牛奶期优质补钙高能量源"
     },
     {
       "id": "s-f6",
       "cat": "fat",
       "light": "green",
-      "limit": "查酱油",
-      "name": "海盐橄榄油烤海苔",
+      "limit": "查无酱油",
+      "name": "海盐橄榄油原味烤海苔",
       "serving": "2小包",
       "kcal": 70,
       "protein": 3,
-      "tip": "核对无小麦酱油与蒜粉"
+      "tip": "仅紫菜+油+海盐，避开刷了普通小麦酱油的调味海苔"
     }
   ],
   "ingredientIndex": [
@@ -764,9 +779,9 @@
       "reason": "≤10 颗（12g）绿灯；超过 20 颗即变高 FODMAP（GOS）"
     },
     {
-      "name": "夏威夷果",
+      "name": "原味夏威夷果仁（100%纯坚果）",
       "status": "green",
-      "reason": "Monash 绿灯安全上限高达 40g（约 20 颗），最稳坚果"
+      "reason": "Monash 绿灯上限高达 40g（约20颗）；注意避开山姆芥末味/咸蛋黄味（裹衣含小麦粉+黄油）"
     },
     {
       "name": "核桃仁",
@@ -890,8 +905,18 @@
     },
     {
       "name": "分离乳清蛋白（WPI）",
+      "status": "red",
+      "reason": "虽低乳糖，但属牛奶提取蛋白，严格「无牛奶」红线期请改选纯肉干/虾干/鸡蛋补蛋白"
+    },
+    {
+      "name": "山姆芥末味/咸蛋黄味夏威夷果 · 海盐苏打饼干",
+      "status": "red",
+      "reason": "配料表含小麦粉（麸质）+ 黄油（牛奶制品），同时踩中两条红线！"
+    },
+    {
+      "name": "PopCorners 海盐/甜咸玉米脆片",
       "status": "green",
-      "reason": "已过滤绝大部分乳糖，属低 FODMAP 且吸收最快"
+      "reason": "配料仅黄玉米、葵花籽油、（蔗糖）、海盐，无麸质无牛奶无葱蒜粉"
     }
   ]
 }

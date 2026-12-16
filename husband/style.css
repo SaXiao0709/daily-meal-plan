@@ -232,3 +232,15 @@ section > .row:first-child { margin-bottom: 12px }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important }
 }
+
+.radar { background:linear-gradient(155deg,#fff7ec,#fff 55%); border-color:#ecd6c6 }
+.radar h2 { color:#713e2b }
+.radar-warning { padding:12px; background:#ffe5dc; color:#94362c; border-radius:13px; margin:0 0 14px }
+.radar-warning div { font-size:13px; margin-top:4px }
+.radar p { color:#715b4a; margin:5px 0 9px; line-height:1.65 }
+.radar-date { font-size:13px; padding:7px 0; border-top:1px solid var(--line) }
+.radar-date span { min-width:72px }
+.radar-date small { text-align:right; min-width:54px; color:#925230 }
+.radar-care { background:#fff4e3; padding:11px 13px; border-radius:12px; color:#784423 }
+.radar-care p, .radar-logs p:last-child { margin-bottom:0 }
+.radar-logs { margin-top:12px }

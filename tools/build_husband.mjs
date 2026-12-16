@@ -1,3 +1,4 @@
+import { readCycle, buildRadar } from './cycle.mjs';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +44,7 @@ function addRecord(day, row, line) {
       }
     }
   }
+  if (row.menstruation) day.menstruation = row.menstruation;
   if (row.note) day.notes.push(row.note);
   for (const field of ['kcalRange', 'proteinRange']) {
     if (row[field] == null) continue;
@@ -155,6 +157,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
 加餐用 preSnack / postSnack 布尔值。weeklySummary / weekend 备注取最后提供的值，用 null 清空。需要 weekend.json 和本机 weekend_detail.json，可选 weekend_wishes.json。`, async () => {
     const path = join(root, 'husband/data.enc.json');
     const data = summarize(await readFile(join(localDir, 'health_log.jsonl'), 'utf8'));
+    data.cycle = buildRadar(await readCycle(),data.days,data.asOf);
     data.weekend = await readWeekend(data);
     // One random salt per dashboard keeps a remembered derived key valid across rebuilds.
     // AES-GCM still uses a fresh 96-bit IV for every publication.

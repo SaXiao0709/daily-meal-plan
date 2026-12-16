@@ -1,3 +1,4 @@
+import { radar, distance } from '../cycle.mjs';
 import { kinds, drive, forecast, mode, advice, preferred, rank, summary, weekendDates, windowFor, strenuous } from '../weekend.mjs';
 const $ = id => document.getElementById(id);
 const storageKey = 'tianshiyun.husband.aes';
@@ -39,35 +40,38 @@ function nutrition(week) {
     休息日 2050 千卡，运动日 2320 千卡，蛋白 90 克。${week.some(d => d.partial) ? '<br>* 仅记录部分餐次，估算区间取中值。' : ''}</p>`);
 }
 
-function weight(days, fortnight) {
-  const weights = days.filter(d => d.weightKg != null);
-  const goal = '阶段目标 53–55 公斤';
-  if (!weights.length) return section('晨重趋势', goal, '<p>暂无晨重记录</p>');
-  const mean = group => {
-    const values = group.filter(d => d.weightKg != null);
-    return values.length ? values.reduce((s, d) => s + d.weightKg, 0) / values.length : null;
+function cycleCard(data, asOf) {
+  const title = '🌙 周期与激素 · 老婆护驾雷达';
+  if (!data) return section(title,'','<p>等待周期记录</p>');
+  const {currentPhase:c, high, alert, recent} = radar(data,today());
+  const length = data.defaultCycleLength;
+  const reasons = [
+    c?.key === 'pms' && '预计经前敏感期',
+    c?.key === 'menstrual' && c.dayInCycle <= 2 && c.label,
+    alert && short(alert.date)+' 收到护驾提醒'
+  ].filter(Boolean);
+  const warning = high ? `<div class="radar-warning"><b>🚨 最高护驾预警 · 今天千万别惹她！</b>
+    <div>${reasons.join(' · ')}。先听她说，别顶嘴。</div></div>` : '';
+  const count = date => {
+    const n = distance(today(),date);
+    return n > 0 ? n+' 天后' : n === 0 ? '今天' : '进行中';
   };
-  const current = mean(fortnight.slice(0, 7)), previous = mean(fortnight.slice(7));
-  const change = current == null || previous == null ? null : current - previous;
-  const last = weights.at(-1);
-  const points = weights.filter(d => d.date >= dateAt(last.date, -29));
-  const min = Math.floor(Math.min(53, ...points.map(d => d.weightKg))) - 1;
-  const max = Math.ceil(Math.max(55, ...points.map(d => d.weightKg))) + 1;
-  const y = kg => 12 + (max - kg) / (max - min) * 120;
-  const start = Date.parse(points[0].date);
-  const x = date => points.length === 1 ? 164 : 34 + (Date.parse(date) - start) / (Date.parse(last.date) - start) * 268;
-  const line = points.map(d => x(d.date) + ',' + y(d.weightKg)).join(' ');
-  return section('晨重趋势', goal, `<div class="row"><strong>${fmt(last.weightKg)} 公斤</strong><small>${short(last.date)} 最新记录</small></div>
-    <svg class="chart" viewBox="0 0 328 160" role="img" aria-label="最近一次晨重及之前 30 天内的记录，绿色为目标区间">
-      <rect x="28" y="${y(55)}" width="286" height="${y(53) - y(55)}" fill="#e5ebdf" rx="5"/>
-      ${[55,53,min].map(n => `<text x="2" y="${y(n)+4}">${n}</text>`).join('')}
-      <path d="M28 132H314" stroke="#ece5da"/>
-      <polyline points="${line}" stroke="#bc6744" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
-      ${points.map(d => `<circle cx="${x(d.date)}" cy="${y(d.weightKg)}" r="4" stroke="white" stroke-width="1.5" fill="#bc6744"><title>${short(d.date)} · ${fmt(d.weightKg)} 公斤</title></circle>`).join('')}
-      <text text-anchor="middle" x="${x(points[0].date)}" y="151">${short(points[0].date)}</text>
-      ${points.length > 1 ? `<text text-anchor="middle" x="302" y="151">${short(last.date)}</text>` : ''}
-    </svg>
-    <p>近 7 天均重 ${fmt(current)} 公斤 · ${change == null ? '两周记录不足，暂无法比较' : '较前 7 天 ' + (change > 0 ? '+' : '') + fmt(change) + ' 公斤'}</p>`);
+  const row = (label,value,when) => `<div class="row radar-date"><span>${label}</span><b>${value}</b><small>${count(when)}</small></div>`;
+  const progress = !c ? '<p>还没有同步到经期记录</p>' : c.key === 'pending' ?
+    `<p>原预计 ${short(c.nextPeriodDate)} 来潮，等待新记录。</p>` :
+    `<div class="row"><strong>${c.label}</strong><small>周期第 ${c.dayInCycle} / ${length} 天</small></div>
+    <div class="bar"><svg aria-hidden="true"><rect width="${100*c.dayInCycle/length}%" height="6" fill="#bd6652"/></svg></div>
+    <p>激素趋势估算 · ${c.hormones}</p>
+    ${row('排卵窗口',short(c.ovulationStart)+' – '+short(c.ovulationEnd),c.ovulationStart)}
+    ${row('经前 PMS',short(c.nextPmsStartDate)+' – '+short(c.pmsEnd),c.nextPmsStartDate)}
+    ${row('下次经期',short(c.nextPeriodDate),c.nextPeriodDate)}
+    <p>日期仅作估算，不能用于避孕。</p>`;
+  const records = alert && !recent.includes(alert) ? [alert,...recent] : recent;
+  const logs = records.slice().reverse().map(log => `<p><b>${short(log.date)} ${escapeText(log.time)} · ${log.remindHusband ? '护驾提醒' : '心情'}</b>
+    ${escapeText([log.moods,log.symptoms,log.message].filter(Boolean).join(' '))}</p>`).join('');
+  return section(title,'更新 '+short(asOf),warning+progress+
+    `<div class="radar-care"><b>今天，老公来</b><p>先问想不想抱抱，主动包揽洗碗和家务。备杯纯生姜片加少许纯红糖的温水，煮一碗纯瘦牛肉软白米饭。选无麸质原料，不用预腌料、葱蒜和复合酱汁。</p></div>
+    ${logs ? '<div class="radar-logs"><strong>她最近的感受</strong>'+logs+'</div>' : ''}`,'radar');
 }
 
 function period(log) {
@@ -92,7 +96,6 @@ function details(day) {
   const lines = day.gutLogs.map(log =>
     [log.time || log.period || '时间未填', log.feeling, log.note].filter(Boolean).join(' · '));
   if (!lines.length) lines.push('当天暂无体感记录');
-  if (day.weightKg != null) lines.push('晨重 ' + fmt(day.weightKg) + ' 公斤');
   if (day.kcal != null || day.protein != null) {
     const amount = field => day[field + 'Range']?.join('–') || fmt(day[field]);
     lines.push(`${day.partial ? '部分餐次' : '饮食'} · ${amount('kcal')} 千卡 · 蛋白 ${amount('protein')} 克`);
@@ -201,7 +204,7 @@ function render(data) {
   const snack = value => value == null ? '未记录' : value ? '已加餐' : '未加餐';
   const exercise = active.map(d => `<div class="row item"><strong>${short(d.date)}</strong><span>练前 · ${snack(d.preSnack)}</span><span>练后 · ${snack(d.postSnack)}</span></div>`).join('');
   const triggers = data.triggers.map(([name, n]) => `<div class="row item"><span>${escapeText(name)}</span><b>${n} 次</b></div>`).join('');
-  const alerts = data.alerts.map(text => '<div class="item">' + escapeText(text) + '</div>').join('');
+  const alerts = data.alerts.filter(text => !/晨重|体重/.test(text)).map(text => '<div class="item">' + escapeText(text) + '</div>').join('');
   const hasWeekend = !!data.weekend?.spots;
   $('board').innerHTML = `<div class="intro"><h1>她的健康手记</h1><p>${short(end)} 今天 · ${days.length ? '最近记录 ' + short(days.at(-1).date) : '等待第一条记录'}</p></div>`
     + (hasWeekend ? `<div class="h-seg" id="hSeg" data-active="0" role="tablist" aria-label="看板分区">
@@ -210,9 +213,9 @@ function render(data) {
         <button type="button" role="tab" data-hpanel="weekend" aria-selected="false">🚗 周末自驾全攻略</button>
       </div>` : '')
     + `<div id="hPanelHealth">`
+    + cycleCard(data.cycle,data.asOf)
     + nutrition(week)
     + section('预警列表', '更新于 ' + short(data.asOf), alerts || '<p>已有记录中暂无预警</p>', alerts ? 'warning' : '')
-    + weight(days, fortnight)
     + timeline(fortnight)
     + section('疑似诱因', '全部记录 · 仅供观察', triggers || '<p>暂无</p>')
     + section('运动与加餐', '近 7 天有运动记录 ' + active.length + ' 天', exercise || '<p>暂无运动记录</p>')

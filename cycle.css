@@ -1,0 +1,63 @@
+#cycleBanner {
+  display:flex; align-items:center; gap:9px; width:100%; min-height:50px; padding:8px 15px;
+  margin:0 0 14px; border:1px solid #eedacb; border-radius:25px;
+  background:linear-gradient(105deg,#fff2d6,#fff7f0 55%,#fbe4e0); color:#81472f;
+  font-size:13px; font-weight:650; text-align:left; box-shadow:var(--shadow-card);
+}
+#cycleBanner span:first-child { font-size:19px }
+#cycleBanner span:last-child { margin-left:auto; font-size:22px; line-height:1 }
+#panel-cycle { --rose:#ab4b43; --soft:#fce7e0; overflow-wrap:anywhere }
+#panel-cycle h2 { font-size:16px; line-height:1.4 }
+#panel-cycle p { color:var(--ink-2); font-size:13px; margin-top:5px }
+#panel-cycle .cy-fine { font-size:11.5px; line-height:1.6; color:#786458; margin-top:9px }
+#panel-cycle button { min-height:44px; transition:background .18s }
+#panel-cycle button:active { opacity:.76 }
+#panel-cycle button:disabled { opacity:.7 }
+#cycleHero { background:linear-gradient(150deg,#fff2dc,#fffaf5 49%,#ffede7); padding-bottom:4px }
+#cycleNow h2 { font-size:21px; color:#813e32 }
+.cy-row { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.cy-stats { display:grid; grid-template-columns:repeat(3,1fr); margin:14px 0; text-align:center }
+.cy-stats>div+div { border-left:1px solid var(--border-strong) }
+.cy-stats b { display:block; font-size:17px; line-height:1.4; color:var(--brand-ink) }
+.cy-stats small, .cy-stats span, .cy-row small { font-size:12px; color:#795d49 }
+.cy-primary,.cy-soft { font-weight:650; font-size:14px; width:100%; border-radius:14px; padding:9px 5px }
+.cy-primary { background:linear-gradient(110deg,#b75e3f,#b54e47); color:white; box-shadow:0 4px 9px #903d251e }
+.cy-soft { color:var(--brand-ink); background:var(--brand-soft) }
+#cyclePunch { margin-top:6px }
+#panel-cycle summary { cursor:pointer; padding:13px 0; color:var(--brand-ink); font-size:13px; font-weight:600 }
+#panel-cycle form { border-top:1px solid var(--border); padding:12px 0 }
+.cy-fields { display:flex; gap:8px; margin-bottom:10px }
+.cy-fields label { flex:1; min-width:0; font-size:12px }
+.cy-fields input,.cy-fields select {
+  min-width:0; width:100%; height:44px; padding:4px; display:block;
+  background:white; font:inherit; font-size:16px; color:var(--ink); border:1px solid var(--border-strong); border-radius:10px;
+}
+#cycleHistory .cy-row { border-top:1px solid var(--border); font-size:12px }
+#cycleHistory span { flex:1 }
+#cycleHistory button { min-width:44px; color:var(--rose) }
+.cy-legend { font-size:12px; color:#b9455d }
+.cy-legend b { font-weight:500; color:#38786c }
+#cyclePlot svg { display:block; width:100%; margin:6px 0; font:11px var(--sans); fill:#775948 }
+#cyclePhases { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px }
+#cyclePhases button { padding:3px 0; font-weight:600; font-size:12px; border-radius:11px; background:var(--tint) }
+#cyclePhases button[aria-pressed=true] { outline:2px solid #865645; outline-offset:-2px }
+#cycleGuide { padding:10px 12px; margin-top:12px; border-radius:13px; background:#fcf6ef; font-size:13px }
+#cycleGuide strong { color:var(--brand-ink) }
+#cycleTags { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 }
+#cycleTags button { background:#faf5ee; border:1px solid var(--border); padding:6px 10px; border-radius:24px; font-size:13px }
+#cycleTags button[aria-pressed=true] { background:var(--soft); border-color:#c56454; color:#86342a; font-weight:600 }
+#cycleNote { font-size:16px; min-height:70px; margin-bottom:0 }
+#cycleNote::placeholder { font-size:14px }
+.cy-toggle { display:flex; align-items:center; gap:7px; font-size:12px; min-height:48px; color:var(--ink-2) }
+.cy-toggle input { width:18px; height:18px; flex-shrink:0; accent-color:var(--rose) }
+#cycleAlert { min-height:52px !important; background:linear-gradient(110deg,#c54f42,#a83e50) }
+#cycleLog { margin-top:9px }
+#panel-cycle #cycleFeedback { color:var(--rose); font-weight:600 }
+#cycleLogs p { padding:8px 0; border-top:1px solid var(--border) }
+#cyclePms { padding-bottom:5px }
+#cycleFood { background:linear-gradient(115deg,#fff9e9,#fff) }
+@media(max-width:390px) {
+  #cycleAlert { font-size:13px }
+  #cycleTags button { font-size:12px; padding:6px 8px }
+  #cycleBanner { font-size:12px }
+}

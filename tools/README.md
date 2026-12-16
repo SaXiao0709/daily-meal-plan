@@ -47,3 +47,13 @@ git diff --cached --stat
 ```
 
 确认公开内容和密文后再按上方授权发布流程操作。首批活动核对来源见各活动 source。其他参考包括[良渚博物院参观须知](https://www.lzmuseum.cn/ZuiXinGongGao/2024934396935.html)、[浙博预约](https://zjpc.zjmuseum.com.cn/museum/)、[杭野动物介绍](https://hzsp.com/itemlist/index.shtml)、[杭野停车与自驾](https://www.hzsp.com/itemlist/guide.shtml)、[下沙奥莱动物展区游记](https://travelnews.qunar.com/qa_strategy/hangzhou-xiasha-outlets-ice-ocean-world-kid-travel-guide)、[Open-Meteo 预报字段](https://open-meteo.com/en/docs)、[Monash 食物清单](https://monashfodmap.com/documents/192/3-step_FODMAP_Diet_2025_A4_info_sheet.pdf)、[外食配料与交叉接触](https://celiac.org/dining-and-social-eating/)。动物是否展出以当日园方确认为准。
+
+## 周期同步 · v4.1
+
+私有目录中可选的 `menstrual_cycle.json` 保存 `cycles`、`pmsLogs` 数组和顶层配置。文件不存在时继续兼容旧收件箱，格式无效则停止构建。更新后同时运行两条加密命令。手机在浏览器本地存储中保留明文记录，仅在私人设备使用。经期和情绪的修改复用已绑定的 HTTPS 通道，仓库只发布 AES-GCM 密文。
+
+接收端处理 `type=cycle_log` 时请按 `updatedAt` 和记录 ID 去重，按北京时间解析日期。将 `cycleConfig` 展平合入档案，保留 `configAt`、每条记录的 `updatedAt` 和 `deletedStarts`（原开始日到删除时间的映射，改期同样保留）。`cycles` 是当前快照，不含旧备注，合并时保留已有备注。可复用 `mergeCycle`。动作有 `period_start`、`period_end`、`cycle_update`、`pms_alert`。若含 `pmsAlert`，按其 id 合并进 `pmsLogs`，仅 `remindHusband === true` 触发额外通知。跨域发送重试可能产生重复请求。接收端落盘、飞书通知与重新构建由外部自动化负责。
+
+自动提醒在开启开关、有通道且页面可见时触发，每个预计经前窗口一次。看板高亮经期前两天、预计经前窗口及今天或昨天的主动提醒。来潮超出预期后等待实际记录，不生成虚构的新周期。以经期开始日为第 1 天，按下次来潮前 14 天估算排卵日，展示前 3 天至后 1 天。仅作关怀参考。
+
+阶段和症状说明参考 [NHS 周期与排卵](https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/)、[NHS 经前症状](https://www.nhs.uk/conditions/pre-menstrual-syndrome/)、[Cleveland Clinic 周期阶段](https://my.clevelandclinic.org/health/body/10132-menstrual-cycle) 与[周期和肠胃症状综述](https://pubmed.ncbi.nlm.nih.gov/25788484/)。食材选择参考 [Monash 低 FODMAP 食物清单](https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/)。

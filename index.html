@@ -14,12 +14,12 @@
 <link rel="apple-touch-icon" href="./assets/icon-lulu.png" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <title>天使云的小世界</title>
-<link rel="stylesheet" href="./weekend.css?v=4.0" />
-<script type="module" src="./outings.mjs?v=4.0"></script>
+<link rel="stylesheet" href="./weekend.css?v=4.1" />
+<script type="module" src="./outings.mjs?v=4.1"></script>
 <style>
   :root {
     color-scheme: light;
-    /* 暖阳奶油水豚色系 v4.0 */
+    /* 暖阳奶油水豚色系 v4.1 */
     --bg: #FAF6F0;
     --card: #FFFFFF;
     --surface-2: #F5EFE6;
@@ -1076,7 +1076,7 @@
   .game-loading strong { font-size: 16px; color: var(--ink); }
   .game-loading p { font-size: 12.5px; color: var(--ink-3); }
 
-  /* ───────── 底部固定毛玻璃 5-Tab 主导航 ───────── */
+  /* ───────── 底部固定毛玻璃 6-Tab 主导航 ───────── */
   .tabbar {
     position: fixed;
     left: 50%;
@@ -1091,11 +1091,12 @@
     backdrop-filter: saturate(180%) blur(22px);
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
     z-index: 95;
   }
   .tab-btn {
+    white-space: nowrap;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1226,6 +1227,8 @@
     .top-pill { padding: 0 8px; font-size: 11px; }
   }
 </style>
+<link rel="stylesheet" href="./cycle.css?v=4.1" />
+<script type="module" src="./cycle-ui.mjs?v=4.1"></script>
 </head>
 <body>
   <!-- SVG 图标精灵 -->
@@ -1279,7 +1282,7 @@
       <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="水豚噜噜" width="28" height="28" draggable="false" />
       <div class="brand-title">
         <span class="brand-name">天使云的小世界</span>
-        <span class="brand-ver num">v4.0</span>
+        <span class="brand-ver num">v4.1</span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1323,6 +1326,11 @@
           <div class="lulu-hint num" id="luluHint" onclick="tapLulu()">今日噜噜 · 点我换一张</div>
         </div>
       </div>
+
+      <button id="cycleBanner" type="button" onclick="switchTab('cycle')">
+        <span aria-hidden="true">🌙</span><span id="cycleBrief">周期小档案 · 记录第一次经期</span>
+        <span aria-hidden="true">›</span>
+      </button>
 
       <!-- 模块 1 · 今日餐单速览卡 -->
       <div class="box" id="todayBriefCard">
@@ -1392,11 +1400,6 @@
           <button class="pp-x" type="button" aria-label="移除照片" onclick="clearPhoto()"><svg class="i"><use href="#i-x"/></svg></button>
         </div>
         <textarea id="diaryInput" placeholder="直接打字记录今天吃了什么（大概份量就行），或问任何饮食与肠胃问题～"></textarea>
-        <div class="input-wrap">
-          <span class="lead"><svg class="i"><use href="#i-scale"/></svg></span>
-          <input class="text-input num" id="weightInput" type="number" inputmode="decimal" step="0.05" placeholder="可选：晨起体重（不填也行）" />
-          <span class="trail">kg</span>
-        </div>
         <div class="btn-row">
           <button class="btn-primary" id="sendBtn" type="button" onclick="sendDiaryChat()"><svg class="i"><use href="#i-send"/></svg>发给 AI 学习 &amp; 回复</button>
           <button class="btn-ghost" type="button" onclick="copyDiary()"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg>复制</button>
@@ -1430,6 +1433,57 @@
     </section>
 
     <!-- ==================== TAB 2: 食谱 ==================== -->
+    <section class="panel" id="panel-cycle" aria-label="周期与激素小档案">
+      <div class="page-head">
+        <div class="page-head-row"><h1 class="page-title">🌙 周期与激素小档案</h1><span class="page-date num" id="cycleDate"></span></div>
+        <p class="page-sub">每一种心情都值得被听见。今天也站在你这边。</p>
+      </div>
+      <div class="box" id="cycleHero">
+        <div id="cycleNow" aria-live="polite"></div>
+        <button id="cyclePunch" class="cy-primary" type="button">🩸 今天大姨妈来了</button>
+        <details id="cycleEditor">
+          <summary>补录日期 · 历史记录 · 周期设置</summary>
+          <form id="cycleDates">
+            <div class="cy-fields">
+              <label>经期开始<input name="start" type="date" required></label>
+              <label>结束日（选填）<input name="end" type="date"></label>
+            </div>
+            <div class="cy-row"><button type="submit" class="cy-soft" id="cycleSave">补录经期</button>
+              <button type="reset" class="cy-soft">取消编辑</button></div>
+          </form>
+          <div id="cycleHistory"></div>
+          <form id="cycleSettings">
+            <div class="cy-fields">
+              <label>平均周期<select name="defaultCycleLength"></select></label>
+              <label>经期时长<select name="defaultPeriodLength"></select></label>
+              <label>经前提醒<select name="pmsLeadDays"></select></label>
+            </div>
+            <button class="cy-soft" type="submit">保存周期设置</button>
+          </form>
+        </details>
+      </div>
+      <div class="box" id="cycleChart">
+        <div class="cy-row"><h2>激素波动</h2><span class="cy-legend">● 雌激素　<b>● 孕激素</b></span></div>
+        <div id="cyclePlot"></div>
+        <div id="cyclePhases" role="group" aria-label="选择阶段"></div>
+        <div id="cycleGuide" aria-live="polite"></div>
+        <p class="cy-fine">曲线为典型趋势示意，未经检测。排卵可能提前或推迟，预测窗口不代表全部易孕日，不能用于避孕。</p>
+      </div>
+      <div class="box" id="cyclePms">
+        <h2>⚡ 情绪与 PMS 护驾台</h2>
+        <p>不用解释为什么。想抱抱，还是想自己静一会儿？</p>
+        <div id="cycleTags" role="group" aria-label="心情和体感，可多选"></div>
+        <textarea id="cycleNote" rows="2" maxlength="300" aria-label="给老公的叮嘱" placeholder="给老公捎句话，比如今晚想吃热乎的软米饭…"></textarea>
+        <label class="cy-toggle"><input type="checkbox" id="cycleAuto" checked>进入经前窗口或记下烦躁时，自动提醒老公</label>
+        <button type="button" id="cycleAlert" class="cy-primary">🚨 一键发预警，提醒老公今天千万别惹我！</button>
+        <button type="button" id="cycleLog" class="cy-soft">记下今天的感受</button>
+        <p id="cycleFeedback" role="status"></p>
+        <p class="cy-fine">本机保存，绑定后通过互动通道同步到老公看板。经前自动提醒在窗口内打开或使用页面时触发。若不适影响生活，请及时就医。</p>
+        <details id="cycleTimeline"><summary>最近的心情与叮嘱</summary><div id="cycleLogs"></div></details>
+      </div>
+      <div class="box" id="cycleFood"></div>
+    </section>
+
     <section class="panel" id="panel-recipes">
       <div class="page-head">
         <h1 class="page-title">厨房食谱</h1>
@@ -1581,11 +1635,15 @@
     <span id="toastTxt"></span>
   </div>
 
-  <!-- 底部固定毛玻璃 5-Tab 导航 -->
+  <!-- 底部固定毛玻璃 6-Tab 导航 -->
   <nav class="tabbar" aria-label="主导航">
     <button class="tab-btn active" type="button" data-tab="today" onclick="switchTab('today')">
       <span class="tab-ico"><svg class="i"><use href="#i-home"/></svg></span>
       <span>今日</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="cycle" onclick="switchTab('cycle')">
+      <span class="tab-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><path d="M17 3v6m-3-3h6"/></svg></span>
+      <span>周期</span>
     </button>
     <button class="tab-btn" type="button" data-tab="recipes" onclick="switchTab('recipes')">
       <span class="tab-ico"><svg class="i"><use href="#i-bowl"/></svg></span>
@@ -1647,7 +1705,7 @@
     </div>
   </div>
 
-<script src="./unlock.js?v=4.0"></script>
+<script src="./unlock.js?v=4.1"></script>
 <script>
 // 使用本地日期（而非 UTC），避免国内早上 8 点前日期错位
 function localDateKey(d) {
@@ -1810,6 +1868,7 @@ function showToast(msg) {
 // ───────── 全局导航与二级分段切换 ─────────
 function updateTopbarMode() {
   const isToday = activeTab === 'today';
+  document.querySelector('.brand-name').textContent = activeTab === 'cycle' ? '🌙 周期小档案' : '天使云的小世界';
   document.getElementById('syncPill').hidden = !isToday;
   document.getElementById('topWxPill').hidden = isToday;
   document.body.classList.toggle('tab-game-active', activeTab === 'game');
@@ -1915,7 +1974,7 @@ function loadShelfGame() {
   if (window.ShelfGame) return Promise.resolve(window.ShelfGame);
   if (shelfGameLoading) return shelfGameLoading;
   shelfGameLoading = new Promise((resolve, reject) => {
-    const v = '?v=4.0';
+    const v = '?v=4.1';
     const cssDone = new Promise(r => {
       const css = document.createElement('link');
       css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
@@ -2236,12 +2295,13 @@ let replyWait = null;
 const replyCard = document.getElementById('replyWait');
 function menuStamp(data) { return data && JSON.stringify([data.lastUpdated, data.days]); }
 function sentSummary(payload) {
+  if (payload.type === 'cycle_log') return '老公护驾提醒';
   if (payload.type === 'generate_menu') return '定制菜谱 · ' + payload.boughtIngredients.length + ' 种食材';
   if (payload.type === 'checkin') return '菜谱打卡 · ' + payload.mealsChecked.length + ' 餐';
   if (payload.type === 'feedback') return '建议 · ' + payload.message;
   const feeling = GUT_SHORT[payload.gutFeeling] || payload.gutFeeling;
   return [payload.gutLogs.length ? feeling : '', payload.hasImage ? '照片' : '',
-    payload.morningWeightKg ? '晨起体重' : '', payload.message].filter(Boolean).join(' · ');
+    payload.message].filter(Boolean).join(' · ');
 }
 async function sendForReply(payload) {
   const wait = {
@@ -2267,9 +2327,9 @@ async function sendForReply(payload) {
   document.getElementById('waitHint').textContent = '分析和加密推送通常需 45–90 秒，回复会自动显示。';
   const summary = Array.from(sentSummary(payload).replace(/\s+/g, ' '));
   document.getElementById('sentSummary').textContent = hhmm(new Date()) + ' · ' + summary.slice(0, 22).join('') + (summary.length > 22 ? '…' : '');
-  if (activeTab !== 'today') switchTab('today');
+  if (payload.type !== 'cycle_log' && activeTab !== 'today') switchTab('today');
   requestAnimationFrame(() => {
-    if (wait === replyWait) {
+    if (wait === replyWait && payload.type !== 'cycle_log') {
       const box = document.getElementById('inboxBox');
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -2316,16 +2376,15 @@ async function withBusy(btn, fn) {
 
 async function sendDiaryChat() {
   const text = (document.getElementById('diaryInput').value || '').trim();
-  const weight = (document.getElementById('weightInput').value || '').trim();
-  if (!text && !state.gutLogs.length && !weight && !diaryImage) { showToast('先写两句今天吃了啥、拍张照或点个肠胃体感吧～'); return; }
+  if (!text && !state.gutLogs.length && !diaryImage) { showToast('先写两句今天吃了啥、拍张照或点个肠胃体感吧～'); return; }
   const payload = {
     type: 'diary_chat',
     date: TODAY_KEY,
     workoutDay: state.workout,
     gutFeeling: state.gut || '未填',
     gutLogs: gutLogsPayload(),
-    morningWeightKg: weight || null,
-    message: text || (diaryImage ? '（发了一张照片，请帮我识别：算热量蛋白 / 看配料表能不能吃）' : '（仅记录了肠胃体感/体重）'),
+    morningWeightKg: null,
+    message: text || (diaryImage ? '（发了一张照片，请帮我识别：算热量蛋白 / 看配料表能不能吃）' : '（仅记录了肠胃体感）'),
     hasImage: !!diaryImage
   };
   if (diaryImage) payload.imageBase64 = diaryImage.dataUrl;
@@ -2392,7 +2451,7 @@ async function submitFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
   const tags = Array.from(selectedFbTags);
   if (!text && !tags.length) { showToast('先选标签或写两句建议吧～'); return; }
-  const res = await sendForReply({ type: 'feedback', date: TODAY_KEY, appVersion: '4.0', tags, message: text || tags.join('、') });
+  const res = await sendForReply({ type: 'feedback', date: TODAY_KEY, appVersion: '4.1', tags, message: text || tags.join('、') });
   if (res.ok) {
     document.getElementById('fbText').value = '';
     selectedFbTags.clear();
@@ -3181,6 +3240,7 @@ async function refreshInbox(manual, poll) {
     const fresh = wait && (data.messages[0]?.id !== wait.prevTopMsgId || data.lastReplyAt !== wait.prevLastReplyAt);
     inboxStatus = '';
     if (link) rememberLink(link);
+    if (data.cycleData) window.dispatchEvent(new CustomEvent('cycle-inbox', {detail:data.cycleData}));
     if (poll && !link && INBOX_DATA && !fresh) return;
     INBOX_DATA = data;
     renderInbox(fresh);

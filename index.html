@@ -14,12 +14,12 @@
 <link rel="apple-touch-icon" href="./assets/icon-lulu.png" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <title>天使云的小世界</title>
-<link rel="stylesheet" href="./weekend.css?v=4.1" />
-<script type="module" src="./outings.mjs?v=4.1"></script>
+<link rel="stylesheet" href="./weekend.css?v=4.1.1" />
+<script type="module" src="./outings.mjs?v=4.1.1"></script>
 <style>
   :root {
     color-scheme: light;
-    /* 暖阳奶油水豚色系 v4.1 */
+    /* 暖阳奶油水豚色系 v4.1.1 */
     --bg: #FAF6F0;
     --card: #FFFFFF;
     --surface-2: #F5EFE6;
@@ -687,21 +687,37 @@
   .photo-btn:active { transform: scale(.98); }
   .photo-btn svg.i { width: 17px; height: 17px; }
   .sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none; }
-  .photo-preview {
-    display: none; align-items: center; gap: 11px; padding: 8px; margin-bottom: 10px;
-    background: var(--surface-2); border-radius: var(--radius-inset);
+  .photo-btn:focus-within { outline: 2px solid var(--brand); }
+  .photo-btn.full { background: var(--surface-2); border-style: solid; color: var(--ink-2); }
+  .photo-preview { margin-bottom: 12px; }
+  .photo-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .photo-count {
+    padding: 5px 10px; border-radius: var(--radius-pill);
+    background: var(--brand-soft); color: var(--brand-ink); font-size: 13px; font-weight: 700;
   }
-  .photo-preview.show { display: flex; }
-  .photo-preview img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-  .pp-info { flex: 1; min-width: 0; }
-  .pp-t { font-size: 13px; font-weight: 600; color: var(--ink); }
-  .pp-s { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
-  .pp-s b { color: var(--brand-deep); }
-  .pp-x {
-    width: 32px; height: 32px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--card); color: var(--ink-2); flex-shrink: 0;
+  .photo-clear { min-height: 44px; padding: 0 6px; color: var(--brand-ink); font-size: 13px; }
+  .photo-grid { display: flex; gap: 8px; }
+  .photo-tile {
+    position: relative; flex: 1; min-width: 0; max-width: 100px; aspect-ratio: 1;
+    overflow: hidden; border-radius: var(--radius-inset); background: var(--surface-2);
   }
-  .pp-x svg.i { width: 15px; height: 15px; }
+  .photo-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .photo-number, .photo-remove span {
+    position: absolute; top: 4px; display: grid; place-items: center; border-radius: 50%;
+    box-shadow: 0 1px 4px #45240940; font-weight: 700; line-height: 1;
+  }
+  .photo-number { left: 4px; width: 20px; height: 20px; background: var(--brand-ink); color: white; font-size: 12px; }
+  .photo-remove { position: absolute; top: 0; right: 0; width: 44px; height: 44px; }
+  .photo-remove span {
+    right: 4px; width: 28px; height: 28px; background: var(--brand-soft);
+    color: var(--brand-ink); font-size: 22px;
+  }
+  .photo-status { color: var(--ink-2); font-size: 12px; margin-top: 6px; }
+  .photo-status:empty { display: none; }
+  @media (max-width: 359px) {
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .photo-tile { max-width: none; }
+  }
 
   textarea, .text-input {
     width: 100%; padding: 11px 13px; border-radius: var(--radius-inset);
@@ -1227,8 +1243,8 @@
     .top-pill { padding: 0 8px; font-size: 11px; }
   }
 </style>
-<link rel="stylesheet" href="./cycle.css?v=4.1" />
-<script type="module" src="./cycle-ui.mjs?v=4.1"></script>
+<link rel="stylesheet" href="./cycle.css?v=4.1.1" />
+<script type="module" src="./cycle-ui.mjs?v=4.1.1"></script>
 </head>
 <body>
   <!-- SVG 图标精灵 -->
@@ -1282,7 +1298,7 @@
       <img class="brand-mark" id="brandLulu" src="./assets/lulu/lulu_12.jpg" alt="水豚噜噜" width="28" height="28" draggable="false" />
       <div class="brand-title">
         <span class="brand-name">天使云的小世界</span>
-        <span class="brand-ver num">v4.1</span>
+        <span class="brand-ver num">v4.1.1</span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1392,12 +1408,18 @@
           <button class="qp" type="button" onclick="fillDiary('今天练完普拉提有点饿，晚上快速吃点啥补蛋白不顶胃？')"><svg class="i"><use href="#i-flame"/></svg>问练后怎么补</button>
         </div>
         <div class="photo-row">
-          <label class="photo-btn" for="photoInput"><svg class="i"><use href="#i-camera"/></svg>拍餐食 / 扫山姆配料表<input class="sr-file" id="photoInput" type="file" accept="image/*" onchange="onPhotoPicked(this)" /></label>
+          <label class="photo-btn" for="photoInput">
+            <svg class="i"><use href="#i-camera"/></svg><span id="photoLabel">拍餐食 / 扫配料表（最多 4 张）</span>
+            <input class="sr-file" id="photoInput" type="file" accept="image/*" multiple onchange="onPhotoPicked(this)" />
+          </label>
         </div>
-        <div class="photo-preview" id="photoPreview">
-          <img id="photoThumb" alt="待发送的照片预览" />
-          <div class="pp-info"><div class="pp-t" id="photoTitle">已压缩，随消息一起发给 AI</div><div class="pp-s" id="photoMeta"></div></div>
-          <button class="pp-x" type="button" aria-label="移除照片" onclick="clearPhoto()"><svg class="i"><use href="#i-x"/></svg></button>
+        <div class="photo-preview" id="photoPreview" hidden>
+          <div class="photo-head">
+            <span class="photo-count num" id="photoCount" role="status"></span>
+            <button class="photo-clear" id="photoClear" type="button" onclick="clearPhotos()">全部清空</button>
+          </div>
+          <div class="photo-grid" id="photoGrid"></div>
+          <div class="photo-status" id="photoStatus" role="status"></div>
         </div>
         <textarea id="diaryInput" placeholder="直接打字记录今天吃了什么（大概份量就行），或问任何饮食与肠胃问题～"></textarea>
         <div class="btn-row">
@@ -1705,7 +1727,7 @@
     </div>
   </div>
 
-<script src="./unlock.js?v=4.1"></script>
+<script src="./unlock.js?v=4.1.1"></script>
 <script>
 // 使用本地日期（而非 UTC），避免国内早上 8 点前日期错位
 function localDateKey(d) {
@@ -1974,7 +1996,7 @@ function loadShelfGame() {
   if (window.ShelfGame) return Promise.resolve(window.ShelfGame);
   if (shelfGameLoading) return shelfGameLoading;
   shelfGameLoading = new Promise((resolve, reject) => {
-    const v = '?v=4.1';
+    const v = '?v=4.1.1';
     const cssDone = new Promise(r => {
       const css = document.createElement('link');
       css.rel = 'stylesheet'; css.href = './game/shelf.css' + v;
@@ -2300,7 +2322,7 @@ function sentSummary(payload) {
   if (payload.type === 'checkin') return '菜谱打卡 · ' + payload.mealsChecked.length + ' 餐';
   if (payload.type === 'feedback') return '建议 · ' + payload.message;
   const feeling = GUT_SHORT[payload.gutFeeling] || payload.gutFeeling;
-  return [payload.gutLogs.length ? feeling : '', payload.hasImage ? '照片' : '',
+  return [payload.gutLogs.length ? feeling : '', payload.hasImage ? payload.imageCount + ' 张照片' : '',
     payload.message].filter(Boolean).join(' · ');
 }
 async function sendForReply(payload) {
@@ -2376,7 +2398,9 @@ async function withBusy(btn, fn) {
 
 async function sendDiaryChat() {
   const text = (document.getElementById('diaryInput').value || '').trim();
-  if (!text && !state.gutLogs.length && !diaryImage) { showToast('先写两句今天吃了啥、拍张照或点个肠胃体感吧～'); return; }
+  if (diarySending || preparingPhotos) return;
+  const photos = diaryPhotos.map(photo => photo.dataUrl);
+  if (!text && !state.gutLogs.length && !photos.length) { showToast('先写两句今天吃了啥、拍张照或点个肠胃体感吧～'); return; }
   const payload = {
     type: 'diary_chat',
     date: TODAY_KEY,
@@ -2384,17 +2408,31 @@ async function sendDiaryChat() {
     gutFeeling: state.gut || '未填',
     gutLogs: gutLogsPayload(),
     morningWeightKg: null,
-    message: text || (diaryImage ? '（发了一张照片，请帮我识别：算热量蛋白 / 看配料表能不能吃）' : '（仅记录了肠胃体感）'),
-    hasImage: !!diaryImage
+    message: text || (photos.length ? `（发了 ${photos.length} 张照片，请帮我识别：算热量蛋白 / 看配料表能不能吃）` : '（仅记录了肠胃体感）'),
+    hasImage: photos.length > 0,
+    imageCount: photos.length,
+    imageBase64: photos[0] || null,
+    imagesBase64: photos
   };
-  if (diaryImage) payload.imageBase64 = diaryImage.dataUrl;
+  if (photos.length && new Blob([JSON.stringify(payload)]).size > PHOTO_BODY_LIMIT) {
+    showToast('图文内容太长了，缩短文字或分两次发送吧～');
+    return;
+  }
   const sentGutId = gutSendId;
-  const res = await withBusy(document.getElementById('sendBtn'), () => sendForReply(payload));
+  diarySending = true;
+  renderPhotos();
+  let res;
+  try {
+    res = await withBusy(document.getElementById('sendBtn'), () => sendForReply(payload));
+    if (res?.ok) diaryPhotos.length = 0;
+  } finally {
+    diarySending = false;
+    renderPhotos();
+  }
   if (!res) return;
   if (res.ok) {
     const input = document.getElementById('diaryInput');
     if (input.value.trim() === text) input.value = '';
-    if (diaryImage && diaryImage.dataUrl === payload.imageBase64) { diaryImage = null; renderPhoto(); }
     if (gutSendId === sentGutId) { gutSendId = null; renderGutSend(); }
   } else if (res.reason === 'no_url') {
     showToast('请先绑定互动通道，或点复制发微信');
@@ -2451,7 +2489,7 @@ async function submitFeedback() {
   const text = (document.getElementById('fbText').value || '').trim();
   const tags = Array.from(selectedFbTags);
   if (!text && !tags.length) { showToast('先选标签或写两句建议吧～'); return; }
-  const res = await sendForReply({ type: 'feedback', date: TODAY_KEY, appVersion: '4.1', tags, message: text || tags.join('、') });
+  const res = await sendForReply({ type: 'feedback', date: TODAY_KEY, appVersion: '4.1.1', tags, message: text || tags.join('、') });
   if (res.ok) {
     document.getElementById('fbText').value = '';
     selectedFbTags.clear();
@@ -2481,7 +2519,7 @@ function legacyCopy(t) {
 }
 function copyDiary() {
   const text = (document.getElementById('diaryInput').value || '').trim();
-  copyText(`📅 ${TODAY_KEY} ${state.workout ? '🔥运动日' : ''}\n🌿 肠胃时间轴：${gutLogsText()}\n🍽️ 今日饮食/问题：${text}${diaryImage ? '\n📷（另附一张照片，微信里单独发给你）' : ''}`);
+  copyText(`📅 ${TODAY_KEY} ${state.workout ? '🔥运动日' : ''}\n🌿 肠胃时间轴：${gutLogsText()}\n🍽️ 今日饮食/问题：${text}${diaryPhotos.length ? '\n📷（另附 ' + diaryPhotos.length + ' 张照片，微信里单独发给你）' : ''}`);
   showToast('已复制，可粘贴发微信');
 }
 function copyFeedback() {
@@ -2571,13 +2609,10 @@ function renderGut() {
 }
 
 // ───────── 拍照上传压缩 ─────────
-const PHOTO_MAX_EDGE = 800, PHOTO_QUALITY = 0.72;
-let diaryImage = null;
-function fmtBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
-function dataUrlBytes(u) {
-  const b = (u.split(',')[1] || '');
-  return Math.round(b.length * 3 / 4) - (b.endsWith('==') ? 2 : b.endsWith('=') ? 1 : 0);
-}
+const PHOTO_LIMIT = 4, PHOTO_BODY_LIMIT = 350000;
+const diaryPhotos = [];
+let preparingPhotos = false, diarySending = false;
+
 function loadImageFile(file) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -2587,49 +2622,130 @@ function loadImageFile(file) {
     img.src = url;
   });
 }
-async function compressImage(file) {
+async function compressImage(file, single, maxLength) {
   const img = await loadImageFile(file);
-  const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
-  if (!w0 || !h0) throw new Error('empty');
-  const s = Math.min(1, PHOTO_MAX_EDGE / Math.max(w0, h0));
-  const w = Math.max(1, Math.round(w0 * s)), h = Math.max(1, Math.round(h0 * s));
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
-  const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, w, h);
-  let q = PHOTO_QUALITY;
-  let dataUrl = cv.toDataURL('image/jpeg', q);
-  while (dataUrlBytes(dataUrl) > 160 * 1024 && q > 0.5) { q = +(q - 0.08).toFixed(2); dataUrl = cv.toDataURL('image/jpeg', q); }
-  return { dataUrl, bytes: dataUrlBytes(dataUrl), w, h, origBytes: file.size || 0, quality: q };
-}
-async function onPhotoPicked(input) {
-  const file = input.files && input.files[0];
-  input.value = '';
-  if (!file) return;
-  if (file.type && !/^image\//.test(file.type)) { showToast('只支持图片哦～'); return; }
-  const pv = document.getElementById('photoPreview');
-  pv.classList.add('show');
-  document.getElementById('photoTitle').textContent = '正在压缩…';
-  document.getElementById('photoMeta').textContent = '原图 ' + fmtBytes(file.size || 0);
+  const w = img.naturalWidth, h = img.naturalHeight;
+  if (!w || !h) throw new Error('empty');
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  let scale = Math.min(1, (single ? 960 : 780) / Math.max(w, h));
   try {
-    diaryImage = await compressImage(file);
-    renderPhoto(); haptic();
-  } catch (e) {
-    diaryImage = null; renderPhoto();
-    showToast('这张图读不出来，换一张试试（可在相册里选 JPG）');
+    // 先降质量，再按实测长度缩小尺寸，避免高细节照片超过预算。
+    for (let pass = 0; pass < 5; pass++) {
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      let url;
+      for (const quality of (single ? [0.72, 0.64, 0.56] : [0.64, 0.56, 0.48])) {
+        url = canvas.toDataURL('image/jpeg', quality);
+        if (!url.startsWith('data:image/jpeg;base64,')) throw new Error('encode');
+        if (url.length <= maxLength) return url;
+      }
+      scale *= 0.92 * Math.sqrt(maxLength / url.length);
+    }
+    throw new Error('size');
+  } finally {
+    canvas.width = canvas.height = 0;
+    img.removeAttribute('src');
   }
 }
-function renderPhoto() {
-  const pv = document.getElementById('photoPreview');
-  if (!diaryImage) { pv.classList.remove('show'); document.getElementById('photoThumb').removeAttribute('src'); return; }
-  pv.classList.add('show');
-  document.getElementById('photoThumb').src = diaryImage.dataUrl;
-  document.getElementById('photoTitle').textContent = '已压缩，随消息一起发给 AI';
-  document.getElementById('photoMeta').innerHTML = `<b>${fmtBytes(diaryImage.bytes)}</b> · ${diaryImage.w}×${diaryImage.h}` + (diaryImage.origBytes ? `（原图 ${fmtBytes(diaryImage.origBytes)}）` : '');
+
+function onPhotoPicked(input) {
+  const files = Array.from(input.files).filter(file => !file.type || file.type.startsWith('image/'));
+  if (files.length !== input.files.length) showToast('只支持图片哦～');
+  input.value = '';
+  if (diarySending || !files.length) return;
+  const available = PHOTO_LIMIT - diaryPhotos.length;
+  if (files.length > available) showToast('最多发 4 张图片哦～已保留前 4 张');
+  for (const file of files.slice(0, available)) diaryPhotos.push({ file });
+  haptic();
+  preparePhotos();
 }
-function clearPhoto() { diaryImage = null; renderPhoto(); haptic(); }
+
+// 串行解码，减少手机内存占用。每轮重新检查队列，允许处理中追加、移除和清空。
+async function preparePhotos() {
+  if (preparingPhotos) { renderPhotos(); return; }
+  preparingPhotos = true;
+  try {
+    while (diaryPhotos.length) {
+      const single = diaryPhotos.length === 1;
+      // DataURL 已包含 Base64 膨胀，旧字段还会重复首图，另留 10 KB 给文字和其他字段。
+      const maxLength = Math.floor((PHOTO_BODY_LIMIT - 10000) / (diaryPhotos.length + 1));
+      const photo = diaryPhotos.find(p => !p.dataUrl || p.single !== single || p.dataUrl.length > maxLength);
+      if (!photo) break;
+      renderPhotos();
+      try {
+        photo.dataUrl = await compressImage(photo.file, single, maxLength);
+        photo.single = single;
+      } catch {
+        const index = diaryPhotos.indexOf(photo);
+        if (index >= 0) {
+          diaryPhotos.splice(index, 1);
+          showToast(`第 ${index + 1} 张图读不出来，换一张 JPG 试试吧～`);
+        }
+      }
+    }
+  } finally {
+    preparingPhotos = false;
+    renderPhotos();
+  }
+}
+
+function clearPhotos() {
+  diaryPhotos.length = 0;
+  renderPhotos();
+  haptic();
+}
+
+function renderPhotos() {
+  const count = diaryPhotos.length;
+  const full = count === PHOTO_LIMIT;
+  const input = document.getElementById('photoInput');
+  input.value = '';
+  input.disabled = full || diarySending;
+  input.closest('label').classList.toggle('full', full);
+  const label = document.getElementById('photoLabel');
+  if (!label.dataset.initial) label.dataset.initial = label.textContent;
+  label.textContent = full ? '已选满 4 张' : count ? `＋ 继续加图（已选 ${count}/4）` : label.dataset.initial;
+  document.getElementById('photoPreview').hidden = !count;
+  document.getElementById('photoCount').textContent = `📷 已选 ${count} / 4 张图片`;
+  document.getElementById('photoStatus').textContent = diarySending ? '正在发送…' : preparingPhotos ? '正在处理图片…' : '';
+  document.getElementById('photoClear').disabled = diarySending;
+  document.getElementById('sendBtn').disabled = document.querySelector('#gutSend button').disabled = preparingPhotos || diarySending;
+  const grid = document.getElementById('photoGrid');
+  grid.replaceChildren();
+  diaryPhotos.forEach((photo, index) => {
+    const tile = document.createElement('div');
+    tile.className = 'photo-tile';
+    if (photo.dataUrl) {
+      const img = new Image();
+      img.alt = `待发送的第 ${index + 1} 张图片`;
+      img.src = photo.dataUrl;
+      tile.append(img);
+    }
+    const number = document.createElement('span');
+    number.className = 'photo-number';
+    number.textContent = index + 1;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'photo-remove';
+    const cross = document.createElement('span');
+    cross.textContent = '×';
+    remove.append(cross);
+    remove.disabled = diarySending;
+    remove.setAttribute('aria-label', `移除第 ${index + 1} 张图片`);
+    remove.onclick = () => {
+      diaryPhotos.splice(index, 1);
+      haptic();
+      preparePhotos();
+    };
+    tile.append(number, remove);
+    grid.append(tile);
+  });
+}
 
 // ───────── 杭州余杭实时天气 × 抖音原版水豚噜噜图库 ─────────
 const WEATHER_KEY = 'xiaoshiguang_weather_yuhang';

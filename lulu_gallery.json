@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-20",
   "sunny": [
     {
       "file": "./assets/lulu/lulu_01.jpg",
@@ -56,6 +56,10 @@
     {
       "file": "./assets/lulu/lulu_26.jpg",
       "caption": "海边椰树荡秋千的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_29.jpg",
+      "caption": "对着小风扇张嘴大笑的噜噜"
     }
   ],
   "cozy": [

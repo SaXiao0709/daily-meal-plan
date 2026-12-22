@@ -57,3 +57,7 @@ git diff --cached --stat
 自动提醒在开启开关、有通道且页面可见时触发，每个预计经前窗口一次。看板高亮经期前两天、预计经前窗口及今天或昨天的主动提醒。来潮超出预期后等待实际记录，不生成虚构的新周期。以经期开始日为第 1 天，按下次来潮前 14 天估算排卵日，展示前 3 天至后 1 天。仅作关怀参考。
 
 阶段和症状说明参考 [NHS 周期与排卵](https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/)、[NHS 经前症状](https://www.nhs.uk/conditions/pre-menstrual-syndrome/)、[Cleveland Clinic 周期阶段](https://my.clevelandclinic.org/health/body/10132-menstrual-cycle) 与[周期和肠胃症状综述](https://pubmed.ncbi.nlm.nih.gov/25788484/)。食材选择参考 [Monash 低 FODMAP 食物清单](https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/)。
+
+## 旅行问答 · v4.2
+
+私有目录中可选的 `travel_inbox.json`（权限 600）保存旅行问答回复数组 `replies`。文件不存在时继续兼容旧收件箱。接收端处理 `type=travel_chat` 时，先用 `tools/travel_inbox.mjs` 校验字段并按 `questionId` 严格去重防重投，仅把脱敏旅行需求（绝不带健康记录、餐食、体感、经期或真实身份）经由噜噜转交生活旅行规划师，定稿后通过 `node tools/travel_inbox.mjs record` 写入本地 `travel_inbox.json`，再运行 `node tools/publish_inbox.mjs` 加密合并至 `agent_inbox.enc.json`（`travelReplies` 字段）。不写入 `agent_inbox.json`、`health_log.jsonl` 或丈夫看板 `husband/data.enc.json`。

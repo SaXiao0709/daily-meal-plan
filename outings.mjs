@@ -1,4 +1,4 @@
-import { forecast, advice, mode, preferred, summary, shortDate, drive, rank, todayCN, weekendDates, strenuous } from './weekend.mjs';
+import { windowFor, forecast, advice, mode, preferred, summary, shortDate, drive, rank, todayCN, weekendDates, strenuous } from './weekend.mjs';
 
 const el = id => document.getElementById(id);
 const panel = el('panel-weekend');
@@ -68,6 +68,20 @@ function card(s) {
   </article>`;
 }
 
+function renderPlan(candidates, spots) {
+  const saved = spots.filter(s => wishes[wishId(s.id)]);
+  const stops = candidates.slice(0, 2).map((s, i) =>
+    `<button type="button" data-stop="${esc(s.id)}"><small>${i ? '备选' : '下一站'} · 自驾 ${esc(s.minutes)} 分</small>${esc(s.name)} ›</button>`
+  ).join('');
+  el('tripPlan').innerHTML = `
+    <div class="plan-head"><h2>双人周末 · ${shortDate(day.date)}</h2>
+      <button type="button" data-cat="${activeCat === 'wishes' ? 'pick' : 'wishes'}">${activeCat === 'wishes' ? '回到精选' : '当天心愿 · ' + saved.length} ›</button>
+    </div>
+    ${stops ? `<div class="stops">${stops}</div>` : '<button type="button" data-cat="all">暂无合适推荐，查看全部去处 ›</button>'}
+    <p>${windowFor(day)}${candidates.length === 1 ? ' · 暂无备选' : ''}</p>
+    <p class="budget">双人预算待确认 · 暂无票价和往返交通费</p>`;
+}
+
 function render() {
   if (!day || !panel) return;
   const wMode = mode(day);
@@ -85,6 +99,7 @@ function render() {
   ).join('');
 
   if (!catalog) {
+    el('tripPlan').textContent = '暂无行程与预算信息，请重新加载去处清单。';
     el('tripNext').hidden = true;
     el('tripList').innerHTML = '<div class="wk-empty">暂时读不到周末去处清单。<br/><button class="wk-retry" id="tripRetry" type="button">重新加载</button></div>';
     return;
@@ -109,7 +124,11 @@ function render() {
     list = activeCat === 'all' ? spots : spots.filter(s => s.type === activeCat);
   }
 
-  el('tripList').innerHTML = list.map(card).join('') || '<div class="wk-empty">这一天该分类暂无匹配去处，换个分类或日期看看吧。</div>';
+  if (activeCat === 'wishes') list = spots.filter(s => wishes[wishId(s.id)]);
+  renderPlan(activeCat === 'pick' ? list : candidates, spots);
+  el('tripList').innerHTML = activeCat === 'wishes' && !list.length
+    ? '<div class="wk-empty">当天暂无可展示的心愿。<br><button class="wk-retry" type="button" data-cat="pick">去看精选</button></div>'
+    : list.map(card).join('') || '<div class="wk-empty">这一天该分类暂无匹配去处，换个分类或日期看看吧。</div>';
   el('tripFoot').textContent = `杭州余杭 · Open-Meteo · ${weather.status} · 清单更新于 ${catalog.updated}。车程为距家估算，出发前复核路况与开放情况；随车零食按无麸质 × 低 FODMAP × 无牛奶搭配（约 300 kcal）。`;
 }
 
@@ -182,9 +201,22 @@ if (panel) {
     if (!b) return;
     if (b.id === 'tripRetry') return refresh();
     if (!day) return;
+    if (b.dataset.stop) {
+      activeCat = 'pick';
+      render();
+      const target = Array.from(panel.querySelectorAll('[data-wish]')).find(x => x.dataset.wish === b.dataset.stop);
+      target?.closest('article').scrollIntoView({block:'start'});
+      return;
+    }
     if (b.dataset.wish) return wish(b.dataset.wish);
     if (b.dataset.day != null) { dateSelected = true; day = weather.days[b.dataset.day]; page = 0; render(); return; }
-    if (b.dataset.cat != null) { activeCat = b.dataset.cat; page = 0; render(); return; }
+    if (b.dataset.cat != null) {
+      activeCat = b.dataset.cat;
+      page = 0;
+      render();
+      if (activeCat === 'wishes') el('tripList').scrollIntoView({block:'start'});
+      return;
+    }
     if (b.id === 'tripRest') { rest = !rest; page = 0; render(); return; }
     if (b.id === 'tripNext') { page += 1; render(); return; }
   });

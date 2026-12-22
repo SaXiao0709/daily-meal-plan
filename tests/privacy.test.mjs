@@ -23,7 +23,7 @@ test('public tree excludes private originals, credentials and personal cycle exa
     /https:\/\/[^/\s"']+\/(?:[^/\s"']+\/)*(?:webhook|hook)\/[A-Za-z0-9_-]{12,}/
   ];
   for (const file of files(root)) {
-    assert(!/\/(?:keys|agent_inbox|menstrual_cycle|health_log|weekend_detail|weekend_wishes)\.jsonl?$/.test(file),file);
+    assert(!/\/(?:keys|agent_inbox|menstrual_cycle|health_log|weekend_detail|weekend_wishes|travel_inbox)\.jsonl?$/.test(file),file);
     if (!/\.(?:html|m?js|json|css|md|svg)$/.test(file)) continue;
     const content = readFileSync(file,'utf8');
     if (file.endsWith('.enc.json')) {

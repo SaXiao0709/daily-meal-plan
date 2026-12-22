@@ -1,4 +1,5 @@
 import { readCycle } from './cycle.mjs';
+import { readTravelInbox } from './travel_inbox.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { cli, localDir, root, parse, readKeys, publish } from './crypto.mjs';
@@ -9,5 +10,7 @@ await cli('node tools/publish_inbox.mjs  从 ~/.local/share/tianshiyun/agent_inb
   if (!Array.isArray(data?.messages)) throw new Error('助手回复需要 messages 数组');
   const cycleData = await readCycle();
   if (cycleData) data.cycleData = cycleData;
+  const travelReplies = await readTravelInbox();
+  if (travelReplies?.length) data.travelReplies = travelReplies;
   await publish(join(root, 'agent_inbox.enc.json'), data, (await readKeys()).inboxKey, 'raw');
 });

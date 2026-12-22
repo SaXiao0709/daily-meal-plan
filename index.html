@@ -1092,7 +1092,7 @@
   .game-loading strong { font-size: 16px; color: var(--ink); }
   .game-loading p { font-size: 12.5px; color: var(--ink-3); }
 
-  /* ───────── 底部固定毛玻璃 6-Tab 主导航 ───────── */
+  /* ───────── 底部固定毛玻璃 5-Tab 主导航 ───────── */
   .tabbar {
     position: fixed;
     left: 50%;
@@ -1107,7 +1107,7 @@
     backdrop-filter: saturate(180%) blur(22px);
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
     z-index: 95;
   }
@@ -1242,9 +1242,38 @@
     .gut-btn { font-size: 10.5px; }
     .top-pill { padding: 0 8px; font-size: 11px; }
   }
+  html { scroll-padding:calc(var(--topbar-h) + var(--safe-t) + 12px) 0 calc(var(--tabbar-h) + var(--safe-b) + 14px); }
+  .tab-btn { font-size:12px }
+  .quick-log { padding-block:10px 4px }
+  .quick-log .soft-link:disabled { opacity:.55 }
+  .quick-log .box-head { margin-bottom:8px }
+  .soft-link,.links button,.health-row,.plan button { min-height:44px; font-size:13px; font-weight:600; color:var(--brand-deep) }
+  .soft-link { display:flex; align-items:center; gap:6px; padding:0 12px; border-radius:var(--radius-pill); background:var(--brand-soft) }
+  .links,.health-row,.plan-head { display:flex; justify-content:space-between; align-items:center; gap:6px }
+  .health-row { width:100%; border-bottom:1px solid var(--border); color:var(--ink-2) }
+  .health-row span { color:var(--brand-deep) }
+  #foodHead .seg-control { grid-template-columns:repeat(4,1fr) }
+  #foodHead button { height:44px; font-size:13px }
+  #foodHead [aria-pressed=true] { background:var(--card); box-shadow:var(--shadow-card); color:var(--ink) }
+  .plan { margin-top:12px; padding-block:8px 14px; font-size:13px; color:var(--ink-2); overflow-wrap:anywhere }
+  .plan h2 { font-size:16px; color:var(--ink) }
+  .plan p { margin-top:5px }
+  .plan .budget { padding-top:9px; margin-top:10px; border-top:1px solid var(--border); font-size:12px }
+  .plan .stops { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  .plan .stops button { background:var(--surface-2); border-radius:12px; padding:10px; text-align:left; color:var(--ink) }
+  .plan small { display:block; font-size:11px; color:var(--brand-deep); margin-bottom:3px }
+  :focus-visible { outline:2px solid var(--brand-deep); outline-offset:2px }
+  @media(max-width:359px) {
+    .brand-ver { display:none }
+    .quick-log .soft-link { padding:0 8px }
+    .quick-log h2 { font-size:14px }
+    .tab-btn { font-size:11px }
+  }
 </style>
 <link rel="stylesheet" href="./cycle.css?v=4.1.1" />
 <script type="module" src="./cycle-ui.mjs?v=4.1.1"></script>
+<link rel="stylesheet" href="./travel.css?v=4.2.0">
+<script type="module" src="./travel.mjs?v=4.2.0"></script>
 </head>
 <body>
   <!-- SVG 图标精灵 -->
@@ -1313,10 +1342,11 @@
     <section class="panel active" id="panel-today">
       <div class="page-head">
         <div class="page-head-row">
-          <h1 class="page-title">今日照料</h1>
+          <h1 class="page-title">今天</h1>
           <span class="page-date num" id="todayHeaderDate"></span>
         </div>
-        <p class="page-sub">记录饮食体感 · 查看今日餐单与顾问回复</p>
+        <p class="page-sub">看看天气，安排好今天的三餐</p>
+        <button class="travel-link" type="button">问旅行规划师 ↗</button>
       </div>
 
       <!-- 温暖陪伴横幅（仅在今日页舒展展示） -->
@@ -1343,15 +1373,31 @@
         </div>
       </div>
 
-      <button id="cycleBanner" type="button" onclick="switchTab('cycle')">
-        <span aria-hidden="true">🌙</span><span id="cycleBrief">周期小档案 · 记录第一次经期</span>
-        <span aria-hidden="true">›</span>
-      </button>
+      <div class="box quick-log" id="quickLog">
+        <div class="box-head">
+          <h2>肠胃感觉怎么样？</h2>
+          <button class="soft-link" type="button" onclick="document.getElementById('photoInput').click()"><svg class="i"><use href="#i-camera"/></svg>拍餐食</button>
+        </div>
+        <div class="gut-opts" id="gutOpts">
+          <button class="gut-btn" type="button" data-val="很舒服" onclick="addGut('很舒服', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#ECF8F1" stroke="none"/><path d="M11 14c.6-1 1.8-1 2.4 0M18.6 14c.6-1 1.8-1 2.4 0M11.5 18.5c2.4 2.8 6.6 2.8 9 0"/></svg>很舒服</button>
+          <button class="gut-btn" type="button" data-val="轻微胀气" onclick="addGut('轻微胀气', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FFF7E6" stroke="none"/><circle cx="12.2" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="19.8" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M12 19.5h8"/></svg>轻微胀气</button>
+          <button class="gut-btn warn" type="button" data-val="胃顶着难受" onclick="addGut('胃顶着难受', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FDF0F0" stroke="none"/><path d="M10.5 12.5l2.8 1.5-2.8 1.5M21.5 12.5l-2.8 1.5 2.8 1.5M12 20.5c2.2-2 5.8-2 8 0"/></svg>胃顶难受</button>
+          <button class="gut-btn warn" type="button" data-val="肠胃不适" onclick="addGut('肠胃不适', this)">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FDF0F0" stroke="none"/><path d="M16 16.2c0-.8.8-1.2 1.4-.8.9.6.6 2-.4 2.4-1.5.6-3-.6-2.8-2.2.3-2 2.6-2.8 4.3-1.8 2 1.2 2 4 .4 5.4-2 1.8-5.4 1.2-6.6-1.2-1.3-2.6.2-5.8 3-6.6"/></svg>肠胃不适</button>
+        </div>
+        <div class="links">
+          <button type="button" onclick="jumpTo('diaryBox')">写饮食记录 ›</button>
+          <button type="button" onclick="jumpTo('inboxBox')">看顾问回复 ›</button>
+        </div>
+      </div>
 
       <!-- 模块 1 · 今日餐单速览卡 -->
       <div class="box" id="todayBriefCard">
         <div class="box-head">
-          <h2><span class="h-ico"><svg class="i"><use href="#i-bowl"/></svg></span>今日餐单</h2>
+          <h2><span class="h-ico"><svg class="i"><use href="#i-bowl"/></svg></span>今天吃什么</h2>
           <span class="meta-pill brand num" id="todayTrick">加载中…</span>
         </div>
         <div class="target-strip">
@@ -1374,28 +1420,23 @@
           <button type="button" onclick="openSnacksTab()">挑零食 →</button>
         </div>
         <button class="brief-cta" type="button" onclick="switchTab('recipes')">
-          <span>查看完整 7 天菜谱 / 买菜换菜</span>
+          <span>看一周餐单 · 买菜换菜</span>
           <svg class="i" style="width:15px;height:15px"><use href="#i-arrow"/></svg>
         </button>
       </div>
 
+      <button id="cycleBanner" type="button" onclick="switchTab('cycle')">
+        <span aria-hidden="true">🌙</span><span id="cycleBrief">周期小档案 · 记录第一次经期</span>
+        <span aria-hidden="true">›</span>
+      </button>
+
       <!-- 模块 2 · 今日体感打卡 & 饮食拍照记录 -->
-      <div class="box">
+      <div class="box" id="diaryBox">
         <div class="box-head">
-          <h2><span class="h-ico"><svg class="i"><use href="#i-pen"/></svg></span>体感打卡 &amp; 饮食记录</h2>
+          <h2><span class="h-ico"><svg class="i"><use href="#i-pen"/></svg></span>体感与饮食记录</h2>
           <span class="meta-pill num" id="todayDateLbl"></span>
         </div>
-        <div class="field-label">今日肠胃体感 · 随时点，自动记下时间</div>
-        <div class="gut-opts" id="gutOpts">
-          <button class="gut-btn" type="button" data-val="很舒服" onclick="addGut('很舒服', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#ECF8F1" stroke="none"/><path d="M11 14c.6-1 1.8-1 2.4 0M18.6 14c.6-1 1.8-1 2.4 0M11.5 18.5c2.4 2.8 6.6 2.8 9 0"/></svg>很舒服</button>
-          <button class="gut-btn" type="button" data-val="轻微胀气" onclick="addGut('轻微胀气', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FFF7E6" stroke="none"/><circle cx="12.2" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="19.8" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M12 19.5h8"/></svg>轻微胀气</button>
-          <button class="gut-btn warn" type="button" data-val="胃顶着难受" onclick="addGut('胃顶着难受', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FDF0F0" stroke="none"/><path d="M10.5 12.5l2.8 1.5-2.8 1.5M21.5 12.5l-2.8 1.5 2.8 1.5M12 20.5c2.2-2 5.8-2 8 0"/></svg>胃顶难受</button>
-          <button class="gut-btn warn" type="button" data-val="肠胃不适" onclick="addGut('肠胃不适', this)">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12.5" fill="#FDF0F0" stroke="none"/><path d="M16 16.2c0-.8.8-1.2 1.4-.8.9.6.6 2-.4 2.4-1.5.6-3-.6-2.8-2.2.3-2 2.6-2.8 4.3-1.8 2 1.2 2 4 .4 5.4-2 1.8-5.4 1.2-6.6-1.2-1.3-2.6.2-5.8 3-6.6"/></svg>肠胃不适</button>
-        </div>
+
         <div class="gut-tl-head"><span class="field-label">今日肠胃时间轴</span><span class="num" id="gutTlCount"></span></div>
         <div class="gut-tl" id="gutTimeline"></div>
         <div class="gut-send" id="gutSend" hidden>
@@ -1454,13 +1495,23 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 食谱 ==================== -->
-    <section class="panel" id="panel-cycle" aria-label="周期与激素小档案">
+    <!-- 健康 -->
+    <section class="panel" id="panel-cycle" aria-label="健康">
       <div class="page-head">
-        <div class="page-head-row"><h1 class="page-title">🌙 周期与激素小档案</h1><span class="page-date num" id="cycleDate"></span></div>
-        <p class="page-sub">每一种心情都值得被听见。今天也站在你这边。</p>
+        <div class="page-head-row"><h1 class="page-title">健康</h1><span class="page-date num" id="cycleDate"></span></div>
+        <p class="page-sub">体感与饮食 · 周期档案与趋势示意</p>
+      </div>
+      <div class="box">
+        <h2>今天的记录</h2>
+        <button class="health-row" type="button" onclick="jumpTo('quickLog')">肠胃体感<span id="healthGut"></span></button>
+        <button class="health-row" type="button" onclick="jumpTo('todayBriefCard')">饮食打卡<span id="healthMeals">等待餐单 ›</span></button>
+        <div class="links">
+          <button type="button" onclick="jumpTo('diaryBox')">饮食日记 ›</button>
+          <button type="button" onclick="jumpTo('inboxBox')">顾问回复 ›</button>
+        </div>
       </div>
       <div class="box" id="cycleHero">
+        <h2>🌙 周期小档案</h2>
         <div id="cycleNow" aria-live="polite"></div>
         <button id="cyclePunch" class="cy-primary" type="button">🩸 今天大姨妈来了</button>
         <details id="cycleEditor">
@@ -1506,17 +1557,18 @@
       <div class="box" id="cycleFood"></div>
     </section>
 
+    <div id="foodHead" hidden>
+      <div class="page-head"><h1 class="page-title">好吃的</h1>
+        <p class="page-sub" id="foodHint"></p>
+      </div>
+      <div class="seg-control" role="group" aria-label="餐单与速查">
+        <button type="button" class="seg-btn" onclick="openFood('recipes',0)">周餐单</button>
+        <button type="button" class="seg-btn" onclick="openFood('recipes',1)">买菜</button>
+        <button type="button" class="seg-btn" onclick="openFood('scanner',0)">食材速查</button>
+        <button type="button" class="seg-btn" onclick="openFood('scanner',1)">零食</button>
+      </div>
+    </div>
     <section class="panel" id="panel-recipes">
-      <div class="page-head">
-        <h1 class="page-title">厨房食谱</h1>
-        <p class="page-sub">夫妻省心一荤一素 · 按实际买菜实时生谱</p>
-      </div>
-
-      <div class="seg-control" id="recipesSeg" data-active="0" role="tablist" aria-label="食谱子视图">
-        <i class="seg-thumb" aria-hidden="true"></i>
-        <button class="seg-btn active" type="button" role="tab" aria-selected="true" onclick="switchSubTab('recipes', 0)">本周 7 天菜谱</button>
-        <button class="seg-btn" type="button" role="tab" aria-selected="false" onclick="switchSubTab('recipes', 1)">买菜实时生谱</button>
-      </div>
 
       <!-- 子视图 2A: 本周 7 天菜谱 -->
       <div class="subpanel active" id="sub-week">
@@ -1578,18 +1630,8 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 扫雷 ==================== -->
+    <!-- 好吃的 · 速查 -->
     <section class="panel" id="panel-scanner">
-      <div class="page-head">
-        <h1 class="page-title">安心扫雷</h1>
-        <p class="page-sub">无麸质 · 低 FODMAP · 无牛奶 三重红绿灯速查</p>
-      </div>
-
-      <div class="seg-control" id="scannerSeg" data-active="0" role="tablist" aria-label="扫雷子视图">
-        <i class="seg-thumb" aria-hidden="true"></i>
-        <button class="seg-btn active" type="button" role="tab" aria-selected="true" onclick="switchSubTab('scanner', 0)">食材红绿灯速查</button>
-        <button class="seg-btn" type="button" role="tab" aria-selected="false" onclick="switchSubTab('scanner', 1)">山姆安全零食</button>
-      </div>
 
       <!-- 子视图 3A: 食材红绿灯速查 -->
       <div class="subpanel active" id="sub-radar">
@@ -1620,12 +1662,13 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: 周末 ==================== -->
+    <!-- 去玩 -->
     <section class="panel" id="panel-weekend">
       <div class="page-head">
-        <h1 class="page-title">周末去哪</h1>
-        <p class="page-sub">距家 2 小时自驾圈 · 晴雨智能推荐与心愿单</p>
+        <h1 class="page-title">去玩</h1>
+        <p class="page-sub">选个周末，把想去的地方放进心愿单</p>
       </div>
+      <button class="travel-link travel-card" type="button"><img src="./assets/lulu/lulu_12.jpg" alt=""><span>问旅行规划师<small>想去哪儿？写下你的问题…</small></span><b>↗</b></button>
       <div class="wk-days" id="tripDays"></div>
       <div class="wk-weather-bar" id="tripWeatherBar">
         <p class="wk-advice-txt" id="tripAdvice" aria-live="polite">噜噜正在看余杭周末天气，先看看轻松好去处吧。</p>
@@ -1634,6 +1677,7 @@
           <button class="wk-next-btn" id="tripNext" type="button">换一批 ↻</button>
         </div>
       </div>
+      <div class="box plan" id="tripPlan"></div>
       <div class="wk-cats" id="tripTypes"></div>
       <div id="tripList" aria-live="polite"><div class="wk-empty">正在准备周末提案…</div></div>
       <p class="wk-foot" id="tripFoot"></p>
@@ -1657,31 +1701,27 @@
     <span id="toastTxt"></span>
   </div>
 
-  <!-- 底部固定毛玻璃 6-Tab 导航 -->
+  <!-- 底部固定毛玻璃 5-Tab 导航 -->
   <nav class="tabbar" aria-label="主导航">
     <button class="tab-btn active" type="button" data-tab="today" onclick="switchTab('today')">
       <span class="tab-ico"><svg class="i"><use href="#i-home"/></svg></span>
-      <span>今日</span>
-    </button>
-    <button class="tab-btn" type="button" data-tab="cycle" onclick="switchTab('cycle')">
-      <span class="tab-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><path d="M17 3v6m-3-3h6"/></svg></span>
-      <span>周期</span>
-    </button>
-    <button class="tab-btn" type="button" data-tab="recipes" onclick="switchTab('recipes')">
-      <span class="tab-ico"><svg class="i"><use href="#i-bowl"/></svg></span>
-      <span>食谱</span>
-    </button>
-    <button class="tab-btn" type="button" data-tab="scanner" onclick="switchTab('scanner')">
-      <span class="tab-ico"><svg class="i"><use href="#i-shield"/></svg></span>
-      <span>扫雷</span>
+      <span>今天</span>
     </button>
     <button class="tab-btn" type="button" data-tab="weekend" onclick="switchTab('weekend')">
       <span class="tab-ico"><svg class="i"><use href="#i-leaf"/></svg></span>
-      <span>周末</span>
+      <span>去玩</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="recipes" onclick="switchTab('recipes')">
+      <span class="tab-ico"><svg class="i"><use href="#i-bowl"/></svg></span>
+      <span>好吃的</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="cycle" onclick="switchTab('cycle')">
+      <span class="tab-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><path d="M17 3v6m-3-3h6"/></svg></span>
+      <span>健康</span>
     </button>
     <button class="tab-btn" type="button" data-tab="game" onclick="switchTab('game')">
       <span class="tab-ico"><svg class="i"><use href="#i-shelf"/></svg></span>
-      <span>消消乐</span>
+      <span>放松一下</span>
     </button>
   </nav>
 
@@ -1727,6 +1767,18 @@
     </div>
   </div>
 
+<dialog id="travel" aria-labelledby="tripHeading">
+  <header><img src="./assets/lulu/lulu_12.jpg" alt=""><strong id="tripHeading">问旅行规划师</strong><button type="button" id="trClose" aria-label="关闭">×</button></header>
+    <div class="trTools"><select id="trThread" aria-label="旅行对话"></select><button id="trNew">新对话</button><button id="trRefresh">刷新</button></div>
+  <div id="trScroll">
+    <p>生活旅行规划师提供建议，噜噜统一回复。只分享你同意的旅行需求，不代订或付款。</p>
+    <div id="trLog"></div>
+    <div id="trIdeas"><button>周末去哪玩？</button><button>查酒店和门票</button><button>行程轻松点</button></div>
+  </div>
+  <footer><small id="trStatus" role="status"></small>
+    <div><textarea rows="2" id="trText" maxlength="800" spellcheck="false" autocomplete="off" aria-label="旅行问题" placeholder="直接问，也可以接着补充…"></textarea><button id="trSend">发送</button></div>
+  </footer>
+</dialog>
 <script src="./unlock.js?v=4.1.1"></script>
 <script>
 // 使用本地日期（而非 UTC），避免国内早上 8 点前日期错位
@@ -1844,6 +1896,7 @@ async function pasteUnlock() {
       return;
     }
     input.blur();
+    window.dispatchEvent(new Event('travel-lock'));
     pendingLink = link;
     inboxStatus = '正在解锁助手回复…';
     renderInbox();
@@ -1873,7 +1926,7 @@ try { EMOJI_RE = new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\u
 function clean(s) { s = s == null ? '' : String(s); return EMOJI_RE ? s.replace(EMOJI_RE, '').replace(/^\s+/, '').replace(/ {2,}/g, ' ') : s; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function ico(id, extra) { return `<svg class="i"${extra ? ' ' + extra : ''}><use href="#${id}"/></svg>`; }
-function haptic() { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
+function haptic() { try { if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(8); } catch (e) {} }
 function targets() {
   const t = (APP_DATA && APP_DATA.targets) || {};
   return { rest: t.restKcal || 2050, workout: t.workoutKcal || 2320, protein: t.protein || 90 };
@@ -1890,13 +1943,30 @@ function showToast(msg) {
 // ───────── 全局导航与二级分段切换 ─────────
 function updateTopbarMode() {
   const isToday = activeTab === 'today';
-  document.querySelector('.brand-name').textContent = activeTab === 'cycle' ? '🌙 周期小档案' : '天使云的小世界';
+  document.querySelector('.brand-name').textContent = activeTab === 'cycle' ? '🌙 健康' : '天使云的小世界';
   document.getElementById('syncPill').hidden = !isToday;
   document.getElementById('topWxPill').hidden = isToday;
   document.body.classList.toggle('tab-game-active', activeTab === 'game');
 }
 
-function switchTab(name) {
+function jumpTo(id) {
+  if (activeTab !== 'today') switchTab('today');
+  document.getElementById(id).scrollIntoView({block:'start'});
+}
+
+function openFood(group, index) {
+  switchTab(group, index);
+}
+
+function switchTab(name, index = 0, restoring = false) {
+  if (!document.getElementById('panel-' + name)) return;
+  const food = name === 'scanner' || name === 'recipes';
+  document.getElementById('foodHead').hidden = !food;
+  if (!restoring && (activeTab !== name || history.state?.foodIndex !== index)) {
+    history.pushState({ ...history.state, worldTab:name, foodIndex:index }, '');
+  }
+  if (food) switchSubTab(name, index);
+  if (activeTab === 'game' && name === 'game') return;
   if (activeTab === 'game' && name !== 'game' && window.ShelfGame) {
     window.ShelfGame.pause();
   }
@@ -1909,7 +1979,12 @@ function switchTab(name) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   const target = document.getElementById('panel-' + name);
   if (target) target.classList.add('active');
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const current = b.dataset.tab === (food ? 'recipes' : name);
+    b.classList.toggle('active', current);
+    if (current) b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
   updateTopbarMode();
   haptic();
 
@@ -1920,19 +1995,19 @@ function switchTab(name) {
     if (name === 'weekend' && typeof window.refreshWeekendTab === 'function') {
       window.refreshWeekendTab();
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   }
 }
 
 function switchSubTab(group, index) {
-  const seg = document.getElementById(group + 'Seg');
-  if (seg) {
-    seg.dataset.active = String(index);
-    seg.querySelectorAll('.seg-btn').forEach((btn, i) => {
-      btn.classList.toggle('active', i === index);
-      btn.setAttribute('aria-selected', String(i === index));
-    });
-  }
+  const selected = (group === 'scanner' ? 2 : 0) + index;
+  document.querySelectorAll('#foodHead button').forEach((button,i) => {
+    button.setAttribute('aria-pressed', String(i === selected));
+  });
+  document.getElementById('foodHint').textContent = [
+    '一周食谱 · 点一下记下吃过的餐食', '选好买到的食材，再生成菜谱',
+    '食材红绿灯 · 无麸质、低 FODMAP、无牛奶', '山姆零食速查 · 选之前再看看配料表'
+  ][selected];
   const map = {
     recipes: ['sub-week', 'sub-pantry'],
     scanner: ['sub-radar', 'sub-snacks']
@@ -1947,24 +2022,28 @@ function switchSubTab(group, index) {
     confirmRestorePantry = false;
     renderPantry();
   }
-  haptic();
 }
 
 function openSnacksTab() {
-  switchTab('scanner');
-  switchSubTab('scanner', 1);
+  openFood('scanner', 1);
 }
 
 // ───────── 底部轻量抽屉（吐槽建议 & 通道设置） ─────────
+let sheetOpener;
 function openSheet(mode = 'fb') {
+  sheetOpener = document.activeElement;
   switchSheetTab(mode);
   document.getElementById('sheetOverlay').classList.add('open');
   document.body.classList.add('sheet-open');
+  document.querySelector('main').inert = document.querySelector('header').inert = document.querySelector('nav').inert = true;
+  document.querySelector('#sheetOverlay button').focus();
   haptic();
 }
 function closeSheet() {
   document.getElementById('sheetOverlay').classList.remove('open');
   document.body.classList.remove('sheet-open');
+  document.querySelector('main').inert = document.querySelector('header').inert = document.querySelector('nav').inert = false;
+  sheetOpener?.focus();
 }
 function onSheetBackdrop(e) {
   if (e.target.id === 'sheetOverlay') closeSheet();
@@ -2017,8 +2096,10 @@ function loadShelfGame() {
 let shelfAudio = null;
 function mountShelfGame() {
   try {
-    shelfAudio ||= new (window.AudioContext || window.webkitAudioContext)();
-    shelfAudio.resume().catch(() => {});
+    if (navigator.userActivation?.hasBeenActive !== false) {
+      shelfAudio ||= new (window.AudioContext || window.webkitAudioContext)();
+      shelfAudio.resume().catch(() => {});
+    }
   } catch (e) {}
   const container = document.getElementById('shelfMount');
   const loadingEl = document.getElementById('gameLoading');
@@ -2548,7 +2629,7 @@ function addGut(val, btn) {
   syncLatestGut(); saveState(); haptic();
   gutSendId = gutEditingId = log.id;
   renderGut();
-  document.getElementById('gutSend').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  showToast('已记下体感，可在饮食记录里补充备注');
 }
 function toggleGutEdit(id) { gutEditingId = gutEditingId === id ? null : id; haptic(); renderGut(); }
 function updateGutLog(id, field, value) {
@@ -2573,6 +2654,8 @@ function gutLogsPayload() { return sortedGutLogs().map(x => ({ id: x.id, time: x
 function renderGut() {
   renderGutSend();
   const logs = sortedGutLogs();
+  document.getElementById('healthGut').textContent = logs.length
+    ? logs.length + ' 次 · ' + logs.at(-1).feeling + ' ›' : '去记录 ›';
   const counts = {};
   logs.forEach(l => { counts[l.feeling] = (counts[l.feeling] || 0) + 1; });
   document.querySelectorAll('.gut-btn').forEach(b => {
@@ -2663,6 +2746,7 @@ function onPhotoPicked(input) {
   for (const file of files.slice(0, available)) diaryPhotos.push({ file });
   haptic();
   preparePhotos();
+  document.getElementById("photoPreview").scrollIntoView({block:"nearest"});
 }
 
 // 串行解码，减少手机内存占用。每轮重新检查队列，允许处理中追加、移除和清空。
@@ -2706,6 +2790,7 @@ function renderPhotos() {
   const input = document.getElementById('photoInput');
   input.value = '';
   input.disabled = full || diarySending;
+  document.querySelector('.quick-log .soft-link').disabled = input.disabled;
   input.closest('label').classList.toggle('full', full);
   const label = document.getElementById('photoLabel');
   if (!label.dataset.initial) label.dataset.initial = label.textContent;
@@ -3028,6 +3113,7 @@ function renderToday() {
   document.getElementById('ringPct').textContent = done + '/' + total + ' 餐';
   document.getElementById('todayProgBar').style.width = pct + '%';
   document.getElementById('todayProgTrack').classList.toggle('done', total > 0 && done === total);
+  document.getElementById('healthMeals').textContent = total ? done + ' / ' + total + ' 餐 ›' : '暂无餐单 ›';
 }
 
 // ───────── 渲染：买菜生谱 ─────────
@@ -3122,7 +3208,7 @@ function mealCard(m, opts) {
   const top = wf
     ? `<span class="meal-tag wf">${ico('i-flame')}${esc(clean(m.timing))}</span>`
     : `<span class="meal-tag ${m.type}">${ico(MEAL_ICON[m.type] || 'i-bowl')}${esc(clean(m.tag))}</span><span class="tl ${m.fodmap}">${lightDot(m.fodmap)}${esc(clean(m.fodmapTip))}</span>`;
-  return `<div class="card${wf ? ' workout-card' : ''}${ck ? ' checked' : ''}" data-id="${esc(m.id)}" onclick="toggleCheck(this.dataset.id)" role="checkbox" aria-checked="${ck}">
+  return `<div class="card${wf ? ' workout-card' : ''}${ck ? ' checked' : ''}" data-id="${esc(m.id)}" onclick="toggleCheck(this.dataset.id)" role="checkbox" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-checked="${ck}">
     <div class="card-body">
       <div class="meal-top">${top}</div>
       <div class="meal-title">${esc(clean(m.title))}</div>
@@ -3367,6 +3453,7 @@ async function refreshInbox(manual, poll) {
     if (box) {
       pendingLink = null;
       INBOX_DATA = null;
+      window.dispatchEvent(new Event('travel-lock'));
       inboxStatus = badLink;
     } else {
       inboxStatus = '暂时连不上回复，稍后点「刷新」再试～';
@@ -3383,6 +3470,15 @@ document.addEventListener('visibilitychange', () => {
   if (!c || Date.now() - c.ts >= WEATHER_TTL) loadWeather();
 });
 
+function restoreWorldTab() {
+  switchTab(history.state?.worldTab || 'today', history.state?.foodIndex || 0, true);
+}
+window.addEventListener('popstate', restoreWorldTab);
+if (!history.state?.worldTab) history.replaceState({...history.state, worldTab:'today', foodIndex:0}, '');
+document.addEventListener('DOMContentLoaded', restoreWorldTab);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.body.classList.contains('sheet-open')) closeSheet();
+});
 updateTopbarMode();
 initPantryCatalog(false);
 renderHeaderDate();

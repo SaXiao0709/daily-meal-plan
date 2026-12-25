@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "spots": [
     {
       "id": "hongyuan",
@@ -855,6 +855,66 @@
       "end": "2027-02-28",
       "schedule": "09:00–17:00（周一闭馆）· 提前公众号预约",
       "source": "https://www.zjam.org.cn/"
+    },
+    {
+      "id": "standby-comedy",
+      "type": "event",
+      "name": "浙话艺术剧院 · Standby喜单巡演脱口秀",
+      "km": 15,
+      "minutes": 35,
+      "ring": 60,
+      "highlight": "周六晚场人气脱口秀加更版，窝在暖气剧场里痛快笑一场、把一周烦躁全清零。",
+      "toilet": "剧院门厅各层方便",
+      "easyToilet": true,
+      "rest": "尽量选近过道座，提前到场先歇脚喝温水",
+      "effort": "轻松",
+      "warm": true,
+      "inside": true,
+      "snack": "纯大米饼 20g + 原味夏威夷果 25g",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "schedule": "12/26 周六 19:30–21:10 · 大麦核余票",
+      "source": "https://www.douban.com/"
+    },
+    {
+      "id": "song-jade",
+      "type": "event",
+      "name": "宋代玉器博物馆 · 浙礼·振玉藏玉特展",
+      "km": 18,
+      "minutes": 40,
+      "ring": 60,
+      "highlight": "杭州跨年艺术季开幕大展，在温暖安静的展厅里细看百余件高古玉珍品。",
+      "toilet": "展馆内方便",
+      "easyToilet": true,
+      "rest": "展厅平层人少不挤，慢慢逛一小时就回车",
+      "effort": "轻松",
+      "warm": true,
+      "inside": true,
+      "snack": "山姆泰式椰子蛋卷 2 个 + 原味夏威夷果 25g",
+      "start": "2026-12-18",
+      "end": "2027-02-28",
+      "schedule": "跨年艺术季特展 · 出发前核开放与预约",
+      "source": "https://www.thepaper.cn/"
+    },
+    {
+      "id": "lingfeng-wintersweet",
+      "type": "event",
+      "name": "杭州植物园 · 灵峰早蜡梅寻香",
+      "km": 13,
+      "minutes": 30,
+      "ring": 60,
+      "highlight": "12月底金黄早蜡梅初绽、游人稀少，挑周日正午暖阳去闻第一缕冬日暗香。",
+      "toilet": "植物园入口及灵峰景区内较方便",
+      "easyToilet": true,
+      "rest": "从青芝坞或北门平路缓进，寻到几株早蜡梅就折返",
+      "effort": "轻松",
+      "warm": true,
+      "inside": false,
+      "snack": "纯大米饼 20g + 水煮蛋 1 枚 + 原味夏威夷果 20g",
+      "start": "2026-12-25",
+      "end": "2027-01-31",
+      "schedule": "早蜡梅初开期 · 公园卡免费/门票约10元",
+      "source": "https://www.hangzhou.com.cn/"
     }
   ]
 }

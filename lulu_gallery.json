@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-27",
   "sunny": [
     {
       "file": "./assets/lulu/lulu_01.jpg",
@@ -68,6 +68,18 @@
     {
       "file": "./assets/lulu/lulu_31.jpg",
       "caption": "从生日礼盒后张开双臂的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_32.jpg",
+      "caption": "街边甩手扭扭舞的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_33.jpg",
+      "caption": "歪头好奇张望的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_34.jpg",
+      "caption": "树下捂嘴偷笑的害羞噜噜"
     }
   ],
   "cozy": [
@@ -126,6 +138,14 @@
     {
       "file": "./assets/lulu/lulu_28.jpg",
       "caption": "窝在软沙发吃西瓜的宅家噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_35.jpg",
+      "caption": "夕阳下坐在池边斜眼放空的噜噜"
+    },
+    {
+      "file": "./assets/lulu/lulu_36.jpg",
+      "caption": "裹着粉色小被子眯眼犯困的噜噜"
     }
   ]
 }
